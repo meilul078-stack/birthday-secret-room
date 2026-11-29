@@ -1,0 +1,238 @@
+{
+  "groups": [
+    {
+      "id": "baodao",
+      "title": "声生不息·宝岛季",
+      "items": [
+        {
+          "src": "assets/appearances-v1/baodao-01.webp",
+          "width": 675,
+          "height": 1200,
+          "originalFilename": "IMG_3124.HEIC"
+        },
+        {
+          "src": "assets/appearances-v1/baodao-02.webp",
+          "width": 707,
+          "height": 1200,
+          "originalFilename": "IMG_3125.HEIC"
+        },
+        {
+          "src": "assets/appearances-v1/baodao-03.webp",
+          "width": 800,
+          "height": 1200,
+          "originalFilename": "IMG_3126.HEIC"
+        },
+        {
+          "src": "assets/appearances-v1/baodao-04.webp",
+          "width": 800,
+          "height": 1200,
+          "originalFilename": "IMG_3127.HEIC"
+        },
+        {
+          "src": "assets/appearances-v1/baodao-05.webp",
+          "width": 600,
+          "height": 3236,
+          "originalFilename": "IMG_3128.HEIC"
+        },
+        {
+          "src": "assets/appearances-v1/baodao-06.webp",
+          "width": 800,
+          "height": 1200,
+          "originalFilename": "IMG_3129.HEIC"
+        },
+        {
+          "src": "assets/appearances-v1/baodao-07.webp",
+          "width": 800,
+          "height": 1200,
+          "originalFilename": "IMG_3130.HEIC"
+        },
+        {
+          "src": "assets/appearances-v1/baodao-08.webp",
+          "width": 800,
+          "height": 1200,
+          "originalFilename": "IMG_3131.HEIC"
+        },
+        {
+          "src": "assets/appearances-v1/baodao-09.webp",
+          "width": 1200,
+          "height": 800,
+          "originalFilename": "IMG_3132.HEIC"
+        },
+        {
+          "src": "assets/appearances-v1/baodao-10.webp",
+          "width": 707,
+          "height": 1200,
+          "originalFilename": "IMG_3133.HEIC"
+        },
+        {
+          "src": "assets/appearances-v1/baodao-11.webp",
+          "width": 801,
+          "height": 1200,
+          "originalFilename": "IMG_3134.HEIC"
+        },
+        {
+          "src": "assets/appearances-v1/baodao-12.webp",
+          "width": 1200,
+          "height": 800,
+          "originalFilename": "IMG_3135.HEIC"
+        },
+        {
+          "src": "assets/appearances-v1/baodao-13.webp",
+          "width": 600,
+          "height": 2634,
+          "originalFilename": "IMG_3136.HEIC"
+        },
+        {
+          "src": "assets/appearances-v1/baodao-14.webp",
+          "width": 1200,
+          "height": 609,
+          "originalFilename": "IMG_3137.HEIC"
+        },
+        {
+          "src": "assets/appearances-v1/baodao-15.webp",
+          "width": 800,
+          "height": 1200,
+          "originalFilename": "IMG_3138.HEIC"
+        },
+        {
+          "src": "assets/appearances-v1/baodao-16.webp",
+          "width": 800,
+          "height": 1200,
+          "originalFilename": "IMG_3139.HEIC"
+        },
+        {
+          "src": "assets/appearances-v1/baodao-17.webp",
+          "width": 803,
+          "height": 1200,
+          "originalFilename": "IMG_3140.HEIC"
+        },
+        {
+          "src": "assets/appearances-v1/baodao-18.webp",
+          "width": 800,
+          "height": 1200,
+          "originalFilename": "IMG_3141.HEIC"
+        },
+        {
+          "src": "assets/appearances-v1/baodao-19.webp",
+          "width": 1200,
+          "height": 797,
+          "originalFilename": "IMG_3142.HEIC"
+        },
+        {
+          "src": "assets/appearances-v1/baodao-20.webp",
+          "width": 796,
+          "height": 1200,
+          "originalFilename": "IMG_3143.HEIC"
+        },
+        {
+          "src": "assets/appearances-v1/baodao-21.webp",
+          "width": 805,
+          "height": 1200,
+          "originalFilename": "IMG_3144.HEIC"
+        },
+        {
+          "src": "assets/appearances-v1/baodao-22.webp",
+          "width": 812,
+          "height": 1200,
+          "originalFilename": "IMG_3145.HEIC"
+        },
+        {
+          "src": "assets/appearances-v1/baodao-23.webp",
+          "width": 800,
+          "height": 1200,
+          "originalFilename": "IMG_3146.HEIC"
+        },
+        {
+          "src": "assets/appearances-v1/baodao-24.webp",
+          "width": 1200,
+          "height": 800,
+          "originalFilename": "IMG_3147.HEIC"
+        },
+        {
+          "src": "assets/appearances-v1/baodao-25.webp",
+          "width": 800,
+          "height": 1200,
+          "originalFilename": "IMG_3148.HEIC"
+        },
+        {
+          "src": "assets/appearances-v1/baodao-26.webp",
+          "width": 1200,
+          "height": 900,
+          "originalFilename": "IMG_3149.HEIC"
+        },
+        {
+          "src": "assets/appearances-v1/baodao-27.webp",
+          "width": 800,
+          "height": 1200,
+          "originalFilename": "IMG_3150.HEIC"
+        }
+      ]
+    },
+    {
+      "id": "singer2025",
+      "title": "歌手2025",
+      "items": [
+        {
+          "src": "assets/appearances-v1/singer2025-01.webp",
+          "width": 675,
+          "height": 1200,
+          "originalFilename": "IMG_3151.HEIC"
+        },
+        {
+          "src": "assets/appearances-v1/singer2025-02.webp",
+          "width": 675,
+          "height": 1200,
+          "originalFilename": "IMG_3154.HEIC"
+        },
+        {
+          "src": "assets/appearances-v1/singer2025-03.webp",
+          "width": 1200,
+          "height": 1200,
+          "originalFilename": "IMG_3155.HEIC"
+        },
+        {
+          "src": "assets/appearances-v1/singer2025-04.webp",
+          "width": 675,
+          "height": 1200,
+          "originalFilename": "IMG_3156.HEIC"
+        },
+        {
+          "src": "assets/appearances-v1/singer2025-05.webp",
+          "width": 1200,
+          "height": 1200,
+          "originalFilename": "IMG_3157.HEIC"
+        },
+        {
+          "src": "assets/appearances-v1/singer2025-06.webp",
+          "width": 675,
+          "height": 1200,
+          "originalFilename": "IMG_3158.HEIC"
+        },
+        {
+          "src": "assets/appearances-v1/singer2025-07.webp",
+          "width": 1200,
+          "height": 1200,
+          "originalFilename": "IMG_3159.HEIC"
+        },
+        {
+          "src": "assets/appearances-v1/singer2025-08.webp",
+          "width": 675,
+          "height": 1200,
+          "originalFilename": "IMG_3160.HEIC"
+        },
+        {
+          "src": "assets/appearances-v1/singer2025-09.webp",
+          "width": 1200,
+          "height": 1200,
+          "originalFilename": "IMG_3161.HEIC"
+        },
+        {
+          "src": "assets/appearances-v1/singer2025-10.webp",
+          "width": 675,
+          "height": 1200,
+          "originalFilename": "IMG_3162.HEIC"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "width": 1280,
+  "height": 931,
+  "sourceWidth": 3197,
+  "sourceHeight": 2326,
+  "sourceSHA256": "8007dbbbef11894f23cd6bb0e4dcacc4c56d2db5cbe8b01e63fd64c490b83bd5",
+  "duration": 9500,
+  "frames": [
+    {
+      "src": "assets/arrival/original/frame-00.webp",
+      "duration": 500
+    },
+    {
+      "src": "assets/arrival/original/frame-01.webp",
+      "duration": 500
+    },
+    {
+      "src": "assets/arrival/original/frame-02.webp",
+      "duration": 500
+    },
+    {
+      "src": "assets/arrival/original/frame-03.webp",
+      "duration": 500
+    },
+    {
+      "src": "assets/arrival/original/frame-04.webp",
+      "duration": 500
+    },
+    {
+      "src": "assets/arrival/original/frame-05.webp",
+      "duration": 500
+    },
+    {
+      "src": "assets/arrival/original/frame-06.webp",
+      "duration": 500
+    },
+    {
+      "src": "assets/arrival/original/frame-07.webp",
+      "duration": 500
+    },
+    {
+      "src": "assets/arrival/original/frame-08.webp",
+      "duration": 500
+    },
+    {
+      "src": "assets/arrival/original/frame-09.webp",
+      "duration": 500
+    },
+    {
+      "src": "assets/arrival/original/frame-10.webp",
+      "duration": 500
+    },
+    {
+      "src": "assets/arrival/original/frame-11.webp",
+      "duration": 500
+    },
+    {
+      "src": "assets/arrival/original/frame-12.webp",
+      "duration": 500
+    },
+    {
+      "src": "assets/arrival/original/frame-13.webp",
+      "duration": 500
+    },
+    {
+      "src": "assets/arrival/original/frame-14.webp",
+      "duration": 500
+    },
+    {
+      "src": "assets/arrival/original/frame-15.webp",
+      "duration": 500
+    },
+    {
+      "src": "assets/arrival/original/frame-16.webp",
+      "duration": 500
+    },
+    {
+      "src": "assets/arrival/original/frame-17.webp",
+      "duration": 500
+    },
+    {
+      "src": "assets/arrival/original/frame-18.webp",
+      "duration": 500
+    }
+  ]
+}

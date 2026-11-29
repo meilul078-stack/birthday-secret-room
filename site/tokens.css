@@ -1,0 +1,24 @@
+:root {
+  --paper: #fffdf2;
+  --ink: #252b21;
+  --lilac: #a477c4;
+  --wood: #a96b32;
+  --scroll-thumb: #9baa88;
+  --scroll-track: #243d29;
+  --scroll-hover: #c2cbb4;
+  --primary: #18341e;
+  --loading-paper: #f7f2e9;
+  --music: #101419;
+  --ice: #b9d1df;
+  --capsule-amber: #bc8548;
+  --capsule-cream: #d7bf91;
+  --capsule-brown: #876044;
+  --capsule-olive: #c0a56b;
+  --font-body: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  --font-hand: "Long Cang", "Kaiti SC", STKaiti, KaiTi, cursive;
+  --font-utility: "SFMono-Regular", Consolas, monospace;
+  --font-music-hand: "Birthday Pen Hand", "Birthday Pen Support", "Long Cang", cursive;
+  --radius-glass: 14px;
+  --space-control: 12px;
+  --space-section: 28px;
+}

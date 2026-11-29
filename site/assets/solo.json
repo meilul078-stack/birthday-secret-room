@@ -1,0 +1,100 @@
+{
+  "stages": [
+    {
+      "id": 1,
+      "title": "Another day of sun",
+      "cover": "assets/solo/Another day of sun.webp",
+      "src": null
+    },
+    {
+      "id": 2,
+      "title": "The Greatest show",
+      "cover": "assets/solo/The Greatest show.webp",
+      "src": null
+    },
+    {
+      "id": 3,
+      "title": "唯我论着的独白",
+      "cover": "assets/solo/唯我论着的独白.webp",
+      "src": null
+    },
+    {
+      "id": 4,
+      "title": "夏宫",
+      "cover": "assets/solo/夏宫.webp",
+      "src": null
+    },
+    {
+      "id": 5,
+      "title": "慢冷",
+      "cover": "assets/solo/慢冷.webp",
+      "src": null
+    },
+    {
+      "id": 6,
+      "title": "我爱他",
+      "cover": "assets/solo/我爱他.webp",
+      "src": null
+    },
+    {
+      "id": 7,
+      "title": "果实",
+      "cover": "assets/solo/果实.webp",
+      "src": null
+    },
+    {
+      "id": 8,
+      "title": "没时间后悔",
+      "cover": "assets/solo/没时间后悔.webp",
+      "src": null
+    },
+    {
+      "id": 9,
+      "title": "狼",
+      "cover": "assets/solo/狼.webp",
+      "src": null
+    },
+    {
+      "id": 10,
+      "title": "盛夏光年",
+      "cover": "assets/solo/盛夏光年.webp",
+      "src": null
+    },
+    {
+      "id": 11,
+      "title": "看得最远的地方",
+      "cover": "assets/solo/看得最远的地方.webp",
+      "src": null
+    },
+    {
+      "id": 12,
+      "title": "缓释胶囊",
+      "cover": "assets/solo/缓释胶囊.webp",
+      "src": null
+    },
+    {
+      "id": 13,
+      "title": "苏州河",
+      "cover": "assets/solo/苏州河.webp",
+      "src": null
+    },
+    {
+      "id": 14,
+      "title": "蜉蝣",
+      "cover": "assets/solo/蜉蝣.webp",
+      "src": null
+    },
+    {
+      "id": 15,
+      "title": "蜚蜚",
+      "cover": "assets/solo/蜚蜚.webp",
+      "src": null
+    },
+    {
+      "id": 16,
+      "title": null,
+      "cover": null,
+      "src": null
+    }
+  ]
+}

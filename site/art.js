@@ -1,0 +1,21 @@
+export const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+export const pct=r=>`left:${r[0]}%;top:${r[1]}%;width:${r[2]}%;height:${r[3]}%`;
+export function target(label,action,rect,extra=''){return `<button class="art-target" data-action="${action}" onclick="this.dispatchEvent(new Event('art-action',{bubbles:true}))" aria-label="${esc(label)}" style="${pct(rect)}" ${extra}></button>`;}
+export function link(label,route,rect,extra=''){return `<a class="art-target" href="#${route}" aria-label="${esc(label)}" style="${pct(rect)}" ${extra}></a>`;}
+export function scene(key,spec,content='',extra=''){return `<section class="scene scene-${key} image-pending" data-scene="${key}" aria-label="${esc(spec.label||key)}" ${extra}><div class="art-stage" tabindex="-1"><img class="scene-art" src="${spec.src}" width="${spec.width}" height="${spec.height}" alt="${esc(spec.label||key)}" draggable="false">${content}</div><div class="scene-loading">${window.BirthdayLoading.markup}</div></section>`;}
+export function fitArtwork(page,spec){
+ const stage=page.querySelector('.art-stage'),img=stage.querySelector('.scene-art');let frame,previousOverflow=0,lastW=0,lastH=0;
+ const fit=()=>{const w=page.getBoundingClientRect().width,h=page.getBoundingClientRect().height;if(w<1||h<1||Math.abs(w-lastW)<.5&&Math.abs(h-lastH)<.5)return;lastW=w;lastH=h;const anchor=previousOverflow>1?page.scrollLeft/previousOverflow:(spec.alignX??.5);const contained=spec.fitMode==='contain-desktop'&&w>=700;const scale=(contained?Math.min:Math.max)(w/spec.width,h/spec.height);const iw=spec.width*scale,ih=spec.height*scale;stage.style.width=iw+'px';stage.style.height=ih+'px';stage.style.left=(contained?(w-iw)/2:0)+'px';stage.style.top=(h-ih)/2+'px';stage.style.setProperty('--scene-unit',iw/100+'px');page.classList.toggle('pan-scene',iw>w+1);previousOverflow=Math.max(0,iw-w);page.scrollLeft=previousOverflow*anchor;page.dataset.scale=scale;};
+ const update=()=>{cancelAnimationFrame(frame);frame=requestAnimationFrame(fit);};const observer=new ResizeObserver(update);observer.observe(page);const loaded=()=>{page.classList.remove('image-pending');page.querySelector('.scene-loading')?.remove();update();};img.addEventListener('load',loaded);if(img.complete&&img.naturalWidth)loaded();fit();
+ const failed=()=>{page.querySelector('.scene-loading .house-arrival-status').textContent='原画暂时没有送到，请重试';const p=document.createElement('div');p.className='asset-error';p.innerHTML='<p>这张原画暂时未能加载。</p><button type="button">重新加载</button>';p.querySelector('button').addEventListener('click',()=>{img.src=spec.src+'?retry='+Date.now();p.remove();page.querySelector('.house-arrival-status').textContent='正在准备你的生日房间…';});page.append(p);};img.addEventListener('error',failed);
+ return ()=>{observer.disconnect();cancelAnimationFrame(frame);img.removeEventListener('load',loaded);img.removeEventListener('error',failed);};
+}
+export function baseNav(kind){
+ if(kind==='desk'||kind==='wall')return link('返回房间','room',[2,84,10.3,4.3])+target('上一步','back',[2,91.3,10.3,4.3]);
+ if(kind==='radio')return link('Tabletop，返回桌面','desk',[1.6,84.6,11,4.5])+link('House，返回房间','room',[1.6,92,11,4.8]);
+ if(kind==='mp3a')return link('Tabletop，返回桌面','desk',[1.8,83,11,4.6])+link('House，返回房间','room',[1.8,91,11,4.8]);
+ if(kind==='mp3b')return target('返回上一步','back',[1.8,84,11,4.7])+link('Tabletop，返回桌面','desk',[1.8,91.7,11,4.7]);
+ if(kind==='mp3d')return target('返回上一步','back',[7.5,64,22,11])+link('Tabletop，返回桌面','desk',[1.8,91,29,8]);
+ if(kind==='mp3c')return target('返回上一步','back',[1.8,83,11,4.8])+link('Tabletop，返回桌面','desk',[1.8,91,11,4.8]);
+ return '';
+}

@@ -1,0 +1,82 @@
+{
+  "splash": {
+    "src": "assets/revision/splash-winter.webp",
+    "width": 3200,
+    "height": 1815
+  },
+  "home": {
+    "src": "assets/revision/home-artwork-19.webp",
+    "width": 3200,
+    "height": 1813
+  },
+  "room": {
+    "src": "assets/revision/room-artwork-2891.webp",
+    "width": 3200,
+    "height": 1809
+  },
+  "desk": {
+    "src": "assets/revision/desk-artwork-2920.webp",
+    "width": 3200,
+    "height": 1802
+  },
+  "wall": {
+    "src": "assets/revision/wall-artwork-2921.webp",
+    "width": 3200,
+    "height": 1792
+  },
+  "radio": {
+    "src": "assets/revision/radio.webp",
+    "width": 3200,
+    "height": 1815
+  },
+  "screening": {
+    "src": "assets/revision/screening.webp",
+    "width": 3200,
+    "height": 1815
+  },
+  "mp3a": {
+    "src": "assets/revision/music-winter.webp",
+    "width": 3200,
+    "height": 1815
+  },
+  "mp3b": {
+    "src": "assets/revision/works-winter.webp",
+    "width": 3200,
+    "height": 1815
+  },
+  "mp3c": {
+    "src": "assets/revision/works-winter.webp",
+    "width": 3200,
+    "height": 1815
+  },
+  "mp3d": {
+    "src": "assets/revision/works-artwork-24.webp",
+    "width": 3200,
+    "height": 1815
+  },
+  "bookCover": {
+    "src": "assets/revision/bookCover.webp",
+    "width": 1672,
+    "height": 941
+  },
+  "bookIndex": {
+    "src": "assets/revision/bookIndex-artwork-2919-v3.webp",
+    "width": 3200,
+    "height": 1802
+  },
+  "bookQuestion": {
+    "src": "assets/revision/bookQuestion-clean-v58.webp",
+    "width": 3200,
+    "height": 1802
+  },
+  "bookReader": {
+    "src": "assets/revision/bookReader.webp",
+    "width": 3200,
+    "height": 1802
+  },
+  "camera": {
+    "src": "assets/camera-sweet-v2/initial.webp",
+    "width": 3200,
+    "height": 1815
+  }
+}

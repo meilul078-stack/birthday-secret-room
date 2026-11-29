@@ -1,0 +1,124 @@
+{
+  "clips": [
+    {
+      "key": "nanjing",
+      "bvid": "BV11U546sEhf",
+      "title": "【马嘉祺】《我们生活在南京》先导预告",
+      "author": "时代峰峻-FanClub",
+      "authorKind": "verified agency account, Beijing Times Fengjun",
+      "source": "https://www.bilibili.com/video/BV11U546sEhf/",
+      "official": true,
+      "cid": 38255725672,
+      "duration": 82,
+      "dimensions": [
+        1920,
+        804
+      ],
+      "apiVerified": true,
+      "rights": {
+        "download": 1,
+        "pay": 0,
+        "no_share": 0,
+        "no_reprint": 1
+      },
+      "officialWeibo": "https://weibo.com/8245927444/5297410726953491",
+      "description": "Central requested trailer. Official public Bilibili metadata and anonymous html5 playurl both return code 0. Direct CDN first-byte range request returns 403 despite unexpired signature. Do not treat download flag as permission to bypass CDN restrictions.",
+      "embedUrl": "https://player.bilibili.com/player.html?bvid=BV11U546sEhf&p=1&autoplay=1&muted=1&danmaku=0",
+      "shortTitle": "我们生活在南京"
+    },
+    {
+      "key": "second-life",
+      "bvid": "BV1SW411878W",
+      "title": "【TF家族】第二人生 完整版",
+      "author": "TF家族",
+      "authorKind": "official TF Family account",
+      "source": "https://www.bilibili.com/video/BV1SW411878W/",
+      "official": true,
+      "apiVerified": false,
+      "pageVerified": true,
+      "description": "Official self-produced drama featuring Ma Jiaqi as 简亓. Search-index page confirms original publisher and cast. API via anonymous Python client returned HTTP412; no retries or bypass.",
+      "embedUrl": "https://player.bilibili.com/player.html?bvid=BV1SW411878W&p=1&autoplay=1&muted=1&danmaku=0",
+      "shortTitle": "第二人生"
+    },
+    {
+      "key": "niannian",
+      "bvid": "BV1HW411u7n2",
+      "title": "【TF家族】念念来了",
+      "author": "TF家族",
+      "authorKind": "official TF Family account",
+      "source": "https://www.bilibili.com/video/BV1HW411u7n2/",
+      "official": true,
+      "apiVerified": false,
+      "pageVerified": true,
+      "description": "Official 念念 production/behind-the-scenes material, tagged Ma Jiaqi; not a drama-only excerpt. Anonymous Python view endpoint returned HTTP412.",
+      "embedUrl": "https://player.bilibili.com/player.html?bvid=BV1HW411u7n2&p=1&autoplay=1&muted=1&danmaku=0",
+      "shortTitle": "念念"
+    },
+    {
+      "key": "jianqi",
+      "bvid": "BV1HW411B7qY",
+      "title": "【TF家族】【马嘉祺】《第二人生》简亓CUT",
+      "author": "马嘉祺放映馆",
+      "authorKind": "official fanclub video group; not rights-holder original account",
+      "source": "https://www.bilibili.com/video/BV1HW411B7qY/",
+      "official": false,
+      "fanclub": true,
+      "apiVerified": false,
+      "pageVerified": true,
+      "pages": [
+        {
+          "p": 1,
+          "title": "01 简亓cut",
+          "duration": "04:31"
+        },
+        {
+          "p": 2,
+          "title": "02 简亓cut",
+          "duration": "06:03"
+        },
+        {
+          "p": 3,
+          "title": "03 简亓cut",
+          "duration": "03:06"
+        },
+        {
+          "p": 4,
+          "title": "04 简亓cut",
+          "duration": "06:28"
+        },
+        {
+          "p": 5,
+          "title": "05 简亓cut",
+          "duration": "03:16"
+        },
+        {
+          "p": 6,
+          "title": "剧情篇 简亓cut",
+          "duration": "02:07"
+        },
+        {
+          "p": 7,
+          "title": "完整版 简亓cut",
+          "duration": "16:55"
+        }
+      ],
+      "embedUrl": "https://player.bilibili.com/player.html?bvid=BV1HW411B7qY&p=1&autoplay=1&muted=1&danmaku=0",
+      "shortTitle": "简亓"
+    },
+    {
+      "key": "ocean-heaven",
+      "bvid": "BV1jY4y1C7q7",
+      "title": "【马嘉祺】《海洋天堂》剧目纯享",
+      "author": "马嘉祺放映馆",
+      "authorKind": "official fanclub video group; not broadcaster original account",
+      "source": "https://www.bilibili.com/video/BV1jY4y1C7q7/",
+      "official": false,
+      "fanclub": true,
+      "apiVerified": false,
+      "pageVerified": true,
+      "description": "Ma Jiaqi performance in 我就是演员3. Bilibili video page verifies title and author; anonymous Python view endpoint returned HTTP412.",
+      "embedUrl": "https://player.bilibili.com/player.html?bvid=BV1jY4y1C7q7&p=1&autoplay=1&muted=1&danmaku=0",
+      "shortTitle": "海洋天堂"
+    }
+  ]
+}

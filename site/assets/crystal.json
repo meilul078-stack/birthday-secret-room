@@ -1,0 +1,320 @@
+{
+  "groups": [
+    {
+      "id": "crystal-01",
+      "title": "another day of sun",
+      "artist": "MaJiaqi",
+      "images": [
+        {
+          "src": "assets/crystal/crystal-01-1.webp",
+          "original": "another day of sun（1）.png",
+          "width": 1182,
+          "height": 1330,
+          "generatedOriginal": "水晶球2/未命名作品 30.png"
+        },
+        {
+          "src": "assets/crystal/crystal-01-2.webp",
+          "original": "未命名文件夹 2/another day of sun （2）png.png",
+          "width": 1182,
+          "height": 1330,
+          "generatedOriginal": "未命名作品 44.png"
+        }
+      ],
+      "qqUrl": "https://y.qq.com/n/ryqq/songDetail/003d9Q9U1ZKhYc"
+    },
+    {
+      "id": "crystal-02",
+      "title": "the greatest show",
+      "artist": "MaJiaqi",
+      "images": [
+        {
+          "src": "assets/crystal/crystal-02-1.webp",
+          "original": "the greatest show（1）.png",
+          "width": 1182,
+          "height": 1330,
+          "generatedOriginal": "水晶球2/未命名作品 29.png"
+        },
+        {
+          "src": "assets/crystal/crystal-02-2.webp",
+          "original": "未命名文件夹 2/the greatest show（2）.png",
+          "width": 1182,
+          "height": 1330,
+          "generatedOriginal": "未命名作品 43.png"
+        }
+      ],
+      "qqUrl": "https://y.qq.com/n/ryqq/songDetail/001GlJdu21jAwa"
+    },
+    {
+      "id": "crystal-03",
+      "title": "唯我论者的独白",
+      "artist": "MaJiaqi",
+      "images": [
+        {
+          "src": "assets/crystal/crystal-03-1.webp",
+          "original": "唯我论者的独白.png",
+          "width": 1182,
+          "height": 1330,
+          "generatedOriginal": "水晶球2/未命名作品 26.png"
+        },
+        {
+          "src": "assets/crystal/crystal-03-2.webp",
+          "original": "未命名文件夹 2/唯我论者的独白(2).png",
+          "width": 1182,
+          "height": 1330,
+          "generatedOriginal": "未命名作品 39.png"
+        }
+      ],
+      "qqUrl": "https://y.qq.com/n/ryqq/songDetail/001pfooo4GOPDm"
+    },
+    {
+      "id": "crystal-04",
+      "title": "夏宫",
+      "artist": "MaJiaqi",
+      "images": [
+        {
+          "src": "assets/crystal/crystal-04-1.webp",
+          "original": "夏宫（1）.png",
+          "width": 1182,
+          "height": 1330,
+          "generatedOriginal": "未命名作品 37.png"
+        },
+        {
+          "src": "assets/crystal/crystal-04-2.webp",
+          "original": "未命名文件夹 2/夏宫（2）.png",
+          "width": 1182,
+          "height": 1330,
+          "generatedOriginal": "水晶球2/未命名作品 24.png"
+        }
+      ],
+      "qqUrl": "https://y.qq.com/n/ryqq/songDetail/003ecXwf3Q9dec"
+    },
+    {
+      "id": "crystal-05",
+      "title": "慢冷",
+      "artist": "MaJiaqi",
+      "images": [
+        {
+          "src": "assets/crystal/crystal-05-1.webp",
+          "original": "慢冷1.png",
+          "width": 1182,
+          "height": 1330,
+          "generatedOriginal": "未命名作品 26.png"
+        },
+        {
+          "src": "assets/crystal/crystal-05-2.webp",
+          "original": "慢冷2.png",
+          "width": 1182,
+          "height": 1330,
+          "generatedOriginal": "未命名作品 27.png"
+        }
+      ],
+      "qqUrl": "https://y.qq.com/n/ryqq/songDetail/002dTCcH3IjwhR"
+    },
+    {
+      "id": "crystal-06",
+      "title": "我爱他",
+      "artist": "MaJiaqi",
+      "images": [
+        {
+          "src": "assets/crystal/crystal-06-1.webp",
+          "original": "我爱他（1）.png",
+          "width": 1182,
+          "height": 1330,
+          "generatedOriginal": "未命名作品 36.png"
+        },
+        {
+          "src": "assets/crystal/crystal-06-2.webp",
+          "original": "我爱他（2）.png",
+          "width": 1182,
+          "height": 1330,
+          "generatedOriginal": "未命名作品 35.png"
+        }
+      ],
+      "qqUrl": null
+    },
+    {
+      "id": "crystal-07",
+      "title": "果实",
+      "artist": "MaJiaqi",
+      "images": [
+        {
+          "src": "assets/crystal/crystal-07-1.webp",
+          "original": "果实（1）.png",
+          "width": 1182,
+          "height": 1330,
+          "generatedOriginal": "未命名作品 40.png"
+        },
+        {
+          "src": "assets/crystal/crystal-07-2.webp",
+          "original": "未命名文件夹 2/果实（2）.png",
+          "width": 1182,
+          "height": 1330,
+          "generatedOriginal": "水晶球2/未命名作品 27.png"
+        }
+      ],
+      "qqUrl": "https://y.qq.com/n/ryqq/songDetail/001grsWR11WtAw"
+    },
+    {
+      "id": "crystal-08",
+      "title": "看得最远的地方",
+      "artist": "MaJiaqi",
+      "images": [
+        {
+          "src": "assets/crystal/crystal-08-1.webp",
+          "original": "看得最远的地方（1）.png",
+          "width": 1182,
+          "height": 1330,
+          "generatedOriginal": "水晶球2/未命名作品 25.png"
+        },
+        {
+          "src": "assets/crystal/crystal-08-2.webp",
+          "original": "未命名文件夹 2/看得最远的地方（2）.png",
+          "width": 1182,
+          "height": 1330,
+          "generatedOriginal": "未命名作品 38.png"
+        }
+      ],
+      "qqUrl": "https://y.qq.com/n/ryqq/songDetail/003GonsZ1STY5B"
+    },
+    {
+      "id": "crystal-09",
+      "title": "缓释胶囊",
+      "artist": "MaJiaqi",
+      "images": [
+        {
+          "src": "assets/crystal/crystal-09-1.webp",
+          "original": "缓释胶囊（1）.png",
+          "width": 1182,
+          "height": 1330,
+          "generatedOriginal": "未命名作品 42.png"
+        },
+        {
+          "src": "assets/crystal/crystal-09-2.webp",
+          "original": "未命名文件夹 2/缓释胶囊（2）.png",
+          "width": 1182,
+          "height": 1330,
+          "generatedOriginal": "水晶球2/未命名作品 28.png"
+        }
+      ],
+      "qqUrl": "https://y.qq.com/n/ryqq/songDetail/0016EDud382xef"
+    },
+    {
+      "id": "crystal-10",
+      "title": "没时间后悔",
+      "artist": "MaJiaqi",
+      "images": [
+        {
+          "src": "assets/crystal/crystal-10-1.webp",
+          "original": "没时间后悔（1）.png",
+          "width": 1182,
+          "height": 1330,
+          "generatedOriginal": "未命名作品 32.png"
+        },
+        {
+          "src": "assets/crystal/crystal-10-2.webp",
+          "original": "没时间后悔（2）.png",
+          "width": 1182,
+          "height": 1330,
+          "generatedOriginal": "未命名作品 31.png"
+        }
+      ],
+      "qqUrl": "https://y.qq.com/n/ryqq/songDetail/001i0uai1gsyhN"
+    },
+    {
+      "id": "crystal-11",
+      "title": "狼",
+      "artist": "MaJiaqi",
+      "images": [
+        {
+          "src": "assets/crystal/crystal-11-1.webp",
+          "original": "狼（1）png.png",
+          "width": 1182,
+          "height": 1330,
+          "generatedOriginal": "未命名作品 34.png"
+        },
+        {
+          "src": "assets/crystal/crystal-11-2.webp",
+          "original": "狼（2）.png",
+          "width": 1182,
+          "height": 1330,
+          "generatedOriginal": "未命名作品 33.png"
+        }
+      ],
+      "qqUrl": "https://y.qq.com/n/ryqq/songDetail/001v6ry14VuNyD"
+    },
+    {
+      "id": "crystal-12",
+      "title": "盛夏光年",
+      "artist": "MaJiaqi",
+      "images": [
+        {
+          "src": "assets/crystal/crystal-12-1.webp",
+          "original": "盛夏光年.png",
+          "width": 1182,
+          "height": 1330,
+          "generatedOriginal": "未命名作品 30.png"
+        }
+      ],
+      "qqUrl": "https://y.qq.com/n/ryqq/songDetail/000HWdV529OrZC"
+    },
+    {
+      "id": "crystal-13",
+      "title": "苏州河",
+      "artist": "MaJiaqi",
+      "images": [
+        {
+          "src": "assets/crystal/crystal-13-1.webp",
+          "original": "苏州河.png",
+          "width": 1182,
+          "height": 1330,
+          "generatedOriginal": "未命名作品 41.png"
+        }
+      ],
+      "qqUrl": "https://y.qq.com/n/ryqq/songDetail/000IlD8u2nvCj3"
+    },
+    {
+      "id": "crystal-14",
+      "title": "蜉蝣",
+      "artist": "MaJiaqi",
+      "images": [
+        {
+          "src": "assets/crystal/crystal-14-1.webp",
+          "original": "蜉蝣1.png",
+          "width": 1182,
+          "height": 1330,
+          "generatedOriginal": "未命名作品 28.png"
+        },
+        {
+          "src": "assets/crystal/crystal-14-2.webp",
+          "original": "蜉蝣2png.png",
+          "width": 1182,
+          "height": 1330,
+          "generatedOriginal": "未命名作品 29.png"
+        }
+      ],
+      "qqUrl": "https://y.qq.com/n/ryqq/songDetail/003auqFQ22M34X"
+    },
+    {
+      "id": "crystal-15",
+      "title": "蜚蜚",
+      "artist": "MaJiaqi",
+      "images": [
+        {
+          "src": "assets/crystal/crystal-15-1.webp",
+          "original": "蜚蜚1.png",
+          "width": 1182,
+          "height": 1330,
+          "generatedOriginal": "未命名作品 25.png"
+        },
+        {
+          "src": "assets/crystal/crystal-15-2.webp",
+          "original": "蜚蜚2.png",
+          "width": 1182,
+          "height": 1330,
+          "generatedOriginal": "未命名作品 24.png"
+        }
+      ],
+      "qqUrl": "https://y.qq.com/n/ryqq/songDetail/004LUgsY3AhyfO"
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+Source: the existing palm-stardust/dist served at http://127.0.0.1:8765/ on the user's computer, copied November 18, 2026 at the user's request. The standalone source remains unchanged.
+
+Integration changes: same-origin parent return link and ready/error messages; explicit animation/camera/model/GPU teardown; shared identical Three.js revision160 at ../three.module.js. Both WASM engines, their loaders, the vision bundle and hand model are stored with deterministic gzip compression; the Worker serves their original paths, MIME types and original decoded bytes. There are no model/CDN requests to another origin and no capture/upload feature. Character source PNGs, shape and gesture modules are unchanged.

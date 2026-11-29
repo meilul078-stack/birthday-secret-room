@@ -1,0 +1,76 @@
+{
+  "clips": [
+    {
+      "src": "assets/notebook-voices-v60/voice-01.m4a",
+      "originalFilename": "lv_0_20261128132414.mp4",
+      "duration": 20.943958,
+      "sourceDuration": 20.943991,
+      "sourceSHA256": "cde760a673a86c2b80a4b3ee294d25dbd7bc33805c0459280873d1baf1798bb3",
+      "sha256": "9c1a9f76e528fc201d57e54a592cb896a0617c8848176fbdee701e489d56118c"
+    },
+    {
+      "src": "assets/notebook-voices-v60/voice-02.m4a",
+      "originalFilename": "lv_0_20261128133234.mp4",
+      "duration": 7.978667,
+      "sourceDuration": 7.978667,
+      "sourceSHA256": "35d056f1e9eccf36c93929d95719ff9cfe2acbfa4fba35b302459ab82a95c4e8",
+      "sha256": "3764f5a8d66dae46236f1f43d94fd269e0158afac31bf582de8fe65761e741d7"
+    },
+    {
+      "src": "assets/notebook-voices-v60/voice-03.m4a",
+      "originalFilename": "lv_0_20261128133304.mp4",
+      "duration": 33.436708,
+      "sourceDuration": 33.436735,
+      "sourceSHA256": "0cc4d47a0d7b070392d8b8d26f7b32a099c3ca38eee90c8cb27b6ea555e3e000",
+      "sha256": "75598a3a76373a91f17e3022ce813eb858e53577754e2fc14013e80a1c578109"
+    },
+    {
+      "src": "assets/notebook-voices-v60/voice-04.m4a",
+      "originalFilename": "lv_0_20261128133511.mp4",
+      "duration": 44.303667,
+      "sourceDuration": 44.303673,
+      "sourceSHA256": "6b4bcb21fcf23a1c59f69b8b9d723b0a86da6b79669c486e7a924324a98cea1f",
+      "sha256": "fad7954ab5fc0faf72ec3383c69f6dd1c6d4a6cfea34299b5c08cd1d747b2881"
+    },
+    {
+      "src": "assets/notebook-voices-v60/voice-05.m4a",
+      "originalFilename": "lv_0_20261128133736.mp4",
+      "duration": 13.56,
+      "sourceDuration": 13.56,
+      "sourceSHA256": "fe53def41fe23e277c85278a50e2a76e391cf9e35f6a8814f47266398ce629ee",
+      "sha256": "36941cc61d5b932995f7e1c499d7e1e84d225f86a86c6d5841411725a074c766"
+    },
+    {
+      "src": "assets/notebook-voices-v60/voice-06.m4a",
+      "originalFilename": "lv_0_20261128134016.mp4",
+      "duration": 7.893333,
+      "sourceDuration": 7.893333,
+      "sourceSHA256": "6e0b555ed5eae93012c59862f55863b9e96fa97fd9bfefba9da9c8103e4d2846",
+      "sha256": "abdf164b6faa4d9c130992470527bbbdd5bcd7002b58d09ff7a02a7c3141e7d8"
+    },
+    {
+      "src": "assets/notebook-voices-v60/voice-07.m4a",
+      "originalFilename": "lv_0_20261128134245.mp4",
+      "duration": 52.864,
+      "sourceDuration": 52.864,
+      "sourceSHA256": "851aa55db14134377bc00e0e60684a96120654148f97c3c3dd57b713a1e120f7",
+      "sha256": "64a748b183722ab3825a3b84a9e6eb802faf44a239328909479f3fef17570018"
+    },
+    {
+      "src": "assets/notebook-voices-v60/voice-08.m4a",
+      "originalFilename": "lv_0_20261128134427.mp4",
+      "duration": 20.096,
+      "sourceDuration": 20.096,
+      "sourceSHA256": "21c5c6d1a769aa57f834b1e2beb07e13cd23a14b73c84db0ed962eef5b891c7a",
+      "sha256": "7cb7a8adba26eba88cb831053a473b1271d05275adb3756ac4ad11870637b385"
+    },
+    {
+      "src": "assets/notebook-voices-v60/voice-09.m4a",
+      "originalFilename": "lv_0_20261128134608.mp4",
+      "duration": 20.224,
+      "sourceDuration": 20.224,
+      "sourceSHA256": "475d4f8fc46997e9dbce354986bc35bcac34ae4dccf3c1c410b6c80ec593e1cf",
+      "sha256": "ed4d77e2077e9cf58b33197d5b8299d273affdf21ca20de17465112ed7db33d6"
+    }
+  ]
+}

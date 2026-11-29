@@ -1,0 +1,646 @@
+{
+  "files": {
+    "assets/tape-04.mp4": {
+      "key": "legacy/tape-04.mp4",
+      "size": 15000898,
+      "sha256": "952ac8c2dc19c09acd6f766b5ec9c4ddcaf22e8905ff4327b2443e58110d3424"
+    }
+  },
+  "objects": {
+    "legacy/tape-04.mp4": {
+      "size": 15000898,
+      "sha256": "952ac8c2dc19c09acd6f766b5ec9c4ddcaf22e8905ff4327b2443e58110d3424",
+      "type": "video/mp4"
+    },
+    "performance-r40/gangdeqin-preview.mp4": {
+      "size": 2669413,
+      "sha256": "05d01fb23dd57deed099ac1ed146e617a2c045d12cd81d8698587619dc835e2f",
+      "type": "video/mp4"
+    },
+    "performance-r40/gangdeqin.mp4": {
+      "size": 21129760,
+      "sha256": "4c993e156bf559af78564f38558b75163ba551f479e21beedfcb96aa642cfa39",
+      "type": "video/mp4"
+    },
+    "performance-r40/haiyangtiankong-preview.mp4": {
+      "size": 3156122,
+      "sha256": "34e2bee06ada0938470ae1dd6ca1496fc7b1f0e18a5e5b33454ea32e0d678f0f",
+      "type": "video/mp4"
+    },
+    "performance-r40/haiyangtiankong.mp4": {
+      "size": 33220585,
+      "sha256": "acd660b33bf31d6b9ba4cab979c4fb92c30f957931a20fa5d0e339d2e306d9ee",
+      "type": "video/mp4"
+    },
+    "performance-r40/huayuan-preview.mp4": {
+      "size": 454640,
+      "sha256": "bbfb071a6a46bac321f643499e7636db16c2cb11bade00c3929a684c4db76d2a",
+      "type": "video/mp4"
+    },
+    "performance-r40/huayuan.mp4": {
+      "size": 5905757,
+      "sha256": "564250f89acd388869b53584c55e6f1e186f155227b378ed7d7778b0c50ff6af",
+      "type": "video/mp4"
+    },
+    "performance-r40/huayuan2-preview.mp4": {
+      "size": 2456699,
+      "sha256": "8bc2c962de153ea89cd7c0734763a138a72ae83694137067939fc770d19c664e",
+      "type": "video/mp4"
+    },
+    "performance-r40/huayuan2.mp4": {
+      "size": 19803807,
+      "sha256": "4bd0d685aa6ed93b6a02f4dfce69d0bbee430f00ebce071b3e44e2544eec6d38",
+      "type": "video/mp4"
+    },
+    "performance-r40/jianqi-preview.mp4": {
+      "size": 179434,
+      "sha256": "7862add2bb49dce0caaa7042712d298227c9d5c0e6ff5e128ce74b89894e2988",
+      "type": "video/mp4"
+    },
+    "performance-r40/jianqi.mp4": {
+      "size": 2353306,
+      "sha256": "e6a98f86cab07b9b08d4536b73f2daa439369ab4de8f7f92e6f39c17961ffbc2",
+      "type": "video/mp4"
+    },
+    "performance-r40/motian-preview.mp4": {
+      "size": 1089118,
+      "sha256": "277077ddab21958c2dd701ea91e03b97a0dbc70044a358331bc5dbbda0d86d92",
+      "type": "video/mp4"
+    },
+    "performance-r40/motian.mp4": {
+      "size": 12190207,
+      "sha256": "e7c7902c26f22611f5c5082ef398595781ed76a801b23626fd16ecdf7d782fea",
+      "type": "video/mp4"
+    },
+    "performance-r40/motian2-preview.mp4": {
+      "size": 2512316,
+      "sha256": "b7f8e061dac944f8716e6d69acfdad27b76d7db27d9e81a6a7b5e6e3a59c5b85",
+      "type": "video/mp4"
+    },
+    "performance-r40/motian2.mp4": {
+      "size": 25533324,
+      "sha256": "938740d2acf23647c88ee4a95337d03dac750ce880a6bd78b077538442739837",
+      "type": "video/mp4"
+    },
+    "performance-r40/nanjing-preview.mp4": {
+      "size": 447722,
+      "sha256": "b07113cbc4af2cb2d4c9216918b8a82c37ccc10c517419e083be3b390d17b071",
+      "type": "video/mp4"
+    },
+    "performance-r40/nanjing.mp4": {
+      "size": 4564137,
+      "sha256": "2d397c293246074c5867e19f3b82dff910c0278cd7289d0484306ad62c6d78c9",
+      "type": "video/mp4"
+    },
+    "performance-r40/qierkashi-preview.mp4": {
+      "size": 10154352,
+      "sha256": "06c1c35dd91cd7271a5f3cf97b9857bf219fe577b2fdf7cd2682ddca2710948b",
+      "type": "video/mp4"
+    },
+    "performance-r40/qierkashi.mp4": {
+      "size": 81324377,
+      "sha256": "a763bb49765044b07017b95337c0645a86e3136eaa8c63a200d1cac3952bcc26",
+      "type": "video/mp4"
+    },
+    "performance-r40/yinian-preview.mp4": {
+      "size": 1052694,
+      "sha256": "b059ac935ae1b65b002707caba035360316c3d86db29cce6bf09cf9fe19ed2b7",
+      "type": "video/mp4"
+    },
+    "performance-r40/yinian.mp4": {
+      "size": 11835419,
+      "sha256": "d077a4cd42df7e8eeb59c20ec9c15295d574fef292e547629a46844f81c64cef",
+      "type": "video/mp4"
+    },
+    "performance-r40/yuanye-preview.mp4": {
+      "size": 7198225,
+      "sha256": "acdf5e80fc48c0b67a04355b007b50c1fa7bce62318248a27a99fedf2e577cd3",
+      "type": "video/mp4"
+    },
+    "performance-r40/yuanye.mp4": {
+      "size": 50719606,
+      "sha256": "f26ef06ef41f3bb5905af2618a5d1147399c921080e4f37b4bef70b17ffbc4dc",
+      "type": "video/mp4"
+    },
+    "weibo-r40/4316550356006187-1.webp": {
+      "size": 110976,
+      "sha256": "16c4123142683c9797bba8b9cf643c52c76b6a1f38e01b776ee02dc8ee356bf8",
+      "type": "image/webp"
+    },
+    "weibo-r40/4316550356006187-1-thumb.webp": {
+      "size": 17202,
+      "sha256": "4629823122a05db104b0382240f189b1252ef7cdcbfbb55b4ac57f9c770abe18",
+      "type": "image/webp"
+    },
+    "weibo-r40/4448714158141753-1.mp4": {
+      "size": 14086489,
+      "sha256": "4f6a61bc8827e941b9489335c74ff739fd8c5559e02085572fece0e095b1fb4e",
+      "type": "video/mp4"
+    },
+    "weibo-r40/4448714158141753-1-poster.jpg": {
+      "size": 29041,
+      "sha256": "f8368ebaf0925a62c4ee7b6d5bf3513a9b3a56c834179adbd80621c0bfb2d8f0",
+      "type": "image/jpeg"
+    },
+    "weibo-r40/4448811948509858-1.mp4": {
+      "size": 1045076,
+      "sha256": "44db0ff4ae015ac70a873c2975284dc61ae661af885298c2c1ac839596bcc679",
+      "type": "video/mp4"
+    },
+    "weibo-r40/4448811948509858-1-poster.jpg": {
+      "size": 5080,
+      "sha256": "b07729bdfacfc7df4c4651855484f18a82e50e7783c0277f12fa0475b861b7ef",
+      "type": "image/jpeg"
+    },
+    "weibo-r40/4581146425819798-1.webp": {
+      "size": 497686,
+      "sha256": "b0adf87096d0e384d03e45265a77e721f856f83b6a0366162aaca9e92af1248b",
+      "type": "image/webp"
+    },
+    "weibo-r40/4581146425819798-1-thumb.webp": {
+      "size": 17258,
+      "sha256": "87bd03b5b752eaaecc298b48532674509461d1474b1ec9de1717ab1cf4df29c7",
+      "type": "image/webp"
+    },
+    "weibo-r40/4713403921203926-1.mp4": {
+      "size": 3081806,
+      "sha256": "6e80fd75fadcc95794287f60c6d433b73cfee045716d58ae27ae951cd2df13b1",
+      "type": "video/mp4"
+    },
+    "weibo-r40/4713403921203926-1-poster.jpg": {
+      "size": 22138,
+      "sha256": "277a1be074c711592bef6d7bb1f09f8dbed62c93d6708b35c383ebf91ff4726c",
+      "type": "image/jpeg"
+    },
+    "weibo-r40/4845681418961319-1.mp4": {
+      "size": 17298384,
+      "sha256": "762574ef5e49ac928d2b4b65fd73c6fe615ef9c898d22983469fd4605027faee",
+      "type": "video/mp4"
+    },
+    "weibo-r40/4845681418961319-1-poster.jpg": {
+      "size": 60084,
+      "sha256": "a0fe218362c4ad1a28e5bc65a1cdaa4084d390398d28e6ffbd653f7fadc3021b",
+      "type": "image/jpeg"
+    },
+    "weibo-r40/4845792408633796-1.webp": {
+      "size": 95958,
+      "sha256": "ce31af75d1b471f64c7dd57b17f153edc76747a1c64287ffb5aa68dacdd2b7bc",
+      "type": "image/webp"
+    },
+    "weibo-r40/4845792408633796-1-thumb.webp": {
+      "size": 5614,
+      "sha256": "86aeb1982ee76d9232b06025f4e3674e68e39d91c35c19876dd385ba06f1e198",
+      "type": "image/webp"
+    },
+    "weibo-r40/4845822606835952-1.webp": {
+      "size": 103852,
+      "sha256": "45c4a437d59bcac43c64cb9fa9ce226d2ea79f82c59669d92169abc176298d7c",
+      "type": "image/webp"
+    },
+    "weibo-r40/4845822606835952-1-thumb.webp": {
+      "size": 5266,
+      "sha256": "bcd39a04effe86633bf37293ee10b7d215266f26aab0072dd9665628894d496c",
+      "type": "image/webp"
+    },
+    "weibo-r40/4845822606835952-2.webp": {
+      "size": 164532,
+      "sha256": "37d9349808d55026bf30e1ab063b05a7267c9c7111233332ee819a5cbfd91569",
+      "type": "image/webp"
+    },
+    "weibo-r40/4845822606835952-2-thumb.webp": {
+      "size": 11302,
+      "sha256": "836c44da19300e1ed0f5578d36d0b67c9d9519d83f2c6141d1298ad5fbf907ab",
+      "type": "image/webp"
+    },
+    "weibo-r40/4845822606835952-3.webp": {
+      "size": 210242,
+      "sha256": "6af393d64aa33c424437a4c5bbb507c63b204edd93cd959c05c670e37e8c4d56",
+      "type": "image/webp"
+    },
+    "weibo-r40/4845822606835952-3-thumb.webp": {
+      "size": 6510,
+      "sha256": "0ada385153f7673d3ff9e8c74738daafc26173a4041781093e37966ae1dd8ba7",
+      "type": "image/webp"
+    },
+    "weibo-r40/4845822606835952-4.webp": {
+      "size": 178950,
+      "sha256": "fecf1422c160f067e75f42f1b4001b96e588567d92d9be0f2cc1777a4b60cb49",
+      "type": "image/webp"
+    },
+    "weibo-r40/4845822606835952-4-thumb.webp": {
+      "size": 13736,
+      "sha256": "ed57536afc1720e9034429bb63dfddf039f1a47ec4a142abb99bb2d5b227b0e9",
+      "type": "image/webp"
+    },
+    "weibo-r40/4845822606835952-5.webp": {
+      "size": 111196,
+      "sha256": "54b9a94f3756f493ccdfe39fe23fa02164827847ad9478392c2462bcea41e6fe",
+      "type": "image/webp"
+    },
+    "weibo-r40/4845822606835952-5-thumb.webp": {
+      "size": 6874,
+      "sha256": "7ca1960bb26a1a69c7cf7578232e2d04109b77a29a8761e129bcd8290ca54980",
+      "type": "image/webp"
+    },
+    "weibo-r40/4845822606835952-6.webp": {
+      "size": 173178,
+      "sha256": "16e247a415a9d36409f8ab170583891c5c917acd3a26a44bf642b84129152cf4",
+      "type": "image/webp"
+    },
+    "weibo-r40/4845822606835952-6-thumb.webp": {
+      "size": 7556,
+      "sha256": "bb91505140bd35c761de42a37e41cf97cb4e20b66a6c39f7ee14359e20d637d2",
+      "type": "image/webp"
+    },
+    "weibo-r40/4845822606835952-7.webp": {
+      "size": 37218,
+      "sha256": "5713b4b2c8c73c90e09ae106dfc969db0120dfef41cc2d3877aeae04004fc36d",
+      "type": "image/webp"
+    },
+    "weibo-r40/4845822606835952-7-thumb.webp": {
+      "size": 5048,
+      "sha256": "70b2eaf5f3a87970bc6a0c8e1a8c11d5d7a15ce7730169fe41e84cc2fbb3d0fb",
+      "type": "image/webp"
+    },
+    "weibo-r40/4845822606835952-8.webp": {
+      "size": 75240,
+      "sha256": "78d018917bee914e580a961070735c8b7b24c4b561497274654b0bc39c25f6a5",
+      "type": "image/webp"
+    },
+    "weibo-r40/4845822606835952-8-thumb.webp": {
+      "size": 8544,
+      "sha256": "0a21fbafe7a9ef99477294967bb44b8b8d3809c238936035e26f304297e9e05c",
+      "type": "image/webp"
+    },
+    "weibo-r40/4845822606835952-9.webp": {
+      "size": 257260,
+      "sha256": "b0ff1a42b6d15ee3b3ddaecafcdab9ecf2efc4ea39124d237af4c8ecba733300",
+      "type": "image/webp"
+    },
+    "weibo-r40/4845822606835952-9-thumb.webp": {
+      "size": 12946,
+      "sha256": "08b3caf38d7a21e5e2651c23931cebb4cc3c0e462e1d35ef4424bf01f4197ff0",
+      "type": "image/webp"
+    },
+    "weibo-r40/4978094182764469-1.webp": {
+      "size": 416402,
+      "sha256": "8d24a06a86365914ddfb8af4b037c4145b524f86f9115bb36620e18527d67e5b",
+      "type": "image/webp"
+    },
+    "weibo-r40/4978094182764469-1-thumb.webp": {
+      "size": 13286,
+      "sha256": "5c60af857f1d9595d6d4fdebd30dbb3b8dcd73b62aa5affb5f454ab0210c4379",
+      "type": "image/webp"
+    },
+    "weibo-r40/4581370582274317-1.webp": {
+      "size": 450752,
+      "sha256": "48d8db620e52adfaa0e23bd3266f9f64c2cd0a716180f7580ac1585a1f669c10",
+      "type": "image/webp"
+    },
+    "weibo-r40/4581370582274317-1-thumb.webp": {
+      "size": 35246,
+      "sha256": "1ae54577c3e33b0bc230d9552765181768f537d3779da4a24d09460815c17f69",
+      "type": "image/webp"
+    },
+    "weibo-r40/5108919437362048-1.mp4": {
+      "size": 62585006,
+      "sha256": "173f57b2676996d2db249f62337ee48ff6d75d42516d4f3603ce058008e6bd86",
+      "type": "video/mp4"
+    },
+    "weibo-r40/5108919437362048-1-poster.jpg": {
+      "size": 47481,
+      "sha256": "9c6d98389ee031e0153c8da4d8c8d481c9cd4775c8d0b1ac844fe650459d4ad5",
+      "type": "image/jpeg"
+    },
+    "weibo-r40/5109281742913923-1.webp": {
+      "size": 66814,
+      "sha256": "d7455581edb968cf977275268d4e11df45f5e2772a82e3b7f1d8e28d5533d738",
+      "type": "image/webp"
+    },
+    "weibo-r40/5109281742913923-1-thumb.webp": {
+      "size": 7902,
+      "sha256": "afcd8510e729a54a46fdc7a5098c148abc5ee67ab48c5302de3a5db592c214ad",
+      "type": "image/webp"
+    },
+    "weibo-r40/5109281742913923-2.webp": {
+      "size": 41406,
+      "sha256": "230a1687ab920d8460587e7451031a0895d5da1cb1ba2bc790777b51f4f79e91",
+      "type": "image/webp"
+    },
+    "weibo-r40/5109281742913923-2-thumb.webp": {
+      "size": 6272,
+      "sha256": "eb46de29882259d8033b09dfa16b01b239959a782ed2ebe063211353f2c11837",
+      "type": "image/webp"
+    },
+    "weibo-r40/5109281742913923-3.webp": {
+      "size": 61782,
+      "sha256": "867fa97456ab9a1a041c08e1919e32fbc87e89941dfe58ef6e159a6293a740db",
+      "type": "image/webp"
+    },
+    "weibo-r40/5109281742913923-3-thumb.webp": {
+      "size": 11242,
+      "sha256": "4b92dfba3aa4bc8e74cafce40f7e000d002fc7bedb89597b19b5c6efb81bbcbc",
+      "type": "image/webp"
+    },
+    "weibo-r40/5109281742913923-4.webp": {
+      "size": 87136,
+      "sha256": "a23d7250b1ad78190c7501aa3ed49ebf29063aa0eb441c5a72bc8e47a6cc1990",
+      "type": "image/webp"
+    },
+    "weibo-r40/5109281742913923-4-thumb.webp": {
+      "size": 11354,
+      "sha256": "7a013601498de0994abcea41dc889baf2c46538210dbd2cc05a49983107e6486",
+      "type": "image/webp"
+    },
+    "weibo-r40/5109281742913923-5.webp": {
+      "size": 72646,
+      "sha256": "60e42d4d16ac0dd40ad4254511782179d50fb033d1c028cd5c95b0caed34db14",
+      "type": "image/webp"
+    },
+    "weibo-r40/5109281742913923-5-thumb.webp": {
+      "size": 13748,
+      "sha256": "01983264b82d2f1f44bfb785d33f460e374de61470d6edfca885373e726293e9",
+      "type": "image/webp"
+    },
+    "weibo-r40/5109281742913923-6.webp": {
+      "size": 97888,
+      "sha256": "ba54f8acec50ee6117f5e861d439fadc48367604b1d47cde69576022d6348d3f",
+      "type": "image/webp"
+    },
+    "weibo-r40/5109281742913923-6-thumb.webp": {
+      "size": 19042,
+      "sha256": "1adbcd8f592eedb3c3b2d662f1e25c43188bec3ad612e9ea24ba091e4d96ac97",
+      "type": "image/webp"
+    },
+    "weibo-r40/5109281742913923-7.webp": {
+      "size": 73610,
+      "sha256": "d41f086cff3fc9b9e81d859c5b154eb63810deba95099dbb83b1fa36838fafd0",
+      "type": "image/webp"
+    },
+    "weibo-r40/5109281742913923-7-thumb.webp": {
+      "size": 13768,
+      "sha256": "31c43dd65239d443f625606a229170358dfca0cb001864432ea2758aa0e7f2fe",
+      "type": "image/webp"
+    },
+    "weibo-r40/5109281742913923-8.webp": {
+      "size": 83616,
+      "sha256": "50c89833cf6bf2eb5783f4f6926a9e5f4af0ed23e913d01e721e8d27205320cb",
+      "type": "image/webp"
+    },
+    "weibo-r40/5109281742913923-8-thumb.webp": {
+      "size": 15812,
+      "sha256": "070eca0d838cfd65b7cc82f3aba7d021213ff7d767bb0dbf1d0c0d84c125b242",
+      "type": "image/webp"
+    },
+    "weibo-r40/5109281742913923-9.webp": {
+      "size": 56774,
+      "sha256": "ed7e558135383fdc5d0645cbce902e63baa270d6d75401e6bb418cf9a3913065",
+      "type": "image/webp"
+    },
+    "weibo-r40/5109281742913923-9-thumb.webp": {
+      "size": 6624,
+      "sha256": "56afbb03701b8e96fce4e7b34aba8b04d01f8fe7c3912446fb0e033110bbf3d8",
+      "type": "image/webp"
+    },
+    "weibo-r40/5109644006261150-1.webp": {
+      "size": 181196,
+      "sha256": "dbdfe6129532cae8816b8b327de826d42e061e2fa65a329cf3e8ddbea0275c80",
+      "type": "image/webp"
+    },
+    "weibo-r40/5109644006261150-1-thumb.webp": {
+      "size": 13404,
+      "sha256": "f265ada7699fcf2b5bd162abe50fd44177c7453fd9bf938cf8527bd8c7b642f8",
+      "type": "image/webp"
+    },
+    "weibo-r40/5109644006261150-2.webp": {
+      "size": 821134,
+      "sha256": "8c73dd0022397ad53de159b5b9426c0a47700e1e798962465a8e143192287d45",
+      "type": "image/webp"
+    },
+    "weibo-r40/5109644006261150-2-thumb.webp": {
+      "size": 31114,
+      "sha256": "904b0fd4a28947442624d4be35ac9da05719887b7ee349185dfa245ce6dbadf1",
+      "type": "image/webp"
+    },
+    "weibo-r40/5109644006261150-3.webp": {
+      "size": 201554,
+      "sha256": "58d26ac11c6ef76ac8de80120f76c542160097cf057938684c31c0317ce5bc32",
+      "type": "image/webp"
+    },
+    "weibo-r40/5109644006261150-3-thumb.webp": {
+      "size": 17550,
+      "sha256": "cd106a1b3ad98a0c5be95e39582c725899e8c386dde2c4b65a87c3e782f31931",
+      "type": "image/webp"
+    },
+    "weibo-r40/5109644006261150-4.webp": {
+      "size": 537316,
+      "sha256": "84cefd858e9653b5f87b8ce293eb96868fd8acd05f33216e0816d9c285e69e70",
+      "type": "image/webp"
+    },
+    "weibo-r40/5109644006261150-4-thumb.webp": {
+      "size": 39012,
+      "sha256": "1e3604e4293f4569cc22995cc36c71705757ae4366d1849c8196b628d50f52e9",
+      "type": "image/webp"
+    },
+    "weibo-r40/5109644006261150-5.webp": {
+      "size": 223594,
+      "sha256": "003538af3211c087ec485347d7dbc17f6ecc84c81f97a372f66a5f1af9aac54b",
+      "type": "image/webp"
+    },
+    "weibo-r40/5109644006261150-5-thumb.webp": {
+      "size": 13432,
+      "sha256": "edd2d9dc516397ba8efe47d4c26e84ca1fce0e82b196f491f95d824dc6c65242",
+      "type": "image/webp"
+    },
+    "weibo-r40/5109644006261150-6.webp": {
+      "size": 235854,
+      "sha256": "657e9ebcf6ebd344cf9caac85014e4c30f7df68a7b569067ce2b5a642ae63b25",
+      "type": "image/webp"
+    },
+    "weibo-r40/5109644006261150-6-thumb.webp": {
+      "size": 12710,
+      "sha256": "3918c42fa390c717b977482a0bf826ce75bb1b90316f6b21442df67594f25a82",
+      "type": "image/webp"
+    },
+    "weibo-r40/5109644006261150-7.webp": {
+      "size": 336258,
+      "sha256": "174871fa6d286c5c9e30ab4f2986c3c28a86c123b26e3aa55ca0d47eb30606a4",
+      "type": "image/webp"
+    },
+    "weibo-r40/5109644006261150-7-thumb.webp": {
+      "size": 39682,
+      "sha256": "a13cab9ca0574e0d3edb0dceaeef7ebb21ca6c666120829e9bee0068086235a4",
+      "type": "image/webp"
+    },
+    "weibo-r40/5109644006261150-8.webp": {
+      "size": 458430,
+      "sha256": "992bb567c898e60aca9b262e52f4ba5e47b87f3b7677ba6772aa5f2af0a0290a",
+      "type": "image/webp"
+    },
+    "weibo-r40/5109644006261150-8-thumb.webp": {
+      "size": 16018,
+      "sha256": "90bf3b018b83d64f2d86e0ab23d9912268eefc7bd7f31f9563952aab9b1223a9",
+      "type": "image/webp"
+    },
+    "weibo-r40/5109644006261150-9.webp": {
+      "size": 152964,
+      "sha256": "22a2dfaf5f2da704c7aa54f2bab48429905f726bff63a587ba2701ed82d4b6b5",
+      "type": "image/webp"
+    },
+    "weibo-r40/5109644006261150-9-thumb.webp": {
+      "size": 14032,
+      "sha256": "14ca0e4a9d6111b08e7580b057d41d78fa8d76a3c2a565eb0b5dd7ac11a5151a",
+      "type": "image/webp"
+    },
+    "weibo-r40/5110006536208715-1.webp": {
+      "size": 217804,
+      "sha256": "e58dd08847f3eec1375a82da3364610123f89ed5c47e4e9b9f08fd29726b0ca9",
+      "type": "image/webp"
+    },
+    "weibo-r40/5110006536208715-1-thumb.webp": {
+      "size": 12084,
+      "sha256": "5ef26b15f785d245a93b9956daf9643c8079d4922085912650ac0c7dab7daebf",
+      "type": "image/webp"
+    },
+    "weibo-r40/5110006536208715-2.webp": {
+      "size": 563778,
+      "sha256": "fe9f422c5213c155edaa0ce3e3cdd11cb62ce910c440506ec8248d1039350117",
+      "type": "image/webp"
+    },
+    "weibo-r40/5110006536208715-2-thumb.webp": {
+      "size": 26228,
+      "sha256": "69b8442a826f3713ae84bbdf790d4e3cf732b5518d0dfce30e2f9935e3633f4e",
+      "type": "image/webp"
+    },
+    "weibo-r40/5110006536208715-3.webp": {
+      "size": 893650,
+      "sha256": "0d5b0ecbe9ec99a3cf84e06246f099074ffcb381268873004dcd72734b7d5892",
+      "type": "image/webp"
+    },
+    "weibo-r40/5110006536208715-3-thumb.webp": {
+      "size": 29058,
+      "sha256": "a9ef12b24b7c40510ebe0908f66600d42cac34165aba12643ac1bed36bcffbf2",
+      "type": "image/webp"
+    },
+    "weibo-r40/5110006536208715-4.webp": {
+      "size": 467056,
+      "sha256": "0185562734ba7101715729221e9375b41331c514466a6056f38105d61937c1a1",
+      "type": "image/webp"
+    },
+    "weibo-r40/5110006536208715-4-thumb.webp": {
+      "size": 21270,
+      "sha256": "fa6bab14159a3e0c5894f0995222973e98aa38ccb8fecbcb489785dcc3b204fe",
+      "type": "image/webp"
+    },
+    "weibo-r40/5110006536208715-5.webp": {
+      "size": 516420,
+      "sha256": "3998b0be33de7b74ec0b8d8e3e569100103bd521d75e09ac640f49c355cc6bfa",
+      "type": "image/webp"
+    },
+    "weibo-r40/5110006536208715-5-thumb.webp": {
+      "size": 25592,
+      "sha256": "29ef5d62b8386c4e1840f82958f3c6420ad0a6c4dbf6e907ed3a6f6436c24202",
+      "type": "image/webp"
+    },
+    "weibo-r40/5110006536208715-6.webp": {
+      "size": 952424,
+      "sha256": "5ab2e575f07dc023c64bc52009a5c086f2336d678b646d40c486c26f628189d6",
+      "type": "image/webp"
+    },
+    "weibo-r40/5110006536208715-6-thumb.webp": {
+      "size": 18760,
+      "sha256": "a8d5a943f85f7620f9c7d71b8e2d8bfba892c9b252b07a898fb3941cb0ef8d8d",
+      "type": "image/webp"
+    },
+    "weibo-r40/5110006536208715-7.webp": {
+      "size": 801254,
+      "sha256": "2463fb8b581f25fd1aafcca1e829f25e009cce751aba721c59e2620cd04ca73a",
+      "type": "image/webp"
+    },
+    "weibo-r40/5110006536208715-7-thumb.webp": {
+      "size": 20302,
+      "sha256": "37158e01b05eb894cebcdf3ba1df37d90e33023c8918447ef572aadc9caa2825",
+      "type": "image/webp"
+    },
+    "weibo-r40/5110006536208715-8.webp": {
+      "size": 608642,
+      "sha256": "7e3d0e57ed101a5426f875a9dd770d26ada2a5a25be77e4bf223a40271b6cbfd",
+      "type": "image/webp"
+    },
+    "weibo-r40/5110006536208715-8-thumb.webp": {
+      "size": 24180,
+      "sha256": "6a3a25be6fbd0bb2d9331581c5861d80868042c22ebcc33a9dd08505c70cade6",
+      "type": "image/webp"
+    },
+    "weibo-r40/5110006536208715-9.webp": {
+      "size": 951452,
+      "sha256": "288e0c1c75f249ab5408e53239a0e2f610eec1f9c6226e178479b461a1c4c745",
+      "type": "image/webp"
+    },
+    "weibo-r40/5110006536208715-9-thumb.webp": {
+      "size": 19654,
+      "sha256": "641c400def48df5e52d75f864593d76b1ba8ca7e7e4cc3464a6e2bf1ffb934f5",
+      "type": "image/webp"
+    },
+    "weibo-r40/5110368920406961-1.mp4": {
+      "size": 19478846,
+      "sha256": "3a2e8f171c58ad122f3e0ff295218399f4457f20ffbe66156695447a1411aa87",
+      "type": "video/mp4"
+    },
+    "weibo-r40/5110368920406961-1-poster.jpg": {
+      "size": 30173,
+      "sha256": "ddf3093afc903bc1804194e67a88b415ffcffb0d7666bf42848336f7a7d2d9ef",
+      "type": "image/jpeg"
+    },
+    "weibo-r40/5242078703649283-1.mp4": {
+      "size": 10424236,
+      "sha256": "a327bde9053b767c21aaa9976edc790cb75f235fbbecc3b5f03f579533479b69",
+      "type": "video/mp4"
+    },
+    "weibo-r40/5242078703649283-1-poster.jpg": {
+      "size": 23242,
+      "sha256": "f929fbaccc32ea53eb72a08ee9a8b997ceef2958d69a1c55a9144129bb47b71a",
+      "type": "image/jpeg"
+    },
+    "weibo-r40/5242743023995227-1.webp": {
+      "size": 2497370,
+      "sha256": "cc0c34db11941c467f94b9f55242c4e2cd68d643491c7896acd63d1918827972",
+      "type": "image/webp"
+    },
+    "weibo-r40/5242743023995227-1-thumb.webp": {
+      "size": 21368,
+      "sha256": "a2968c2b743c5284691b46fd4cf6f5bc7419373bc7535f13052f1e1b83a80c9d",
+      "type": "image/webp"
+    },
+    "weibo-r40/5242743023995227-2.webp": {
+      "size": 2669702,
+      "sha256": "5cfc3f14c1d87c6965171303a213b8f317cc2777238ae07e5db02f1fb8a2e868",
+      "type": "image/webp"
+    },
+    "weibo-r40/5242743023995227-2-thumb.webp": {
+      "size": 27796,
+      "sha256": "2c48af5de32cff0f0afa9befb84763d8b78e900d1773e951f43841c81872ff62",
+      "type": "image/webp"
+    },
+    "weibo-r40/5242743023995227-3.webp": {
+      "size": 2328864,
+      "sha256": "fe033dab8e4bc43321584356abedfc468924c497aaef9ec13374f8a92bf9d7ef",
+      "type": "image/webp"
+    },
+    "weibo-r40/5242743023995227-3-thumb.webp": {
+      "size": 24062,
+      "sha256": "f99a5af2bc1525cedf5e6555e1155f04f64d59d885ca71ed26c108dedd054019",
+      "type": "image/webp"
+    },
+    "weibo-r40/5243105428635938-1.webp": {
+      "size": 2343758,
+      "sha256": "6b6a98c305f5f0ae1b1cd49d27cc945a8134f86eb5cb38b59b6847486caa904c",
+      "type": "image/webp"
+    },
+    "weibo-r40/5243105428635938-1-thumb.webp": {
+      "size": 21918,
+      "sha256": "3635fad33b55303b2f52f761bf316496d80d74477658c9f507ba556a73ea6295",
+      "type": "image/webp"
+    }
+  }
+}
