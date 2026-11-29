@@ -1,4 +1,5 @@
-# 生日的秘密房间 · GitHub Pages
+# birthday-secret-room
+
 
 目标仓库：meilul078-stack/birthday-secret-room。此目录为GitHub Pages准备，完整网站在site/；Actions发布该目录。Cloudflare/Supabase整合版另保存在birthday-room-cloud，没有被覆盖。
 
