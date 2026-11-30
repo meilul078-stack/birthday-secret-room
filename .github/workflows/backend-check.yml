@@ -1,0 +1,33 @@
+name: Verify Cloudflare shared guestbook
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'backend/**'
+      - 'scripts/verify-backend.mjs'
+      - 'scripts/verify-shared-ui.mjs'
+      - '.github/workflows/backend-check.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: shared-guestbook-verification
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v6
+      - name: Verify browser transport
+        run: node --test backend/tests/bridge.test.mjs
+      - name: Verify deployed Worker and D1
+        run: node scripts/verify-backend.mjs
+      - name: Install pinned browser verification tool
+        run: npm install --prefix "$RUNNER_TEMP/birthday-browser" --no-save --ignore-scripts playwright@1.62.1
+      - name: Install Chromium
+        run: '"$RUNNER_TEMP/birthday-browser/node_modules/.bin/playwright" install --with-deps chromium'
+      - name: Verify actual guestbook UI across visitors
+        env:
+          PLAYWRIGHT_MODULE: ${{ runner.temp }}/birthday-browser/node_modules/playwright/index.mjs
+        run: node scripts/verify-shared-ui.mjs

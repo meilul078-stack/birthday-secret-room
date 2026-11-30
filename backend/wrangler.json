@@ -5,11 +5,15 @@
   "compatibility_date": "2026-11-29",
   "workers_dev": true,
   "preview_urls": false,
-  "vars": {"ALLOWED_ORIGINS": "[\"https://meilul078-stack.github.io\"]"},
-  "d1_databases": [{
-    "binding": "DB",
-    "database_name": "birthday-room-shared-data",
-    "database_id": "00000000-0000-4000-8000-000000000000",
-    "migrations_dir": "migrations"
-  }]
+  "vars": {
+    "ALLOWED_ORIGINS": "[\"https://meilul078-stack.github.io\",\"https://cfmcomjq.com\"]"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "birthday-room-shared-data",
+      "database_id": "3825284f-2527-4408-a327-3bddf0abe22f",
+      "migrations_dir": "migrations"
+    }
+  ]
 }
