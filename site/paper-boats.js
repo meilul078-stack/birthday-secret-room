@@ -35,8 +35,8 @@ export function mountGuestbook(page){
   if(loading||!alive)return;loading=true;write.disabled=true;archive.disabled=true;showState('正在迎接水面上的纸船…');
   try{
    // Establish the anonymous cookie before requesting the other occupied pages.
-   const first=await api('/birthday-secret-room/api/notes?page=1');
-   const others=await Promise.all(first.counts.filter(c=>c.page!==1&&c.count>0).map(c=>api('/birthday-secret-room/api/notes?page='+c.page)));
+   const first=await api('api/notes?page=1');
+   const others=await Promise.all(first.counts.filter(c=>c.page!==1&&c.count>0).map(c=>api('api/notes?page='+c.page)));
    if(!alive)return;
    notes=[...new Map([first,...others].flatMap(d=>d.notes).map(n=>[n.id,n])).values()];mine=first.mine;ready=true;paint();
   }catch(error){if(alive&&error.name!=='AbortError')showState(error.message,true);}
@@ -53,7 +53,7 @@ export function mountGuestbook(page){
    actions.querySelector('[data-cancel-delete]').addEventListener('click',()=>read(note,opener));
    actions.querySelector('[data-confirm-delete]').addEventListener('click',async e=>{
     const button=e.currentTarget;button.disabled=true;
-    try{await api('/birthday-secret-room/api/notes/'+encodeURIComponent(note.id),'DELETE',{version:note.version});if(!alive)return;d.close();await load();}
+    try{await api('api/notes/'+encodeURIComponent(note.id),'DELETE',{version:note.version});if(!alive)return;d.close();await load();}
     catch(error){if(d.isConnected){actions.querySelector('[role=status]').textContent=error.message;button.disabled=false;}if(error.status===409)load();}
    });
   });
@@ -75,7 +75,7 @@ export function mountGuestbook(page){
    // Lock backdrop dismissal until the server has acknowledged this one write.
    d.style.pointerEvents='none';form.style.pointerEvents='auto';
    try{
-    const result=await api(note?'/birthday-secret-room/api/notes/'+encodeURIComponent(note.id):'/birthday-secret-room/api/notes',note?'PATCH':'POST',body);
+    const result=await api(note?'api/notes/'+encodeURIComponent(note.id):'api/notes',note?'PATCH':'POST',body);
     if(!alive)return;
     mine=result.note;notes=notes.filter(n=>n.id!==result.note.id);notes.push(result.note);
     saving=false;d.style.pointerEvents='';d.querySelector('.dialog-x').disabled=false;

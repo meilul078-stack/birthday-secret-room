@@ -5,3 +5,8 @@ verification/
 node_modules/
 .env
 .dev.vars
+.dev.vars.*
+.env.*
+.wrangler/
+.build/
+premium-audit.json

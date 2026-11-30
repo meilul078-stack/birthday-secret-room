@@ -1,0 +1,7 @@
+{
+  "name": "birthday-room-api-test",
+  "main": "index.js",
+  "compatibility_date": "2026-11-29",
+  "vars": {"ALLOWED_ORIGINS": "[\"https://meilul078-stack.github.io\",\"http://127.0.0.1:8088\"]"},
+  "d1_databases": [{"binding":"DB","database_name":"birthday-room-shared-data-test","database_id":"00000000-0000-4000-8000-000000000001","migrations_dir":"migrations"}]
+}

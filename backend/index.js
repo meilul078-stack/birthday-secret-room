@@ -1,0 +1,42 @@
+import {api} from './core.js';
+const methods=['GET','POST','PATCH','DELETE'];
+const reply=(error,status)=>Response.json({error},{status,headers:{'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}});
+function origins(env){try{const values=JSON.parse(env.ALLOWED_ORIGINS||'[]');return Array.isArray(values)?values.filter(v=>typeof v==='string'&&v!=='*'&&new URL(v).origin===v):[];}catch{return [];}}
+function cors(response,origin){const headers=new Headers(response.headers);headers.set('Access-Control-Allow-Origin',origin);headers.set('Vary','Origin, Authorization');headers.set('Cache-Control','private, no-store');headers.set('X-Content-Type-Options','nosniff');return new Response(response.body,{status:response.status,headers});}
+async function checkedBody(request,limit){
+ if(Number(request.headers.get('Content-Length'))>limit)return {error:413};
+ if(!request.headers.get('Content-Type')?.startsWith('application/json'))return {error:415};
+ const reader=request.body?.getReader();if(!reader)return {error:400};
+ let size=0;const parts=[];
+ try{
+  for(;;){const {done,value}=await reader.read();if(done)break;size+=value.byteLength;if(size>limit){await reader.cancel();return {error:413};}parts.push(value);}
+  const bytes=new Uint8Array(size);let offset=0;for(const part of parts){bytes.set(part,offset);offset+=part.byteLength;}
+  const text=new TextDecoder().decode(bytes),value=JSON.parse(text);if(!value||typeof value!=='object'||Array.isArray(value))return {error:400};
+  return {text};
+ }catch{return {error:400};}finally{reader.releaseLock();}
+}
+export default {async fetch(request,env){
+ const url=new URL(request.url),origin=request.headers.get('Origin'),allowed=origins(env).includes(origin);
+ if(url.pathname==='/healthz'&&['GET','HEAD'].includes(request.method)){
+  let status=200,body={status:'ok',database:'connected'};
+  try{if(!env.DB)throw Error();await env.DB.batch([env.DB.prepare('SELECT id FROM notes LIMIT 1'),env.DB.prepare('SELECT id FROM cakes LIMIT 1')]);}catch{status=503;body={status:'unavailable',database:'unavailable'};}
+  const response=Response.json(body,{status,headers:{'Cache-Control':'no-store'}});return allowed?cors(response,origin):response;
+ }
+ if(!/^\/api\/(notes|cakes)(?:\/[A-Za-z0-9-]{1,50})?$/.test(url.pathname))return reply('没有找到这个页面。',404);
+ if(!allowed)return reply('请从本站页面访问。',403);
+ if(request.method==='OPTIONS'){
+  const requested=request.headers.get('Access-Control-Request-Method'),headers=(request.headers.get('Access-Control-Request-Headers')||'').split(',').map(h=>h.trim().toLowerCase()).filter(Boolean);
+  if(!methods.includes(requested)||headers.some(h=>!['authorization','content-type'].includes(h)))return cors(reply('请求格式不受支持。',400),origin);
+  return new Response(null,{status:204,headers:{'Access-Control-Allow-Origin':origin,'Access-Control-Allow-Methods':methods.join(', '),'Access-Control-Allow-Headers':'Authorization, Content-Type','Access-Control-Max-Age':'600',Vary:'Origin, Access-Control-Request-Method, Access-Control-Request-Headers'}});
+ }
+ if(!methods.includes(request.method))return cors(reply('请求方式不受支持。',405),origin);
+ if(!/^Bearer [a-f0-9]{64}$/.test(request.headers.get('Authorization')||''))return cors(reply('浏览器访问身份无效，请刷新后重试。',401),origin);
+ if(!env.DB)return cors(reply('留言板暂时未连接，请稍后再来。',503),origin);
+ let normalized=request;
+ if(request.method!=='GET'){
+  const body=await checkedBody(request,url.pathname.startsWith('/api/cakes')?180000:5000);
+  if(body.error)return cors(reply(body.error===413?'提交内容过长。':'提交格式有误。',body.error),origin);
+  const headers=new Headers(request.headers);headers.delete('Content-Length');normalized=new Request(request.url,{method:request.method,headers,body:body.text});
+ }
+ try{return cors(await api(normalized,env),origin);}catch{return cors(reply('页面暂时无法读取，请稍后重试。',503),origin);}
+}};

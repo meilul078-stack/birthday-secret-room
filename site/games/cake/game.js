@@ -1,7 +1,7 @@
 'use strict';
 // Calendar journey adds a continuation only after the existing final cake stage.
 const birthdayJourney=new URLSearchParams(location.search).get('journey')==='birthday';
-const birthdayRoomURL='/birthday-secret-room/#birthday';
+const birthdayRoomURL=new URL('../../#birthday',location.href).href;
 const journeyNonce=new URLSearchParams(location.search).get('handoff');
 function nextBirthday(){if(state.stage!=='final')return;if(parent!==window&&journeyNonce)parent.postMessage({type:'cake-studio-next',nonce:journeyNonce,version:1},location.origin);else location.assign(birthdayRoomURL);}
 const canvas=document.querySelector('#scene'),ctx=canvas.getContext('2d'),ui=document.querySelector('#ui'),live=document.querySelector('#live');

@@ -1,6 +1,6 @@
 import fs from 'node:fs';import path from 'node:path';import crypto from 'node:crypto';import {brotliDecompressSync} from 'node:zlib';import {fileURLToPath} from 'node:url';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..'),cloud=path.join(root,'../birthday-room-cloud');
-const out=path.join(root,'site'),base='/birthday-secret-room/';
+const out=path.join(root,'site'),base='';
 if(fs.existsSync(out))throw Error('site already exists; do not overwrite a reviewed release');
 fs.cpSync(path.join(cloud,'public'),out,{recursive:true});
 const manifest=JSON.parse(fs.readFileSync(path.join(cloud,'r2-manifest.json'))),checked=new Set();
@@ -19,7 +19,7 @@ for(const file of files(out)){
  if(!/\.(?:js|mjs|html|css|json|svg)$/.test(file))continue;
  const original=fs.readFileSync(file,'utf8');
  let result=original.replace(/(["'`(])\/(assets|games|api)\//g,(_,quote,kind)=>quote+base+kind+'/');
- result=result.replace(/const birthdayRoomURL='\/#birthday'/,"const birthdayRoomURL='"+base+"#birthday'");
+ result=result.replace(/const birthdayRoomURL='\/#birthday'/,"const birthdayRoomURL=new URL('../../#birthday',location.href).href");
  if(file===path.join(out,'index.html'))result=result.replace('<script type="module" src="loading.js','<script src="pages-api.js?v=1"></script>\n<script type="module" src="loading.js');
  if(result!==original){fs.writeFileSync(file,result);rewritten++;}
 }
