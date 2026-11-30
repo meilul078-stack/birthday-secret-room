@@ -7,6 +7,7 @@ on:
       - 'scripts/verify-backend.mjs'
       - 'scripts/verify-shared-ui.mjs'
       - 'scripts/verify-site-features.mjs'
+      - 'scripts/verify-gacha.mjs'
       - '.github/workflows/backend-check.yml'
   workflow_dispatch:
 permissions:
@@ -28,6 +29,11 @@ jobs:
         run: npm install --prefix "$RUNNER_TEMP/birthday-browser" --no-save --ignore-scripts playwright@1.62.1
       - name: Install Chromium
         run: '"$RUNNER_TEMP/birthday-browser/node_modules/.bin/playwright" install --with-deps chromium'
+      - name: Verify gacha drawing, recovery and persistent three-draw limit
+        env:
+          PLAYWRIGHT_MODULE: ${{ runner.temp }}/birthday-browser/node_modules/playwright/index.mjs
+          BIRTHDAY_VERIFY_BASE: http://cfmcomjq.com/
+        run: node scripts/verify-gacha.mjs
       - name: Verify actual guestbook UI across visitors
         env:
           PLAYWRIGHT_MODULE: ${{ runner.temp }}/birthday-browser/node_modules/playwright/index.mjs

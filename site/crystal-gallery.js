@@ -1,4 +1,4 @@
-import {createGachaAllowance,GACHA_STORAGE_KEY} from './gacha-allowance.js?v=49';
+import {createGachaAllowance,GACHA_STORAGE_KEY} from './gacha-allowance.js?v=secure3';
 import {flake} from './snowflakes.js?v=49';
 import {esc} from './art.js?v=49';
 

@@ -21,7 +21,7 @@ for(const file of files(out)){
  const original=fs.readFileSync(file,'utf8');
  let result=original.replace(/(["'`(])\/(assets|games|api)\//g,(_,quote,kind)=>quote+base+kind+'/');
  result=result.replace(/const birthdayRoomURL='\/#birthday'/,"const birthdayRoomURL=new URL('../../#birthday',location.href).href");
- if(['cake-journey.js','birthday-flow.js'].includes(path.basename(file))){if(!result.includes('import {createHandoffNonce}'))result="import {createHandoffNonce} from './handoff-nonce.js?v=1';\n"+result;result=result.replaceAll('crypto.randomUUID()','createHandoffNonce()');}
+ if(['cake-journey.js','birthday-flow.js','gacha-allowance.js'].includes(path.basename(file))){if(!result.includes('import {createHandoffNonce}'))result="import {createHandoffNonce} from './handoff-nonce.js?v=1';\n"+result;result=result.replaceAll('crypto.randomUUID()','createHandoffNonce()');}
  if(result!==original){fs.writeFileSync(file,result);rewritten++;}
 }
 fs.rmSync(path.join(out,'_headers'),{force:true});fs.writeFileSync(path.join(out,'.nojekyll'),'');

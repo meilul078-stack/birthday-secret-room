@@ -7,7 +7,7 @@ installPointerFeedback();
 import {televisionMarkup,mountTelevisions} from './television-wall.js?v=domain1';
 import {cakeStudioMarkup,mountCakeStudio} from './cake-studio.js?v=domain1';
 import {mazeMarkup,mountBirthdayMaze,birthdayContent,mountBirthday} from './birthday-flow.js?v=secure2';
-import {crystalMarkup,mountCrystals} from './crystal-gallery.js?v=57';
+import {crystalMarkup,mountCrystals} from './crystal-gallery.js?v=secure3';
 import {particleGameMarkup,mountParticleGame} from './particle-game.js?v=49';
 import {gateContent,mountGate} from './gate.js?v=49';
 import {unlockSound,musicToggle,soundButton,syncSoundButton,setRoomSound,pageSound} from './soundscape.js?v=49';

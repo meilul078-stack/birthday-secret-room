@@ -1,9 +1,12 @@
 import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';import vm from 'node:vm';import {webcrypto} from 'node:crypto';
 const source=fs.readFileSync(new URL('../pages-api.js',import.meta.url),'utf8'),frontend='https://meilul078-stack.github.io';
 const memory=()=>{const map=new Map();return {map,getItem:k=>map.get(k)??null,setItem:(k,v)=>map.set(k,v)};};
-function bridge({storage=memory(),endpoint='https://birthday-api.workers.dev',fetcher=async()=>Response.json({ok:true}),locks}={}){
- const c=vm.createContext({URL,Request,Response,Headers,crypto:webcrypto,AbortController,DOMException,setTimeout,clearTimeout,location:{href:frontend+'/birthday-secret-room/',origin:frontend},localStorage:storage,BIRTHDAY_BACKEND:{origin:endpoint},navigator:{locks},fetch:fetcher});vm.runInContext(source,c);return {fetch:c.fetch,storage};
+function bridge({storage=memory(),endpoint='https://birthday-api.workers.dev',fetcher=async()=>Response.json({ok:true}),locks,origin=frontend}={}){
+ const c=vm.createContext({URL,Request,Response,Headers,crypto:webcrypto,AbortController,DOMException,setTimeout,clearTimeout,location:{href:origin+'/birthday-secret-room/',origin},localStorage:storage,BIRTHDAY_BACKEND:{origin:endpoint},navigator:{locks},fetch:fetcher});vm.runInContext(source,c);return {fetch:c.fetch,storage};
 }
+test('public HTTP guestbook explains HTTPS requirement without creating or sending an identity',async()=>{
+ const b=bridge({origin:'http://cfmcomjq.com',fetcher:async()=>{throw Error('Unexpected request');}}),r=await b.fetch('/api/notes');assert.equal(r.status,503);assert.match((await r.json()).error,/HTTPS/);assert.equal(b.storage.map.size,0);
+});
 test('both APIs use the same stable browser identity, omit cookies and retain request semantics',async()=>{
  const calls=[],storage=memory(),b=bridge({storage,fetcher:async(url,init)=>{calls.push({url:String(url),...init});return Response.json({ok:true});}});
  await b.fetch('/api/notes?page=2');await b.fetch('/birthday-secret-room/api/cakes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({drawing:'test'})});
