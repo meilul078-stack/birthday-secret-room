@@ -1,8 +1,8 @@
 # Cloudflare 后端
 
-当前状态：本地实现及 11 项接口/连接测试通过；Cloudflare 官方授权返回 Consent denied，尚未创建远程数据库或部署 Worker。用户决定次日配置授权。前端仍使用明确的未连接提示，没有切换到这个后端。
+2026-11-30 状态：本机 API Token 授权成功，D1 专用数据库已创建并迁移，birthday-room-api 已部署。GitHub 托管环境的真实接口和浏览器跨域预发布检查均已通过；前端连接由 frontend-config.json 和 scripts/backend-files.mjs 统一生成，生产模式 CI 等待 Pages 发布后验证公开网页。部署权限文件仅保存在本机且被 Git 忽略。
 
-Workers 提供 /api/notes 和 /api/cakes，D1 保存共享留言与粉笔画作。无需 Supabase。浏览器访问能力标识与部署账号 Token 完全分开；账号 Token 不可放入 site/。
+当前网页实际使用 /api/notes 纸船留言。代码保留历史 /api/cakes 兼容接口，但网页没有粉笔画入口，本次不新增入口；现有拼装装饰蛋糕小游戏保持原样。D1 为共享留言提供持久存储，无需 Supabase。浏览器访问能力标识与部署账号 Token 完全分开；账号 Token 不可放入 site/。
 
 ## 本机授权
 
@@ -21,3 +21,13 @@ Workers 提供 /api/notes 和 /api/cakes，D1 保存共享留言与粉笔画作�
 授权完成后，先列出数据库避免重复创建，创建 birthday-room-shared-data，应用 migrations/0001_initial.sql，部署 birthday-room-api。数据库为新建资源，不操作旧 Sites 数据。正式站只做少量创建/读取/修改/拒绝他人修改/删除检查，不运行容量填满测试。
 
 Worker 和远程 D1 验证通过后，才将本目录 pages-api.js 复制到 site/，在 site/index.html 中先加载 backend-config.js 再加载 pages-api.js，并把实际 Worker HTTPS 来源写入 backend-config.js。同步构建脚本及缓存版本后提交发布，检查真正公开站点可跨访客读取、仅作者修改。Cloudflare 及域名尚未部署时不能声称已经连接。
+
+## 已部署资源
+
+Worker：birthday-room-api，默认服务地址为 https://birthday-room-api.birthday-secret-space.workers.dev。D1：birthday-room-shared-data，ID 为 3825284f-2527-4408-a327-3bddf0abe22f。允许的前端来源为当前 GitHub Pages 来源及未来的 https://cfmcomjq.com。后者尚未完成 DNS/域名绑定。
+
+本机网络对 workers.dev 解析异常，因此发布验证在 GitHub 托管运行环境完成；不得据此声称中国大陆稳定可用。API 验证只用临时访客创建少量测试留言并在 finally 收回，不运行生产容量填满测试。浏览器检查分别使用两个独立访客及 390px 视口。
+
+部署 Token 过期不影响已运行的后端，但再次部署需要有效授权。后台部署凭据不会进入 Worker 运行变量、前端或 GitHub Actions。
+
+配置同步：frontend-config.json 是公开端点的来源。connected 为 true 时，scripts/backend-files.mjs 将连接器与配置同步到 site/ 并保证先加载配置再加载连接器。构建脚本同样调用此模块，避免重建时退回旧的未连接占位脚本。

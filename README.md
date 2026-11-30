@@ -1,16 +1,13 @@
 # birthday-secret-room
 
+完整前端、音乐、视频、照片和两个小游戏由 GitHub Pages 托管，发布目录为 site/。网站路径兼容项目目录和自定义域名根目录，蛋糕制作到生日页的返回在同源内完成。
 
-目标仓库：meilul078-stack/birthday-secret-room。此目录为GitHub Pages准备，完整网站在site/；Actions发布该目录。Cloudflare/Supabase整合版另保存在birthday-room-cloud，没有被覆盖。
+共享纸船留言后端已部署在用户自己的 Cloudflare Workers + D1，前端通过 backend-config.js 和 pages-api.js 连接。访客可以阅读大家的留言，只能修改或收回当前浏览器自己的纸船；每个浏览器一封信，容量为 10 页各 24 封。清除网站存储或换浏览器不会继承作者身份。账号部署 Token 不进入网页或 GitHub；无需 Supabase。
 
-预期项目路径：`/birthday-secret-room/`。完整素材与两个游戏均随仓库提供；MediaPipe脚本、WASM及模型已解压为静态文件，不依赖Worker返回压缩头。
+原有制作蛋糕小游戏和寻找钥匙小游戏保持原样。历史粉笔画代码没有当前页面入口，本次不新增画蛋糕入口。旧 Sites 的留言数据没有迁移，新 D1 数据库从空数据开始。
 
-GitHub Pages只托管静态网站。页面、音乐、视频和游戏保留；跨访客共享留言及蛋糕画作保存尚未连接后端，页面会明确显示未连接，不会伪装保存成功。原Sites/D1历史记录未迁移。可随后接入Cloudflare Worker + Supabase。
+对外域名目标为 https://cfmcomjq.com/，尚未完成阿里云 DNS 与 GitHub 自定义域名绑定，详见 deployment/custom-domain/README.md。Workers 默认域名在本机网络中解析异常；GitHub 托管环境执行真实接口与浏览器检查，不承诺中国大陆稳定访问。
 
-当前后端方案已改为 Cloudflare Workers + D1，准备文件在 backend/，尚未获得有效部署授权，尚未上线；Supabase 不参与本次后端。详见 backend/README.md。
+本地预览：node scripts/preview.mjs。backend/README.md 记录后端资源及本机授权方法；scripts/backend-files.mjs 统一生成前端连接文件，构建脚本同步使用该模块。只有验证后将 backend/frontend-config.json 的 connected 设为 true，构建才允许接入。
 
-对外域名目标为 https://cfmcomjq.com/，以去除访客地址中的账号名称；当前尚未配置阿里云 DNS 和 GitHub 域名绑定，详见 deployment/custom-domain/README.md。网站路径已经准备为同时兼容项目目录和域名根目录。
-
-公开访问的Pages网址以GitHub实际发布返回为准，当前不绑定cfmcomjq.com。用户已同意公开此仓库的源码与素材，使用GitHub Pages发布；原Cloudflare/Supabase方案另行保留。
-
-本地预览：`node scripts/preview.mjs`。发布前在仓库Settings → Pages选择GitHub Actions。此目录需作为仓库根目录推送，保留.github目录。不要把整个24生日工作区推送上去。
+GitHub Actions 的 backend-check.yml 检查真实 Worker/D1 和两位独立浏览器访客；已连接模式等待 Pages 发布后直接检查公开网页。pages.yml 发布 site/。容量测试仅对本地 D1 运行，生产检查只创建少量临时留言并立即收回。

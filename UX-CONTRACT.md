@@ -15,6 +15,8 @@ Client identity security design: a browser generates a random256-bit visitor cap
 
 CORS permits only configured exact origins, never wildcard. Writes additionally require the visitor capability, valid JSON, streaming body bounds and server-side ownership/version checks. Backend JSON never exposes the owner hash or visitor capability. Unauthorized edits/deletes are rejected even if the frontend is bypassed.
 
-No automatic retry of mutations. Timeout after submission says the outcome is unconfirmed and asks the visitor to refresh before retrying; form/drawing remains. No claim of shared storage until an actual Worker and D1 database are deployed and verified. The live site's unconnected adapter remains until this is complete.
+No automatic retry of mutations. Timeout after submission says the outcome is unconfirmed and asks the visitor to refresh before retrying; form/drawing remains. Deployment gate: enable the frontend only after the real Worker/D1 and staged browser tests pass. November30 those checks passed, and frontend-config.json now enables the shared transport. CI in connected mode waits for Pages and tests the public webpage without transport overrides.
 
 Navigation, artwork, animation, sound, overlays and existing visual tokens remain unchanged. Both notes and cake drawings use the same transport, identity and error handling.
+
+Current-route correction November30: the live chalkboard links only to the shared paper-boat guestbook. cakeStudio is a legacy unlinked route, not an active user feature. Preserve the existing decoration-based cakeGame exactly and do not add a drawing entry. Legacy drawing API validation remains for compatibility; user-facing verification and release wording focus on actual shared notes.
