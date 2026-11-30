@@ -15,12 +15,17 @@ if(mode==='live'){
 const browser=await chromium.launch({headless:true}),contexts=[],errors=[];let a,note;
 async function visitor(width){
  const context=await browser.newContext({viewport:{width,height:900},reducedMotion:'reduce'});contexts.push(context);
+ const network=[];let intercepted=0;
  if(mode==='staged'){
   await context.addInitScript(value=>globalThis.BIRTHDAY_BACKEND=value,{origin:config.origin});
-  await context.route('**/pages-api.js*',route=>route.fulfill({path:new URL('../backend/pages-api.js',import.meta.url).pathname,contentType:'application/javascript'}));
+  await context.route('**/pages-api.js*',route=>{intercepted++;return route.fulfill({path:new URL('../backend/pages-api.js',import.meta.url).pathname,contentType:'application/javascript'});});
  }
  const page=await context.newPage();page.setDefaultTimeout(25000);page.on('pageerror',e=>errors.push(e.message));
- await page.goto(base+'?check='+Date.now()+'#guestbook');await page.waitForFunction(()=>document.querySelector('.river-write')&&!document.querySelector('.river-write').disabled,undefined,{timeout:45000});
+ page.on('response',r=>{if(r.url().startsWith(config.origin)||r.status()>=400)network.push({url:r.url(),status:r.status()});});
+ page.on('requestfailed',r=>network.push({url:r.url(),failure:r.failure()?.errorText}));
+ await page.goto(base+'?check='+Date.now()+'#guestbook');
+ try{await page.waitForFunction(()=>document.querySelector('.river-write')&&!document.querySelector('.river-write').disabled,undefined,{timeout:45000});}
+ catch(error){console.log(JSON.stringify({mode,intercepted,network,scriptErrors:errors,state:await page.locator('.river-state').textContent().catch(()=>null),title:await page.title()}));throw error;}
  return page;
 }
 const writeResponse=(page,method)=>page.waitForResponse(r=>r.url().startsWith(config.origin+'/api/notes')&&r.request().method()===method);
