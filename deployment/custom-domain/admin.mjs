@@ -38,10 +38,25 @@ if(command==='status'){
  const result=await request('cloudflare',path+'?type=A&name='+domain);
  if(result.length!==4||result.some(r=>r.proxied)||!expected.every(ip=>result.some(r=>r.content===ip)))throw Error('DNS verification did not match expected four records');
  console.log(JSON.stringify({dnsOnly:true,records:summarize(result)},null,2));
+}else if(command==='requeue-certificate'){
+ const endpoint='/repos/'+repo+'/pages',site=await request('github',endpoint);
+ if(site.cname!==domain||site.https_enforced)throw Error('Unexpected Pages state; review before restarting certificate provisioning');
+ // GitHub's documented certificate recovery: remove and immediately save the same domain.
+ await request('github',endpoint,'PUT',{cname:null});
+ try{await request('github',endpoint,'PUT',{cname:domain});}
+ catch(error){await request('github',endpoint,'PUT',{cname:domain});throw error;}
+ const result=await request('github',endpoint);
+ if(result.cname!==domain)throw Error('Domain restoration did not verify');
+ console.log(JSON.stringify({cname:result.cname,certificateProvisioningRestarted:true,https:result.https_enforced}));
 }else if(command==='bind-github'||command==='enforce-https'){
  const site=await request('github','/repos/'+repo+'/pages');
  if(site.cname&&site.cname!==domain)throw Error('A different domain is already configured; review before changing it');
  if(command==='enforce-https'&&site.cname!==domain)throw Error('Bind the reviewed domain first');
+ if(command==='enforce-https'){
+  // Fail closed: never force visitors onto an endpoint with an untrusted certificate.
+  const probe=await fetch('https://'+domain+'/',{redirect:'error',signal:AbortSignal.timeout(25000)});
+  if(!probe.ok)throw Error('Public HTTPS is not ready: '+probe.status);
+ }
  await request('github','/repos/'+repo+'/pages','PUT',command==='bind-github'?{cname:domain}:{https_enforced:true});
  const result=await request('github','/repos/'+repo+'/pages');console.log(JSON.stringify({cname:result.cname,https:result.https_enforced,url:result.html_url}));
-}else throw Error('Use status, fix-dns, bind-github, or enforce-https');
+}else throw Error('Use status, fix-dns, bind-github, requeue-certificate, or enforce-https');
