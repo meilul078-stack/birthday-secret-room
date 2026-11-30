@@ -21,9 +21,11 @@ for(const file of files(out)){
  const original=fs.readFileSync(file,'utf8');
  let result=original.replace(/(["'`(])\/(assets|games|api)\//g,(_,quote,kind)=>quote+base+kind+'/');
  result=result.replace(/const birthdayRoomURL='\/#birthday'/,"const birthdayRoomURL=new URL('../../#birthday',location.href).href");
+ if(['cake-journey.js','birthday-flow.js'].includes(path.basename(file))){if(!result.includes('import {createHandoffNonce}'))result="import {createHandoffNonce} from './handoff-nonce.js?v=1';\n"+result;result=result.replaceAll('crypto.randomUUID()','createHandoffNonce()');}
  if(result!==original){fs.writeFileSync(file,result);rewritten++;}
 }
 fs.rmSync(path.join(out,'_headers'),{force:true});fs.writeFileSync(path.join(out,'.nojekyll'),'');
+fs.copyFileSync(path.join(root,'scripts/handoff-nonce.js'),path.join(out,'handoff-nonce.js'));
 syncBackend(out);
 const all=files(out),size=all.reduce((n,p)=>n+fs.statSync(p).size,0),max=Math.max(...all.map(p=>fs.statSync(p).size));
 if(size>=1024**3||max>=100*1024**2)throw Error('GitHub Pages/repository file limit exceeded');

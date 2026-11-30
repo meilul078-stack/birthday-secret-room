@@ -1,16 +1,17 @@
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
 const {chromium}=await import(process.env.PLAYWRIGHT_MODULE);
-const config=JSON.parse(fs.readFileSync(new URL('../backend/frontend-config.json',import.meta.url))),base='https://meilul078-stack.github.io/birthday-secret-room/';
+const config=JSON.parse(fs.readFileSync(new URL('../backend/frontend-config.json',import.meta.url))),base=config.siteURL||'https://meilul078-stack.github.io/birthday-secret-room/',version=config.version||'cf1';
 const mode=config.connected?'live':'staged';
 if(mode==='live'){
- const deadline=Date.now()+180000;let ready=false;
+ const deadline=Date.now()+300000;let ready=false,lastError='';
  while(Date.now()<deadline){
-  const r=await fetch(base+'?backend-check='+Date.now(),{signal:AbortSignal.timeout(15000)});const html=await r.text();
-  if(r.ok&&html.includes('backend-config.js?v=cf1')&&html.includes('pages-api.js?v=cf1')){ready=true;break;}
+  try{const r=await fetch(base+'?backend-check='+Date.now(),{signal:AbortSignal.timeout(15000)});const html=await r.text();
+   if(r.ok&&html.includes('backend-config.js?v='+version)&&html.includes('pages-api.js?v='+version)){ready=true;break;}
+  }catch(error){lastError=error.cause?.code||error.name;}
   await new Promise(resolve=>setTimeout(resolve,5000));
  }
- assert.ok(ready,'Waited for public frontend deployment, but Cloudflare bridge is not published');
+ assert.ok(ready,'Public HTTPS frontend/bridge is not ready: '+lastError);
 }
 const browser=await chromium.launch({headless:true}),contexts=[],errors=[];let a,note;
 async function visitor(width){

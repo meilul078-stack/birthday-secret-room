@@ -1,4 +1,6 @@
 {
-  "origin": "https://birthday-room-api.birthday-secret-space.workers.dev",
-  "connected": true
+  "origin": "https://api.cfmcomjq.com",
+  "connected": true,
+  "siteURL": "https://cfmcomjq.com/",
+  "version": "cf2"
 }

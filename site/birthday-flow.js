@@ -1,8 +1,9 @@
 import {releaseMedia} from './soundscape.js?v=49';
+import {createHandoffNonce} from './handoff-nonce.js?v=1';
 import {mountFallingSnow} from './snowflakes.js?v=49';
 import {scene,fitArtwork,target,link} from './art.js?v=49';
 export const mazeMarkup='<section class="birthday-maze" aria-label="寻找心室的钥匙"><iframe title="寻找心室的钥匙游戏" src="about:blank" allow="autoplay"></iframe><a class="maze-back" href="#room">回到房间</a><div class="maze-error" role="status" hidden>游戏暂时未能打开。<button type="button" data-retry>重试</button></div></section>';
-export function mountBirthdayMaze(root,returnRoom){const iframe=root.querySelector('iframe'),error=root.querySelector('.maze-error'),nonce=crypto.randomUUID();let consumed=false,timer;
+export function mountBirthdayMaze(root,returnRoom){const iframe=root.querySelector('iframe'),error=root.querySelector('.maze-error'),nonce=createHandoffNonce();let consumed=false,timer;
  function load(){error.hidden=true;clearTimeout(timer);iframe.src='assets/heart-garden/index.html?handoff='+encodeURIComponent(nonce);timer=setTimeout(()=>error.hidden=false,25000);}
  const receive=e=>{if(e.origin!==location.origin||e.source!==iframe.contentWindow||e.data?.nonce!==nonce||e.data?.version!==1)return;if(e.data.type==='birthday-maze-ready'){clearTimeout(timer);error.hidden=true;}if(e.data.type==='birthday-maze-won'&&!consumed){consumed=true;clearTimeout(timer);root.querySelector('.birthday-maze').setAttribute('aria-label','已获得心室钥匙');}if(e.data.type==='birthday-maze-return'&&consumed)returnRoom();};
  addEventListener('message',receive);root.querySelector('[data-retry]').onclick=load;load();return()=>{clearTimeout(timer);removeEventListener('message',receive);iframe.src='about:blank';};}

@@ -6,6 +6,7 @@ on:
       - 'backend/**'
       - 'scripts/verify-backend.mjs'
       - 'scripts/verify-shared-ui.mjs'
+      - 'scripts/verify-site-features.mjs'
       - '.github/workflows/backend-check.yml'
   workflow_dispatch:
 permissions:
@@ -16,7 +17,7 @@ concurrency:
 jobs:
   verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v6
       - name: Verify browser transport
@@ -31,3 +32,7 @@ jobs:
         env:
           PLAYWRIGHT_MODULE: ${{ runner.temp }}/birthday-browser/node_modules/playwright/index.mjs
         run: node scripts/verify-shared-ui.mjs
+      - name: Verify camera, gesture runtime, maze and full cake journey
+        env:
+          PLAYWRIGHT_MODULE: ${{ runner.temp }}/birthday-browser/node_modules/playwright/index.mjs
+        run: node scripts/verify-site-features.mjs

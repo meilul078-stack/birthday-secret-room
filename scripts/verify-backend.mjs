@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {randomBytes} from 'node:crypto';
-const {origin:base}=JSON.parse(fs.readFileSync(new URL('../backend/frontend-config.json',import.meta.url)));
+const {origin:base,siteURL}=JSON.parse(fs.readFileSync(new URL('../backend/frontend-config.json',import.meta.url)));
 if(new URL(base).protocol!=='https:')throw Error('Production verification requires HTTPS');
-const origin='https://meilul078-stack.github.io',a=randomBytes(32).toString('hex'),b=randomBytes(32).toString('hex');let note;
+const origin=new URL(siteURL||'https://meilul078-stack.github.io/birthday-secret-room/').origin,a=randomBytes(32).toString('hex'),b=randomBytes(32).toString('hex');let note;
 async function call(key,path,method='GET',body,source=origin){const r=await fetch(base+path,{method,headers:{Origin:source,Authorization:'Bearer '+key,...(body===undefined?{}:{'Content-Type':'application/json'})},body:body===undefined?undefined:JSON.stringify(body),signal:AbortSignal.timeout(20000)});return {status:r.status,data:await r.json(),headers:r.headers};}
 try{
  const health=await fetch(base+'/healthz',{signal:AbortSignal.timeout(20000)});assert.equal(health.status,200);assert.equal((await health.json()).database,'connected');

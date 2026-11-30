@@ -24,7 +24,7 @@ Worker 和远程 D1 验证通过后，才将本目录 pages-api.js 复制到 sit
 
 ## 已部署资源
 
-Worker：birthday-room-api，默认服务地址为 https://birthday-room-api.birthday-secret-space.workers.dev。D1：birthday-room-shared-data，ID 为 3825284f-2527-4408-a327-3bddf0abe22f。允许的前端来源为当前 GitHub Pages 来源及未来的 https://cfmcomjq.com。后者尚未完成 DNS/域名绑定。
+Worker：birthday-room-api，默认服务地址为 https://birthday-room-api.birthday-secret-space.workers.dev。D1：birthday-room-shared-data，ID 为 3825284f-2527-4408-a327-3bddf0abe22f。允许的前端来源为当前 GitHub Pages 来源及未来的 https://cfmcomjq.com。正式域名及后端域名均已绑定，Cloudflare 已激活；网页接口正在切换到 https://api.cfmcomjq.com，主域名证书签发由 GitHub 处理。
 
 本机网络对 workers.dev 解析异常，因此发布验证在 GitHub 托管运行环境完成；不得据此声称中国大陆稳定可用。API 验证只用临时访客创建少量测试留言并在 finally 收回，不运行生产容量填满测试。浏览器检查分别使用两个独立访客及 390px 视口。
 
