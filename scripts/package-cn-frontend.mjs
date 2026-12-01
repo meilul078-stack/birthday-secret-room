@@ -16,7 +16,7 @@ try{
  const manifest={frontendOrigin:'https://cn.cfmcomjq.com',backendOrigin:config.origin,overseasOrigin:'https://cfmcomjq.com',sourceCommit:execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim(),createdAt:new Date().toISOString(),icpStatus:'under-review',publiclyDeployed:false,backendIncluded:false,bytes:entries.reduce((n,e)=>n+e.bytes,0),files:entries};
  fs.writeFileSync(path.join(temp,'manifest.json'),JSON.stringify(manifest,null,2)+'\n');
  execFileSync('python3',[path.join(temp,'verify-package.py')],{stdio:'inherit'});
- fs.mkdirSync(path.dirname(archive),{recursive:true});execFileSync('tar',['-czf',archive,'-C',temp,'.'],{stdio:'inherit'});
+ fs.mkdirSync(path.dirname(archive),{recursive:true});execFileSync('tar',['-czf',archive,'-C',temp,'.'],{stdio:'inherit',env:{...process.env,COPYFILE_DISABLE:'1',LC_ALL:'C'}});
  const checksum=sha(archive);fs.writeFileSync(archive+'.sha256',checksum+'  '+path.basename(archive)+'\n');
  console.log(JSON.stringify({archive,sha256:checksum,sourceCommit:manifest.sourceCommit,files:entries.length,MiB:Math.round(manifest.bytes/1048576*100)/100,publiclyDeployed:false}));
 }finally{fs.rmSync(temp,{recursive:true,force:true});}
