@@ -16,7 +16,7 @@
   const url=new URL(typeof input==='string'||input instanceof URL?input:input.url,location.href);
   const match=url.pathname.match(/^\/(?:birthday-secret-room\/)?(api\/(?:notes|cakes)(?:\/[A-Za-z0-9-]{1,50})?)$/);
   if(url.origin!==location.origin||!match)return original(input,init);
-  if(url.protocol!=='https:'&&!['localhost','127.0.0.1','[::1]'].includes(url.hostname))return unavailable('留言需要使用 HTTPS 安全网址。请在本站证书生效后，通过 https://cfmcomjq.com 打开并重试。');
+  if(url.protocol!=='https:'&&!['localhost','127.0.0.1','[::1]'].includes(url.hostname))return unavailable('留言需要使用 HTTPS 安全网址。请通过 '+url.origin.replace(/^http:/,'https:')+' 打开后重试。');
   let endpoint;
   try{endpoint=new URL(globalThis.BIRTHDAY_BACKEND?.origin||'');if(endpoint.protocol!=='https:'||endpoint.username||endpoint.password||endpoint.pathname!=='/'||endpoint.search||endpoint.hash)throw Error();}catch{return unavailable('共享留言和画作保存尚未连接数据库，请稍后再来。');}
   let token;try{token=await identity();}catch{return unavailable('浏览器暂时无法保存访问身份，请允许本站存储后重试。');}

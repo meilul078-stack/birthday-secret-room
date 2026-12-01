@@ -31,3 +31,5 @@ Worker：birthday-room-api，默认服务地址为 https://birthday-room-api.bir
 部署 Token 过期不影响已运行的后端，但再次部署需要有效授权。后台部署凭据不会进入 Worker 运行变量、前端或 GitHub Actions。
 
 配置同步：frontend-config.json 是公开端点的来源。connected 为 true 时，scripts/backend-files.mjs 将连接器与配置同步到 site/ 并保证先加载配置再加载连接器。构建脚本同样调用此模块，避免重建时退回旧的未连接占位脚本。
+
+国内入口配置准备（2026-12-01）：允许来源加入 https://cn.cfmcomjq.com，保留国外主域名及原 GitHub 来源。新增来源只允许访问同一个生日站 API，不改变 D1 数据、归属权限、版本冲突和容量限制。实际域名页面待备案、服务器、DNS、HTTPS完成；HTTP 错误提示按当前入口生成 HTTPS 地址，不将国内访客引到国外入口。

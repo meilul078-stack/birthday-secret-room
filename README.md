@@ -13,3 +13,5 @@
 GitHub Actions 的 backend-check.yml 检查真实 Worker/D1 和两位独立浏览器访客；已连接模式等待 Pages 发布后直接检查公开网页。pages.yml 发布 site/。容量测试仅对本地 D1 运行，生产检查只创建少量临时留言并立即收回。
 
 摄像头、手势互动需要有效 HTTPS。游戏握手使用安全随机数，兼容缺少 crypto.randomUUID 的浏览器，不使用 Math.random。新增验证覆盖模拟摄像头拍照/重拍/释放、真实 MediaPipe 模型准备与推理、手势控制器、迷宫启动和蛋糕完整制作到生日页返回；模拟设备不代表已经测试用户的实际摄像头或操作系统授权。
+
+国内第二入口准备（2026-12-01）：用户选定 cn.cfmcomjq.com → 阿里云 ECS，国外 cfmcomjq.com → GitHub Pages，两者共用现有 Cloudflare Workers/D1。备案审核中，未在 ECS 正式部署或切换 DNS。前端包与 Nginx 模板见 deployment/aliyun-cn/README.md；使用 scripts/package-cn-frontend.mjs 从最新版 site 打包，不创建第二份数据库。

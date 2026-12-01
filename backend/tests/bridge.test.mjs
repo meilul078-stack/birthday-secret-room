@@ -5,7 +5,7 @@ function bridge({storage=memory(),endpoint='https://birthday-api.workers.dev',fe
  const c=vm.createContext({URL,Request,Response,Headers,crypto:webcrypto,AbortController,DOMException,setTimeout,clearTimeout,location:{href:origin+'/birthday-secret-room/',origin},localStorage:storage,BIRTHDAY_BACKEND:{origin:endpoint},navigator:{locks},fetch:fetcher});vm.runInContext(source,c);return {fetch:c.fetch,storage};
 }
 test('public HTTP guestbook explains HTTPS requirement without creating or sending an identity',async()=>{
- const b=bridge({origin:'http://cfmcomjq.com',fetcher:async()=>{throw Error('Unexpected request');}}),r=await b.fetch('/api/notes');assert.equal(r.status,503);assert.match((await r.json()).error,/HTTPS/);assert.equal(b.storage.map.size,0);
+ for(const origin of ['http://cfmcomjq.com','http://cn.cfmcomjq.com']){const b=bridge({origin,fetcher:async()=>{throw Error('Unexpected request');}}),r=await b.fetch('/api/notes');assert.equal(r.status,503);assert.ok((await r.json()).error.includes(origin.replace('http:','https:')));assert.equal(b.storage.map.size,0);}
 });
 test('both APIs use the same stable browser identity, omit cookies and retain request semantics',async()=>{
  const calls=[],storage=memory(),b=bridge({storage,fetcher:async(url,init)=>{calls.push({url:String(url),...init});return Response.json({ok:true});}});
