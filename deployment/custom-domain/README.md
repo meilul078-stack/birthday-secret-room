@@ -1,5 +1,9 @@
 # 正式域名配置
 
+2026-12-03 迁移已完成：cfmcomjq.com → ECS，global.cfmcomjq.com → GitHub。主域名公网 HTTPS、备案页脚和关键资源校验通过；global 证书校验通过且强制 HTTPS 已开启。Cloudflare 名称服务器、api 记录和共享数据库保持原配置。根域名四条旧 GitHub A 记录已替换为一个 DNS only ECS A 记录，global 使用 DNS only CNAME。变更前 DNS/Pages 快照保存在本机 outputs。www 和旧 cn 不作为已验收入口。
+
+下文为旧的主域名 GitHub 绑定记录，证书等待等状态仅表示当时情况。admin.mjs 仍可读取状态；检测到新本机方案时会拒绝旧写入命令，避免把主域名重新指回 GitHub。
+
 网站入口为 https://cfmcomjq.com/，留言 API 为 https://api.cfmcomjq.com。用户已授权代办域名配置。域名仍在阿里云续费，DNS 由 Cloudflare 托管。
 
 2026-11-30：阿里云已切换为 carl.ns.cloudflare.com、marge.ns.cloudflare.com；Cloudflare 区域已 Active。GitHub Pages cname 已设为 cfmcomjq.com，API 已绑定 birthday-room-api。主域名 HTTPS 证书仍由 GitHub 签发；只有证书真实校验通过后才启用 HTTPS enforcement，不跳过证书校验。

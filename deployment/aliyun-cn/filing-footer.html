@@ -1,0 +1,17 @@
+<style id="birthday-filing-style">
+#birthday-filing[hidden]{display:none}
+#birthday-filing{position:fixed;left:0;right:0;bottom:0;z-index:80;padding:3px 8px calc(3px + env(safe-area-inset-bottom,0px));text-align:center;pointer-events:none;font:11px/1.6 system-ui,sans-serif}
+#birthday-filing a{display:inline-block;padding:1px 6px;color:#eee;background:rgba(0,0,0,.65);border-radius:3px;text-decoration:underline;pointer-events:auto}
+</style>
+<footer id="birthday-filing" aria-label="网站备案信息" hidden><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">蜀ICP备2026077213号-1</a></footer>
+<script>
+(()=>{
+ const footer=document.getElementById('birthday-filing');
+ function syncFiling(){
+  const page=location.hash.slice(1).split('?')[0]||'splash';
+  footer.hidden=location.hostname!=='cfmcomjq.com'||!['splash','home','room'].includes(page);
+ }
+ addEventListener('hashchange',syncFiling);
+ syncFiling();
+})();
+</script>

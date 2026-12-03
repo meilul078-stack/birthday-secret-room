@@ -33,3 +33,5 @@ Worker：birthday-room-api，默认服务地址为 https://birthday-room-api.bir
 配置同步：frontend-config.json 是公开端点的来源。connected 为 true 时，scripts/backend-files.mjs 将连接器与配置同步到 site/ 并保证先加载配置再加载连接器。构建脚本同样调用此模块，避免重建时退回旧的未连接占位脚本。
 
 国内入口配置准备（2026-12-01）：允许来源加入 https://cn.cfmcomjq.com，保留国外主域名及原 GitHub 来源。新增来源只允许访问同一个生日站 API，不改变 D1 数据、归属权限、版本冲突和容量限制。实际域名页面待备案、服务器、DNS、HTTPS完成；HTTP 错误提示按当前入口生成 HTTPS 地址，不将国内访客引到国外入口。
+
+域名方案更新（2026-12-03）：国内主站 https://cfmcomjq.com 已切到 ECS，GitHub 海外站已绑定 https://global.cfmcomjq.com，两个入口 HTTPS 均通过校验。允许列表增加精确的 global 来源，迁移期间保留 root、cn 和 GitHub 默认来源。更新后的 Worker 已部署，三个来源共享留言读写、归属权限、冲突版本和外部来源拒绝检查通过；国内两访客浏览器留言检查通过。Worker 自定义域名和 D1 资源不变，临时测试留言已删除。

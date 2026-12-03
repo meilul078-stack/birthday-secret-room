@@ -22,6 +22,10 @@ async function request(provider,path,method='GET',body){
 const path='/zones/'+zone+'/dns_records';
 const summarize=records=>records.map(r=>({id:r.id,type:r.type,name:r.name,content:r.content,proxied:r.proxied,ttl:r.ttl}));
 const command=process.argv[2];
+const migrationPlan=new URL('../aliyun-cn/target.local.json',import.meta.url);
+if(command!=='status'&&fs.existsSync(migrationPlan)&&JSON.parse(fs.readFileSync(migrationPlan,'utf8')).frontendOrigin==='https://cfmcomjq.com'){
+ throw Error('Legacy GitHub root-domain writes disabled: the selected plan moves cfmcomjq.com to ECS and GitHub to global.cfmcomjq.com. Complete the reviewed migration before changing DNS or Pages.');
+}
 if(command==='status'){
  const records=await request('cloudflare',path);console.log(JSON.stringify({dns:summarize(records)},null,2));
  const site=await request('github','/repos/'+repo+'/pages');console.log(JSON.stringify({cname:site.cname,https:site.https_enforced,url:site.html_url,certificate:site.https_certificate}));

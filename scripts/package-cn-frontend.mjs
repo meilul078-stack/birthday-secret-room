@@ -11,10 +11,16 @@ function sha(file){const hash=createHash('sha256'),buffer=Buffer.alloc(1048576),
 try{
  for(const file of walk(source))if(/(?:^|\/)(?:\.env[^/]*|[^/]*\.sqlite(?:-[^/]*)?|[^/]*\.(?:pem|key))$/.test(file))throw Error('Private/runtime file in frontend');
  fs.cpSync(source,path.join(temp,'public'),{recursive:true});fs.cpSync(path.join(templates,'nginx'),path.join(temp,'nginx'),{recursive:true});
+ const indexPath=path.join(temp,'public/index.html'),index=fs.readFileSync(indexPath,'utf8'),footer=fs.readFileSync(path.join(templates,'filing-footer.html'),'utf8');
+ if(index.includes('birthday-filing')||(index.match(/<\/body>/g)||[]).length!==1)throw Error('Unexpected frontend filing footer structure');
+ fs.writeFileSync(indexPath,index.replace('</body>',footer+'\n</body>'));
  fs.copyFileSync(path.join(templates,'README.md'),path.join(temp,'README.md'));fs.copyFileSync(path.join(templates,'verify-package.py'),path.join(temp,'verify-package.py'));
  const entries=walk(temp).sort().map(file=>({path:path.relative(temp,file).split(path.sep).join('/'),bytes:fs.statSync(file).size,sha256:sha(file)}));
- const manifest={frontendOrigin:'https://cn.cfmcomjq.com',backendOrigin:config.origin,overseasOrigin:'https://cfmcomjq.com',sourceCommit:execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim(),createdAt:new Date().toISOString(),icpStatus:'under-review',publiclyDeployed:false,backendIncluded:false,bytes:entries.reduce((n,e)=>n+e.bytes,0),files:entries};
+ const manifest={frontendOrigin:'https://cfmcomjq.com',backendOrigin:config.origin,overseasOrigin:'https://global.cfmcomjq.com',sourceCommit:execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim(),createdAt:new Date().toISOString(),icpStatus:'approved-user-reported',icpNumber:'\u8700ICP\u59072026077213\u53f7-1',icpFooterStatus:'included-on-domestic-home-routes',publiclyDeployed:false,backendIncluded:false,bytes:entries.reduce((n,e)=>n+e.bytes,0),files:entries};
  fs.writeFileSync(path.join(temp,'manifest.json'),JSON.stringify(manifest,null,2)+'\n');
+ // mkdtemp creates mode 0700; tar preserves it on extraction into a release.
+ // The Nginx worker must be able to traverse this public release directory.
+ fs.chmodSync(temp,0o755);
  execFileSync('python3',[path.join(temp,'verify-package.py')],{stdio:'inherit'});
  fs.mkdirSync(path.dirname(archive),{recursive:true});execFileSync('tar',['-czf',archive,'-C',temp,'.'],{stdio:'inherit',env:{...process.env,COPYFILE_DISABLE:'1',LC_ALL:'C'}});
  const checksum=sha(archive);fs.writeFileSync(archive+'.sha256',checksum+'  '+path.basename(archive)+'\n');

@@ -32,7 +32,7 @@ jobs:
       - name: Verify gacha drawing, recovery and persistent three-draw limit
         env:
           PLAYWRIGHT_MODULE: ${{ runner.temp }}/birthday-browser/node_modules/playwright/index.mjs
-          BIRTHDAY_VERIFY_BASE: http://cfmcomjq.com/
+          BIRTHDAY_VERIFY_BASE: https://cfmcomjq.com/
         run: node scripts/verify-gacha.mjs
       - name: Verify actual guestbook UI across visitors
         env:
