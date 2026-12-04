@@ -1,6 +1,6 @@
 import {fireflies} from './effects.js?v=49';
-import {cameraMarkup} from './camera-booth.js?v=secure2';
-export {mountCamera} from './camera-booth.js?v=secure2';
+import {cameraMarkup} from './camera-booth.js?v=photo1';
+export {mountCamera} from './camera-booth.js?v=photo1';
 export {guestbookContent,mountGuestbook} from './paper-boats.js?v=domain1';
 export function wallContent(route){
  if(route==='camera')return cameraMarkup();
