@@ -3,12 +3,13 @@ import {esc} from './art.js?v=49';
 import {dialog} from './dialogs.js?v=49';
 import {boatArt,foldLetter} from './paper-fold.js?v=49';
 
-export function guestbookContent(){return `<section class="boat-river" aria-label="纸船留言"><div class="river-water" aria-hidden="true"></div><canvas class="river-sunlight" aria-hidden="true"></canvas><header class="river-header"><a href="#chalkboard" class="river-back">‹ 返回黑板</a><button type="button" class="river-write" disabled>写一封信</button></header><div class="river-viewport" tabindex="0" role="region" aria-label="纸船水面，向右滑动或使用左右方向键浏览更早的留言"><div class="river-world"></div></div><div class="river-state" role="status">正在迎接水面上的纸船…</div><button type="button" class="river-archive" disabled aria-label="查看全部留言">${boatArt()}<span class="sr-only">所有留言 <b>0</b></span></button></section>`;}
+export function guestbookContent(){return `<section class="boat-river" aria-label="纸船留言"><div class="river-water" aria-hidden="true"></div><canvas class="river-sunlight" aria-hidden="true"></canvas><header class="river-header"><a href="#chalkboard" class="river-back">‹ 返回黑板</a><button type="button" class="river-write" disabled>写一封信</button></header><div class="river-viewport" tabindex="0" role="region" aria-label="纸船水面，向右滑动或使用左右方向键浏览更早的留言"><div class="river-world"></div></div><div class="river-state" role="status">正在迎接水面上的纸船…</div><div class="river-batch-state" role="status" hidden></div><button type="button" class="river-archive" disabled aria-label="查看全部留言">${boatArt()}<span class="sr-only">所有留言 <b>0</b></span></button></section>`;}
 
 export function mountGuestbook(page){
- const root=page.querySelector('.boat-river'),viewport=root.querySelector('.river-viewport'),world=root.querySelector('.river-world'),state=root.querySelector('.river-state'),write=root.querySelector('.river-write'),archive=root.querySelector('.river-archive');
+ const root=page.querySelector('.boat-river'),viewport=root.querySelector('.river-viewport'),world=root.querySelector('.river-world'),state=root.querySelector('.river-state'),batchState=root.querySelector('.river-batch-state'),write=root.querySelector('.river-write'),archive=root.querySelector('.river-archive');
  const controller=new AbortController(),reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
  let alive=true,loading=false,notes=[],mine=null,ready=false,modal=null,pendingId=null,composerBusy=false,launchNode,launchAnimation;
+ let totalCount=0,nextCursor=null,hasMore=false,moreRequest=null,moreError=false,epoch=0,scrollFrame=0;
  let stopWater=()=>{};
  import('./paper-sea.js?v=49').then(({mountPaperSea})=>{if(alive&&root.isConnected)stopWater=mountPaperSea(root,reduced);}).catch(()=>{if(alive)stopWater=mountSunlight(root,reduced);});
  function showState(message,retry=false){state.innerHTML=`<p>${esc(message)}</p>${retry?'<button type="button" data-retry>重新打开水面</button>':''}`;state.hidden=!message;}
@@ -18,27 +19,46 @@ export function mountGuestbook(page){
   if(!response.ok){const error=Error((result.error||'暂时无法保存，请重试。').replaceAll('便利贴','信').replaceAll('留言板','水面'));error.status=response.status;throw error;}
   return result;
  }
- function paint(){
-  // New letters start at the left bank; older letters continue to the right.
-  notes.sort((a,b)=>b.createdAt.localeCompare(a.createdAt)||b.id.localeCompare(a.id));
+ function boatMarkup(n,section){
   const mobile=innerWidth<700;
-  world.style.setProperty('--river-sections',Math.max(1,notes.length));
-  world.innerHTML=notes.map((n,i)=>{
-   const seed=[...n.id].reduce((s,c)=>s+c.charCodeAt(0),0),section=i;
+   const seed=[...n.id].reduce((s,c)=>s+c.charCodeAt(0),0);
    return `<button type="button" class="river-boat${n.id===pendingId?' awaiting-launch':''}" data-note="${esc(n.id)}" style="left:calc(${section} * var(--river-screen) + ${50+(seed%9-4)*.6} * var(--river-screen) / 100);top:${62+(seed%7-3)}%;--boat-turn:${seed%19-9}deg;--boat-time:${5+seed%30/10}s;--boat-delay:-${seed%40/10}s;--boat-size:${mobile?'clamp(168px,54vw,215px)':'clamp(230px,24vw,340px)'}" aria-label="阅读${esc(n.name)}的留言${n.owned?'，我的纸船':''}"><span class="boat-reflection" aria-hidden="true">${boatArt()}</span><span class="boat-float">${boatArt()}</span><span class="boat-author">${esc(n.name)}${n.owned?'<i>我的信</i>':''}</span></button>`;
-  }).join('');
+ }
+ function renderWindow(force=false){
+  if(force)world.replaceChildren();
+  const current=Math.floor(viewport.scrollLeft/Math.max(1,viewport.clientWidth)),first=Math.max(0,current-2),last=Math.min(notes.length,current+5),wanted=new Set(notes.slice(first,last).map(n=>n.id));
+  for(const button of [...world.children])if(!wanted.has(button.dataset.note))button.remove();
+  const present=new Set([...world.children].map(b=>b.dataset.note));
+  for(let i=first;i<last;i++)if(!present.has(notes[i].id))world.insertAdjacentHTML('beforeend',boatMarkup(notes[i],i));
+ }
+ function paint(){
+  // The ordering comes from the cursor feed; only nearby boats enter the DOM/GPU.
+  world.style.setProperty('--river-sections',Math.max(1,notes.length+(hasMore?1:0)));renderWindow(true);
   write.textContent=mine?'我的纸船':'写一封信';write.disabled=!ready;
-  archive.disabled=!ready;archive.querySelector('b').textContent=notes.length;
-  if(!notes.length&&ready)showState('');else showState('');
+  archive.disabled=!ready;archive.querySelector('b').textContent=totalCount;showState('');
+ }
+ function batchMessage(text='',retry=false){batchState.hidden=!text;batchState.innerHTML=text?`<span>${esc(text)}</span>${retry?'<button type="button" data-more-retry>再试一次</button>':''}`:'';}
+ function invalidateMore(){epoch++;moreRequest=null;moreError=false;batchMessage();}
+ function loadMore(){
+  if(moreRequest)return moreRequest;
+  if(!alive||loading||!hasMore)return Promise.resolve(false);
+  const started=epoch,cursor=nextCursor;moreError=false;batchMessage('正在迎接更早的纸船…');
+  const request=(async()=>{
+   try{
+    const result=await api('api/notes?feed=1&cursor='+encodeURIComponent(cursor));
+    if(!alive||started!==epoch)return false;
+    if(typeof result.hasMore!=='boolean'||result.hasMore&&(!result.nextCursor||result.nextCursor===cursor))throw Error('水面暂时没有回应，请稍后重试。');
+    const ids=new Set(notes.map(n=>n.id));notes.push(...result.notes.filter(n=>!ids.has(n.id)));totalCount=result.total;nextCursor=result.nextCursor;hasMore=result.hasMore;paint();batchMessage();return true;
+   }catch(error){if(alive&&started===epoch&&error.name!=='AbortError'){moreError=true;batchMessage('更早的纸船暂时没有送到。',true);}return false;}
+   finally{if(started===epoch)moreRequest=null;}
+  })();moreRequest=request;return request;
  }
  async function load(){
-  if(loading||!alive)return;loading=true;write.disabled=true;archive.disabled=true;showState('正在迎接水面上的纸船…');
+  if(loading||!alive)return;invalidateMore();const started=epoch;loading=true;write.disabled=true;archive.disabled=true;showState('正在迎接水面上的纸船…');
   try{
-   // Establish the anonymous cookie before requesting the other occupied pages.
-   const first=await api('api/notes?page=1');
-   const others=await Promise.all(first.counts.filter(c=>c.page!==1&&c.count>0).map(c=>api('api/notes?page='+c.page)));
-   if(!alive)return;
-   notes=[...new Map([first,...others].flatMap(d=>d.notes).map(n=>[n.id,n])).values()];mine=first.mine;ready=true;paint();
+   const first=await api('api/notes?feed=1');if(!alive||started!==epoch)return;
+   if(typeof first.hasMore!=='boolean')throw Error('留言服务正在更新，请稍后再打开水面。');
+   notes=first.notes;mine=first.mine;totalCount=first.total;nextCursor=first.nextCursor;hasMore=first.hasMore;ready=true;viewport.scrollLeft=0;paint();
   }catch(error){if(alive&&error.name!=='AbortError')showState(error.message,true);}
   finally{loading=false;if(alive){write.disabled=!ready;archive.disabled=!ready;}}
  }
@@ -77,10 +97,10 @@ export function mountGuestbook(page){
    try{
     const result=await api(note?'api/notes/'+encodeURIComponent(note.id):'api/notes',note?'PATCH':'POST',body);
     if(!alive)return;
-    mine=result.note;notes=notes.filter(n=>n.id!==result.note.id);notes.push(result.note);
+    invalidateMore();mine=result.note;
     saving=false;d.style.pointerEvents='';d.querySelector('.dialog-x').disabled=false;
-    if(note){d.close();paint();read(result.note,opener);return;}
-    pendingId=result.note.id;paint();viewport.scrollLeft=0;
+    if(note){notes=notes.map(n=>n.id===result.note.id?result.note:n);d.close();paint();read(result.note,opener);return;}
+    notes=[result.note,...notes.filter(n=>n.id!==result.note.id)];totalCount++;pendingId=result.note.id;viewport.scrollLeft=0;paint();
     const foldAbort=new AbortController();const cancelFold=()=>foldAbort.abort();d.addEventListener('close',cancelFold,{once:true});controller.signal.addEventListener('abort',cancelFold,{once:true});
     const content=d.querySelector('.dialog-content');d.classList.add('folding-dialog');
     await foldLetter(content,body.body,{signal:foldAbort.signal,reduced});
@@ -103,22 +123,31 @@ export function mountGuestbook(page){
   launchNode?.remove();launchNode=null;launchAnimation=null;
  }
  function allLetters(){
-  const d=makeDialog('水面上的所有留言',`<div class="floating-letters">${notes.length?notes.map((n,i)=>`<button type="button" class="floating-letter" onclick="this.dispatchEvent(new Event('read-archived-letter',{bubbles:true}))" data-archive-note="${esc(n.id)}" style="--letter-turn:${i%5-2}deg;--letter-delay:-${i%7}s"><span class="letter-number">${n.owned?'我的信':''}</span><span class="archive-excerpt">${esc(n.body)}</span><span class="archive-author">— ${esc(n.name)}</span><span class="archive-read">展开信纸 ↗</span></button>`).join(''):'<p class="archive-empty">还没有纸船，第一封祝福可以从你开始。</p>'}</div>`,archive,'letters-archive');
+  const d=makeDialog('水面上的所有留言','<div class="floating-letters"></div><button type="button" class="archive-more">继续读更早的信</button>',archive,'letters-archive'),list=d.querySelector('.floating-letters'),more=d.querySelector('.archive-more');let shown=0,busy=false,failed=false;
+  const append=()=>{const end=Math.min(notes.length,shown+24);if(!end){list.innerHTML='<p class="archive-empty">还没有纸船，第一封祝福可以从你开始。</p>';}
+   for(let i=shown;i<end;i++){const n=notes[i];list.insertAdjacentHTML('beforeend',`<button type="button" class="floating-letter" onclick="this.dispatchEvent(new Event('read-archived-letter',{bubbles:true}))" data-archive-note="${esc(n.id)}" style="--letter-turn:${i%5-2}deg;--letter-delay:-${i%7}s"><span class="letter-number">${n.owned?'我的信':''}</span><span class="archive-excerpt">${esc(n.body)}</span><span class="archive-author">— ${esc(n.name)}</span><span class="archive-read">展开信纸 ↗</span></button>`);}
+   shown=end;more.hidden=shown>=notes.length&&!hasMore;};
+  const next=async()=>{if(busy||more.hidden)return;busy=true;failed=false;more.disabled=true;more.textContent='正在展开信纸…';
+   if(shown>=notes.length&&hasMore&&!await loadMore()){failed=true;more.textContent='暂时没有送到，点此重试';}
+   if(d.isConnected){if(!failed){append();more.textContent='继续读更早的信';}more.disabled=false;}busy=false;};
+  append();more.addEventListener('click',next);d.addEventListener('scroll',()=>{if(!failed&&d.scrollTop+d.clientHeight>=d.scrollHeight-240)next();},{passive:true});
   d.querySelector('.floating-letters').addEventListener('read-archived-letter',e=>{const id=e.target.closest('[data-archive-note]')?.dataset.archiveNote,n=notes.find(n=>n.id===id);if(n)read(n,archive);});
  }
  const onWrite=()=>{if(ready&&!loading&&!composerBusy)mine?read(mine):compose();};
  write.addEventListener('click',onWrite);archive.addEventListener('click',allLetters);
  world.addEventListener('click',e=>{const id=e.target.closest('[data-note]')?.dataset.note,n=notes.find(n=>n.id===id);if(n)read(n,e.target.closest('[data-note]'));});
  state.addEventListener('click',e=>{if(e.target.closest('[data-retry]'))load();});
+ batchState.addEventListener('click',e=>{if(e.target.closest('[data-more-retry]'))loadMore();});
+ viewport.addEventListener('scroll',()=>{if(scrollFrame)return;scrollFrame=requestAnimationFrame(()=>{scrollFrame=0;if(!alive)return;renderWindow();if(ready&&!moreError&&hasMore&&viewport.scrollLeft/Math.max(1,viewport.clientWidth)>=notes.length-4)loadMore();});},{passive:true});
  viewport.addEventListener('keydown',e=>{if(e.target!==viewport)return;const step=viewport.clientWidth*.7;if(['ArrowRight','ArrowLeft','Home','End'].includes(e.key)){e.preventDefault();viewport.scrollTo({left:e.key==='Home'?0:e.key==='End'?world.scrollWidth:viewport.scrollLeft+(e.key==='ArrowRight'?step:-step),behavior:reduced?'instant':'smooth'});}});
  viewport.addEventListener('wheel',e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)&&world.scrollWidth>viewport.clientWidth){e.preventDefault();viewport.scrollLeft+=e.deltaY;}},{passive:false});
  let drag;
  viewport.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button!==0||e.target.closest('button'))return;drag={id:e.pointerId,x:e.clientX,left:viewport.scrollLeft};viewport.style.scrollBehavior='auto';viewport.setPointerCapture(e.pointerId);});
  viewport.addEventListener('pointermove',e=>{if(drag&&drag.id===e.pointerId)viewport.scrollLeft=drag.left+drag.x-e.clientX;});
  const endDrag=()=>{drag=null;viewport.style.scrollBehavior='';};viewport.addEventListener('pointerup',endDrag);viewport.addEventListener('pointercancel',endDrag);
- let mobile=innerWidth<700;const onResize=()=>{const next=innerWidth<700;if(next!==mobile){mobile=next;paint();}};window.addEventListener('resize',onResize);
+ let mobile=innerWidth<700;const onResize=()=>{const next=innerWidth<700;if(next!==mobile){mobile=next;paint();}else renderWindow();};window.addEventListener('resize',onResize);
  load();
- return()=>{alive=false;controller.abort();modal?.close();launchAnimation?.cancel();launchNode?.remove();stopWater();window.removeEventListener('resize',onResize);};
+ return()=>{alive=false;controller.abort();cancelAnimationFrame(scrollFrame);modal?.close();launchAnimation?.cancel();launchNode?.remove();stopWater();window.removeEventListener('resize',onResize);};
 }
 
 function mountSunlight(root,reduced){

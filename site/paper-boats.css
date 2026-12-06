@@ -68,3 +68,6 @@
 @media(max-height:540px) and (min-width:701px){.boat-river .river-boat{width:180px;height:130px}.boat-author:after{font-size:9px;margin-top:2px}}
 .river-water{background:radial-gradient(circle clamp(80px,13vw,190px) at 49% 4%,#fffff5 0%,#fffff3df 12%,#fffff34d 38%,transparent 100%),linear-gradient(#78bedf,#c4e5f1 42%,#dceff2)}
 .sea-ready .river-water:after{display:none}
+.river-batch-state{position:absolute;left:50%;bottom:max(35px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:3;max-width:65vw;text-align:center;color:#164f5d;font:13px/1.7 var(--font-body);text-shadow:0 1px 6px #fff}
+.river-batch-state button,.archive-more{padding:8px 14px;border:1px solid #497e7c70;border-radius:2px;color:#205e68;background:#f6fffae0;font:13px/1.6 var(--font-body);cursor:pointer}
+.river-batch-state button{margin-left:10px}.archive-more{display:block;margin:24px auto 0}.archive-more:disabled{opacity:.6;cursor:wait}

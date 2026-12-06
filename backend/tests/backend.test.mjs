@@ -30,10 +30,24 @@ test('concurrent duplicate note submissions reserve only one slot',async()=>{
  const a=token(),results=await Promise.all([call(a,'/api/notes','POST',{body:'一'}),call(a,'/api/notes','POST',{body:'二'})]);assert.deepEqual(results.map(r=>r.status).sort(),[201,409]);
  const note=results.find(r=>r.status===201).data.note;await call(a,'/api/notes/'+note.id,'DELETE',{version:note.version});
 });
-test('240 concurrent notes fit exactly ten boards; slots are reused after deletion',async()=>{
+test('a new letter arriving between cursor batches does not duplicate or skip earlier letters',async()=>{
  const made=[];try{
-  for(let i=0;i<240;i+=8){const values=await Promise.all(Array.from({length:8},(_,j)=>{const key=token();return call(key,'/api/notes','POST',{body:'容量测试 '+(i+j)}).then(r=>({key,...r}));}));for(const r of values){assert.equal(r.status,201);made.push([r.key,r.data.note]);}}
-  const list=await call(token(),'/api/notes?page=10');assert.equal(list.data.counts.length,10);assert.ok(list.data.counts.every(c=>c.count===24));assert.equal(list.data.notes.length,24);
+  for(let i=0;i<30;i++){const key=token(),r=await call(key,'/api/notes','POST',{body:'游标稳定性测试 '+i});assert.equal(r.status,201);made.push([key,r.data.note]);}
+  const reader=token(),first=(await call(reader,'/api/notes?feed=1')).data;assert.equal(first.notes.length,24);
+  const key=token(),r=await call(key,'/api/notes','POST',{body:'读取下一批之前到达的新祝福'});assert.equal(r.status,201);made.push([key,r.data.note]);
+  const next=(await call(reader,'/api/notes?feed=1&cursor='+first.nextCursor)).data;assert.ok(!next.notes.some(n=>n.id===r.data.note.id));assert.ok(!next.notes.some(n=>first.notes.some(a=>a.id===n.id)));
+  const expected=new Set(made.slice(0,30).map(([,n])=>n.id)),received=[...first.notes,...next.notes].filter(n=>expected.has(n.id));assert.equal(received.length,30);assert.equal(new Set(received.map(n=>n.id)).size,30);
+ }finally{await Promise.all(made.map(([key,n])=>call(key,'/api/notes/'+n.id,'DELETE',{version:n.version})));}
+});
+test('exactly 500 notes fit; cursor batches are ordered, unique and bounded; freed slots are reusable',async()=>{
+ const made=[];try{
+  for(let i=0;i<496;i+=8){const values=await Promise.all(Array.from({length:8},(_,j)=>{const key=token();return call(key,'/api/notes','POST',{body:'容量测试 '+(i+j)}).then(r=>({key,...r}));}));for(const r of values){assert.equal(r.status,201);made.push([r.key,r.data.note]);}}
+  const tail=await Promise.all(Array.from({length:8},()=>{const key=token();return call(key,'/api/notes','POST',{body:'并发争取最后四个空位'}).then(r=>({key,...r}));}));assert.deepEqual(tail.map(r=>r.status).sort(),[201,201,201,201,409,409,409,409]);for(const r of tail)if(r.status===201)made.push([r.key,r.data.note]);
+  const list=await call(token(),'/api/notes?page=21');assert.equal(list.data.counts.length,21);assert.ok(list.data.counts.every(c=>c.count===(c.page===21?20:24)));assert.equal(list.data.notes.length,20);assert.equal(list.data.totalCapacity,500);
+  const ids=[],feedVisitor=token();let cursor='',previous;
+  do{const page=await call(feedVisitor,'/api/notes?feed=1'+(cursor?'&cursor='+cursor:''));assert.equal(page.status,200);assert.equal(page.data.total,500);assert.equal(page.data.totalCapacity,500);assert.ok(page.data.notes.length<=24);for(const n of page.data.notes){assert.equal(n.owned,false);if(previous)assert.ok(previous.createdAt>n.createdAt||previous.createdAt===n.createdAt&&previous.id>n.id);previous=n;ids.push(n.id);}cursor=page.data.nextCursor;assert.equal(page.data.hasMore,Boolean(cursor));}while(cursor);
+  assert.equal(ids.length,500);assert.equal(new Set(ids).size,500);assert.deepEqual(new Set(ids),new Set(made.map(([,n])=>n.id)));
+  for(const cursor of ['bad','%23',Buffer.from(JSON.stringify(['2026-01-01',"x' OR 1=1"])).toString('base64url')])assert.equal((await call(feedVisitor,'/api/notes?feed=1&cursor='+cursor)).status,400);
   assert.equal((await call(token(),'/api/notes','POST',{body:'已满'})).status,409);
   const [key,note]=made.pop();await call(key,'/api/notes/'+note.id,'DELETE',{version:note.version});const replacement=token(),r=await call(replacement,'/api/notes','POST',{body:'空位恢复'});assert.equal(r.status,201);made.push([replacement,r.data.note]);
  }finally{for(let i=0;i<made.length;i+=8)await Promise.all(made.slice(i,i+8).map(([key,note])=>call(key,'/api/notes/'+note.id,'DELETE',{version:note.version})));}
