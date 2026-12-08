@@ -2,7 +2,7 @@ const json=(body,status=200,headers={})=>new Response(JSON.stringify(body),{stat
 const hex=bytes=>[...new Uint8Array(bytes)].map(x=>x.toString(16).padStart(2,'0')).join('');
 async function visitor(req){const key=req.headers.get('Authorization')?.match(/^Bearer ([a-f0-9]{64})$/)?.[1];if(!key)throw Error('Missing visitor');return {owner:hex(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(key))),cookie:null};}
 const visible=(r,owner)=>r&&({id:r.id,name:r.name,body:r.body,color:r.color,page:r.page,slot:r.slot,version:r.version,owned:r.owner===owner,createdAt:r.created_at});
-const NOTE_CAPACITY=800,PAGE_SIZE=24,MAX_PAGES=Math.ceil(NOTE_CAPACITY/PAGE_SIZE);
+const NOTE_CAPACITY=1300,PAGE_SIZE=24,MAX_PAGES=Math.ceil(NOTE_CAPACITY/PAGE_SIZE);
 const allocation=`WITH RECURSIVE pages(n) AS (SELECT 1 UNION ALL SELECT n+1 FROM pages WHERE n<${MAX_PAGES}),slots(s) AS (SELECT 0 UNION ALL SELECT s+1 FROM slots WHERE s<${PAGE_SIZE-1}) SELECT n AS page,(SELECT s FROM slots WHERE (n-1)*${PAGE_SIZE}+s<${NOTE_CAPACITY} AND NOT EXISTS(SELECT 1 FROM notes WHERE page=n AND slot=s AND deleted_at IS NULL) ORDER BY s LIMIT 1) AS slot FROM pages WHERE (SELECT COUNT(*) FROM notes WHERE deleted_at IS NULL)<${NOTE_CAPACITY} AND (SELECT COUNT(*) FROM notes WHERE page=n AND deleted_at IS NULL)<MIN(${PAGE_SIZE},${NOTE_CAPACITY}-(n-1)*${PAGE_SIZE}) ORDER BY n LIMIT 1`;
 const noteCursor=r=>btoa(JSON.stringify([r.created_at,r.id])).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'');
 export async function api(req,env){
