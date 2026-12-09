@@ -55,7 +55,27 @@ function mountReader(page){
  const update=()=>{if(up)up.disabled=!reader._bookWriter?.canStep(-1)&&reader.scrollTop<2;if(down)down.disabled=!reader._bookWriter?.canStep(1)&&reader.scrollTop+reader.clientHeight>=reader.scrollHeight-2;};
  const observer=new ResizeObserver(update);observer.observe(reader);reader.addEventListener('scroll',update,{passive:true});reader.addEventListener('book-sheet',update);update();document.fonts.ready.then(()=>{if(reader.isConnected)update();});return()=>{observer.disconnect();reader.removeEventListener('scroll',update);reader.removeEventListener('book-sheet',update);};
 }
+const catalogs={tapes:{path:'assets/tapes.json?v=49',valid:Array.isArray},works:{path:'assets/works.json?v=49',valid:data=>Array.isArray(data?.tracks)},echoes:{path:'assets/echoes.json?v=49',valid:data=>Array.isArray(data?.topics)}};
+let renderVisit=0;
+function catalogFor(name){return ['radio','screening'].includes(name)?'tapes':['mp3b','mp3c'].includes(name)?'works':['bookQuestion','bookReader'].includes(name)?'echoes':null;}
+async function loadCatalog(key){
+ const catalog=catalogs[key];if(catalog.loaded)return;
+ if(!catalog.pending)catalog.pending=readJSON(catalog.path).then(data=>{if(!catalog.valid(data))throw Error('Invalid catalog');state[key]=data;catalog.loaded=true;}).finally(()=>{catalog.pending=null;});
+ return catalog.pending;
+}
 function render(){
+ const visit=++renderVisit,path=location.hash.slice(1)||'splash',key=catalogFor(routeParts(path).name);
+ if(!key||catalogs[key].loaded){renderPage();return;}
+ cleanup();cleanup=()=>{};clearTimeout(navTimer);current=path;setRoomSound(false);
+ app.innerHTML='<div class="startup-error" role="status"><p>正在准备这一页…</p><button type="button" data-catalog-back>返回上一步</button></div>';
+ app.querySelector('[data-catalog-back]').addEventListener('click',back);
+ loadCatalog(key).then(()=>{if(visit===renderVisit)renderPage();}).catch(()=>{
+  if(visit!==renderVisit)return;
+  app.innerHTML='<div class="startup-error" role="status"><p>这一页的资料暂时未能加载，请重试。</p><button type="button" data-catalog-retry>重新加载</button> <button type="button" data-catalog-back>返回上一步</button></div>';
+  app.querySelector('[data-catalog-retry]').addEventListener('click',render);app.querySelector('[data-catalog-back]').addEventListener('click',back);
+ });
+}
+function renderPage(){
  cleanup();cleanup=()=>{};clearTimeout(navTimer);let path=location.hash.slice(1)||'splash';let {name,params}=routeParts(path);if(!state.sceneSpecs[name]&&!['chalkboard','guestbook','game','cakeStudio','cakeGame','birthdayMaze','birthday','birthdayGarden','televisions','houseArrival','weibo','appearances'].includes(name)){name='splash';params=new URLSearchParams();path='splash';}current=path;
  if(name==='houseArrival'){go('room',false);return;}
  if(name==='appearances'){app.innerHTML=appearancesMarkup+soundButton();document.title='外务地球相册 · 12月12日';setRoomSound(false);cleanup=mountAppearances(app.querySelector('.appearances-page'));syncSoundButton();return;}
@@ -95,7 +115,13 @@ app.addEventListener('art-action',event=>{
  const action=control.dataset.action;if(action==='toggle-music'){musicToggle();return;}if(action==='enter-home'){enterHome();return;}if(action==='back'){back();return;}if(action==='open-book'){pageSound();const p=app.querySelector('.scene');p.classList.add('book-opening');navTimer=setTimeout(()=>go('bookIndex'),reduced.matches?0:850);return;}if(state.sceneSpecs[action]||['chalkboard','guestbook','cakeStudio','cakeGame','birthdayMaze','televisions','weibo'].includes(action))navTimer=setTimeout(()=>go(action),reduced.matches?0:240);
 });
 let initialized=false;addEventListener('hashchange',()=>{if(initialized)render();});
-async function readJSON(path,fallback){try{const r=await fetch(path);if(!r.ok)throw Error(path);return await r.json();}catch{return fallback;}}
-async function start(){const [scenes,tapes,works,echoes,solos]=await Promise.all([readJSON('assets/scenes.json?v=58',null),readJSON('assets/tapes.json?v=49',[]),readJSON('assets/works.json?v=49',{tracks:[]}),readJSON('assets/echoes.json?v=49',{topics:[]}),readJSON('assets/solo.json?v=49',{stages:[]})]);const initialSpec=scenes?.[routeParts(location.hash.slice(1)||'splash').name];const prewarm=initialSpec?new Promise(resolve=>{const image=new Image(),timer=setTimeout(resolve,15000);image.onload=image.onerror=()=>{clearTimeout(timer);resolve();};image.src=initialSpec.src;}):Promise.resolve();await Promise.all([window.BirthdayLoading.ready,prewarm]);if(!scenes){window.BirthdayLoading.dismiss();app.innerHTML='<div class="startup-error"><p>页面素材暂时无法加载，请检查网络后重试。</p><button id="reload-site" onclick="location.reload()">重新加载</button></div>';return;}state.sceneSpecs=scenes;state.tapes=tapes;state.works=works;state.echoes=echoes;state.solos=solos.stages;initialized=true;render();window.BirthdayLoading.dismiss();}
+async function readJSON(path){const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),15000);try{const r=await fetch(path,{signal:controller.signal});if(!r.ok)throw Error(path);return await r.json();}finally{clearTimeout(timer);}}
+async function start(){
+ try{
+  const scenes=await readJSON('assets/scenes.json?v=58');if(!scenes?.splash?.src||!scenes?.home?.src)throw Error('Invalid scenes');state.sceneSpecs=scenes;
+  const initialSpec=scenes[routeParts(location.hash.slice(1)||'splash').name];if(initialSpec){const image=new Image();image.src=initialSpec.src;}
+  await window.BirthdayLoading.ready;initialized=true;render();window.BirthdayLoading.dismiss();
+ }catch{window.BirthdayLoading.dismiss(true);app.innerHTML='<div class="startup-error" role="alert"><p>页面素材暂时无法加载，请检查网络后重试。</p><button id="reload-site" onclick="location.reload()">重新加载</button></div>';}
+}
 let viewportFrame,lastViewportHeight=0;function syncViewport(){const v=window.visualViewport;if(v&&v.scale!==1)return;const h=Math.round(v?.height||innerHeight);if(Math.abs(h-lastViewportHeight)<2)return;lastViewportHeight=h;document.documentElement.style.setProperty('--app-height',h+'px');}const scheduleViewport=()=>{cancelAnimationFrame(viewportFrame);viewportFrame=requestAnimationFrame(syncViewport);};addEventListener('resize',scheduleViewport);window.visualViewport?.addEventListener('resize',scheduleViewport);syncViewport();
 start();
