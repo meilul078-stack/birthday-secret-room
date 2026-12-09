@@ -2,23 +2,50 @@ export const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<
 export const pct=r=>`left:${r[0]}%;top:${r[1]}%;width:${r[2]}%;height:${r[3]}%`;
 export function target(label,action,rect,extra=''){return `<button class="art-target" data-action="${action}" onclick="this.dispatchEvent(new Event('art-action',{bubbles:true}))" aria-label="${esc(label)}" style="${pct(rect)}" ${extra}></button>`;}
 export function link(label,route,rect,extra=''){return `<a class="art-target" href="#${route}" aria-label="${esc(label)}" style="${pct(rect)}" ${extra}></a>`;}
-export function scene(key,spec,content='',extra=''){return `<section class="scene scene-${key} image-pending" data-scene="${key}" aria-label="${esc(spec.label||key)}" ${extra}><div class="art-stage" tabindex="-1"><img class="scene-art" src="${spec.src}" width="${spec.width}" height="${spec.height}" alt="${esc(spec.label||key)}" draggable="false" fetchpriority="high" decoding="async">${content}</div><div class="scene-loading">${window.BirthdayLoading.markup}</div></section>`;}
-export function fitArtwork(page,spec){
- const stage=page.querySelector('.art-stage'),img=stage.querySelector('.scene-art');let frame,previousOverflow=0,lastW=0,lastH=0,alive=true,timer=0,slowTimer=0,notice=null,alternate=false;
- const primary=new URL(spec.src,document.baseURI).href,backup=spec.src.startsWith('assets/')&&location.hostname!=='global.cfmcomjq.com'?new URL(spec.src,'https://global.cfmcomjq.com/').href:null;
- const clear=()=>{clearTimeout(timer);clearTimeout(slowTimer);};
- function recovery(message){
-  if(!alive)return;
-  if(!notice){notice=document.createElement('div');notice.className='asset-error';notice.setAttribute('role','status');const p=document.createElement('p'),retry=document.createElement('button'),back=document.createElement('a');retry.type='button';retry.textContent='重新加载画面';retry.addEventListener('click',()=>begin(false,true));back.href=page.dataset.scene==='splash'?'#home':'#splash';back.textContent=page.dataset.scene==='splash'?'前往首页':'返回开屏';back.style.cssText='display:inline-block;margin:10px;color:inherit;text-decoration:underline';notice.append(p,retry,back);page.append(notice);}
-  notice.querySelector('p').textContent=message;
+export function scene(key,spec,content='',extra=''){return `<section class="scene scene-${key} image-pending" data-scene="${key}" aria-busy="true" aria-label="${esc(spec.label||key)}" ${extra}><div class="art-stage" tabindex="-1"><img class="scene-art" src="${spec.src}" width="${spec.width}" height="${spec.height}" alt="${esc(spec.label||key)}" draggable="false" fetchpriority="high" decoding="async">${content}</div><div class="scene-loading">${window.BirthdayLoading.forPage(key)}</div></section>`;}
+// Keep the original composition hidden until its background AND every overlay
+// image are decoded. A backup races a slow request without cancelling progress.
+export function waitForArtwork(root,ready){
+ let alive=true;const images=[...root.querySelectorAll('img')].filter(img=>!!img.getAttribute('src')),remaining=new Set(images),disposers=[];
+ const finish=()=>{if(alive&&!remaining.size)ready();};
+ for(const img of images){
+  const primary=new URL(img.getAttribute('src'),document.baseURI).href;
+  const local=new URL(primary),backup=local.origin===location.origin&&local.pathname.startsWith('/assets/')&&location.hostname!=='global.cfmcomjq.com'?new URL(local.pathname,'https://global.cfmcomjq.com/').href:null;
+  let done=false,checking=false,alternate=null,slow=0,retry=0,deadline=0,attempt=0;
+  const clear=()=>{clearTimeout(slow);clearTimeout(retry);clearTimeout(deadline);};
+  const discard=()=>{if(alternate){alternate.onload=alternate.onerror=null;alternate.removeAttribute('src');alternate=null;}};
+  async function loaded(){
+   if(!alive||done||checking||!img.complete||!img.naturalWidth)return;
+   checking=true;try{await img.decode();}catch{/* Some engines reject decode after a cache hit; load + dimensions remain valid. */}checking=false;
+   if(!alive||done||!img.complete||!img.naturalWidth)return;
+   done=true;clear();discard();remaining.delete(img);finish();
+  }
+  function again(){
+   if(!alive||done||retry)return;
+   retry=setTimeout(()=>{retry=0;if(!alive||done)return;discard();const url=new URL(primary);url.searchParams.set('image-retry',String(++attempt));img.removeAttribute('crossorigin');img.src=url.href;arm();},20000);
+  }
+  function fallback(){
+   if(!alive||done||alternate)return;
+   if(!backup){again();return;}
+   alternate=new Image();const candidate=alternate;candidate.crossOrigin='anonymous';
+   candidate.onload=()=>{if(!alive||done||alternate!==candidate)return;clearTimeout(deadline);img.crossOrigin='anonymous';img.src=candidate.src;};
+   candidate.onerror=()=>{clearTimeout(deadline);discard();again();};candidate.src=backup;
+   deadline=setTimeout(()=>{discard();again();},30000);
+  }
+  function arm(){clearTimeout(slow);slow=setTimeout(fallback,12000);}
+  const failed=()=>{if(!alive||done)return;clearTimeout(slow);if(alternate&&img.src===alternate.src){discard();again();}else fallback();};
+  img.addEventListener('load',loaded);img.addEventListener('error',failed);img.loading='eager';
+  if(img.complete&&img.naturalWidth)loaded();else if(img.complete)failed();else arm();
+  disposers.push(()=>{clear();discard();img.removeEventListener('load',loaded);img.removeEventListener('error',failed);});
  }
- function arm(){clear();slowTimer=setTimeout(()=>recovery('画面加载较慢，可以稍候、重试或返回。'),8000);timer=setTimeout(()=>{if(!alternate&&backup){recovery('画面加载较慢，正在尝试备用线路…');begin(true);}else recovery('这张画面暂时未能加载，可以重试或返回。');},alternate?15000:12000);}
- function begin(useBackup,fresh=false){if(!alive)return;alternate=useBackup;clear();img.removeAttribute('crossorigin');if(alternate)img.crossOrigin='anonymous';const source=new URL(alternate?backup:primary);if(fresh)source.searchParams.set('retry',String(Date.now()));img.src=source.href;arm();}
+ finish();return()=>{alive=false;disposers.forEach(dispose=>dispose());};
+}
+export function fitArtwork(page,spec){
+ const stage=page.querySelector('.art-stage');let frame,previousOverflow=0,lastW=0,lastH=0;
  const fit=()=>{const w=page.getBoundingClientRect().width,h=page.getBoundingClientRect().height;if(w<1||h<1||Math.abs(w-lastW)<.5&&Math.abs(h-lastH)<.5)return;lastW=w;lastH=h;const anchor=previousOverflow>1?page.scrollLeft/previousOverflow:(spec.alignX??.5);const contained=spec.fitMode==='contain-desktop'&&w>=700;const scale=(contained?Math.min:Math.max)(w/spec.width,h/spec.height);const iw=spec.width*scale,ih=spec.height*scale;stage.style.width=iw+'px';stage.style.height=ih+'px';stage.style.left=(contained?(w-iw)/2:0)+'px';stage.style.top=(h-ih)/2+'px';stage.style.setProperty('--scene-unit',iw/100+'px');page.classList.toggle('pan-scene',iw>w+1);previousOverflow=Math.max(0,iw-w);page.scrollLeft=previousOverflow*anchor;page.dataset.scale=scale;};
- const update=()=>{cancelAnimationFrame(frame);frame=requestAnimationFrame(fit);};const observer=new ResizeObserver(update);observer.observe(page);const loaded=()=>{if(!alive||!img.complete||!img.naturalWidth)return;clear();notice?.remove();notice=null;page.classList.remove('image-pending');page.querySelector('.scene-loading')?.remove();update();};
- const failed=()=>{if(!alive)return;clear();if(!alternate&&backup){recovery('正在尝试备用画面线路…');begin(true);}else recovery('这张画面暂时未能加载，可以重试或返回。');};
- img.addEventListener('load',loaded);img.addEventListener('error',failed);if(img.complete&&img.naturalWidth)loaded();else if(img.complete)failed();else arm();fit();
- return ()=>{alive=false;clear();notice?.remove();observer.disconnect();cancelAnimationFrame(frame);img.removeEventListener('load',loaded);img.removeEventListener('error',failed);};
+ const update=()=>{cancelAnimationFrame(frame);frame=requestAnimationFrame(fit);};const observer=new ResizeObserver(update);observer.observe(page);
+ const dispose=waitForArtwork(stage,()=>{page.classList.remove('image-pending');page.setAttribute('aria-busy','false');page.querySelector('.scene-loading')?.remove();page.dispatchEvent(new Event('artwork-ready'));update();});fit();
+ return()=>{dispose();observer.disconnect();cancelAnimationFrame(frame);};
 }
 export function baseNav(kind){
  if(kind==='desk'||kind==='wall')return link('返回房间','room',[2,84,10.3,4.3])+target('上一步','back',[2,91.3,10.3,4.3]);

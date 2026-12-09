@@ -9,15 +9,15 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ctext y='32' font-size='32'%3E✧%3C/text%3E%3C/svg%3E">
 
 <link rel="preload" as="image" href="assets/revision/splash-winter.webp" fetchpriority="high">
-<link rel="stylesheet" href="styles.css?v=cn1">
+<link rel="stylesheet" href="styles.css?v=load2">
 <script src="backend-config.js?v=cf4"></script>
 <script src="pages-api.js?v=cf4"></script>
 <script>
-window.birthdayStartupFailure=()=>{const app=document.querySelector('#app');if(!app||app.childElementCount)return;window.BirthdayLoading?.dismiss(true);document.querySelector('#initial-loading')?.remove();app.innerHTML='<div class="startup-error" role="alert"><p>网络有些慢，页面暂时未能打开，请重试。</p><button type="button" onclick="location.reload()">重新加载</button></div>';};
+window.birthdayStartupFailure=()=>{const app=document.querySelector('#app');if(!app||app.childElementCount)return;window.BirthdayLoading?.dismiss(true);document.querySelector('#initial-loading')?.remove();app.innerHTML='<div class="page-loading" role="status">正在加载</div>';};
 setTimeout(window.birthdayStartupFailure,45000);
 </script>
-<script type="module" src="loading.js?v=open1"></script>
-<script type="module" src="app.js?v=quota2" onerror="window.birthdayStartupFailure()"></script>
+<script type="module" src="loading.js?v=load2"></script>
+<script type="module" src="app.js?v=load2" onerror="window.birthdayStartupFailure()"></script>
 <style>html,body{background:#000}.birthday-loader{position:fixed;inset:0;z-index:100;background:#000}.birthday-loader .house-arrival{z-index:100}</style>
 <link rel="stylesheet" href="particle-game.css?v=49">
 <link rel="stylesheet" href="paper-boats.css?v=quota2">
@@ -34,7 +34,7 @@ setTimeout(window.birthdayStartupFailure,45000);
 </head>
 <body>
 <main id="app" aria-label="生日的秘密房间"></main>
-<div id="initial-loading" class="birthday-loader" aria-label="生日房间加载中"><p role="status" style="color:#fff8e4;text-align:center;margin-top:45vh;font:18px/1.5 sans-serif">正在准备生日房间…</p></div>
+<div id="initial-loading" class="birthday-loader" aria-label="生日房间加载中"><p role="status" style="color:#fff;text-align:center;margin-top:45vh;font:18px/1.5 sans-serif">正在加载</p></div>
 <noscript>请开启 JavaScript，进入生日的秘密房间。</noscript>
 
 </body>

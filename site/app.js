@@ -6,14 +6,14 @@ import {installPointerFeedback} from './pointer-feedback.js?v=49';
 installPointerFeedback();
 import {televisionMarkup,mountTelevisions} from './television-wall.js?v=domain1';
 import {cakeStudioMarkup,mountCakeStudio} from './cake-studio.js?v=domain1';
-import {mazeMarkup,mountBirthdayMaze,birthdayContent,mountBirthday} from './birthday-flow.js?v=secure2';
+import {mazeMarkup,mountBirthdayMaze,birthdayContent,mountBirthday} from './birthday-flow.js?v=load2';
 import {crystalMarkup,mountCrystals} from './crystal-gallery.js?v=secure3';
 import {particleGameMarkup,mountParticleGame} from './particle-game.js?v=49';
 import {gateContent,mountGate} from './gate.js?v=49';
 import {unlockSound,musicToggle,soundButton,syncSoundButton,setRoomSound,pageSound} from './soundscape.js?v=49';
 import {mountBookWriting} from './book-writing.js?v=50';
 import {wallContent,mountCamera,mountChalkboard,guestbookContent,mountGuestbook} from './wall-interactions.js?v=quota2';
-import {scene,fitArtwork,target,link,baseNav,esc,pct} from './art.js?v=view1';
+import {scene,fitArtwork,waitForArtwork,target,link,baseNav,esc,pct} from './art.js?v=load2';
 import {sparkle,snow,fireflies,mountWater,illuminateOriginal,reduced} from './effects.js?v=49';
 import {journalContent} from './journal.js?v=60';
 import {musicContent,mountRail,mountPreview} from './music-gallery.js?v=49';
@@ -67,12 +67,11 @@ function render(){
  const visit=++renderVisit,path=location.hash.slice(1)||'splash',key=catalogFor(routeParts(path).name);
  if(!key||catalogs[key].loaded){renderPage();return;}
  cleanup();cleanup=()=>{};clearTimeout(navTimer);current=path;setRoomSound(false);
- app.innerHTML='<div class="startup-error" role="status"><p>正在准备这一页…</p><button type="button" data-catalog-back>返回上一步</button></div>';
- app.querySelector('[data-catalog-back]').addEventListener('click',back);
+ app.innerHTML=window.BirthdayLoading.markup;
  loadCatalog(key).then(()=>{if(visit===renderVisit)renderPage();}).catch(()=>{
   if(visit!==renderVisit)return;
-  app.innerHTML='<div class="startup-error" role="status"><p>这一页的资料暂时未能加载，请重试。</p><button type="button" data-catalog-retry>重新加载</button> <button type="button" data-catalog-back>返回上一步</button></div>';
-  app.querySelector('[data-catalog-retry]').addEventListener('click',render);app.querySelector('[data-catalog-back]').addEventListener('click',back);
+  app.innerHTML=window.BirthdayLoading.markup;
+  navTimer=setTimeout(()=>{if(visit===renderVisit)render();},4000);
  });
 }
 function renderPage(){
@@ -86,7 +85,7 @@ function renderPage(){
  if(name==='birthdayMaze'){app.innerHTML=mazeMarkup+soundButton();document.title='寻找心室的钥匙 · 12月12日';setRoomSound(false);cleanup=mountBirthdayMaze(app,()=>go('room'));syncSoundButton();return;}
  if(name==='birthday'||name==='birthdayGarden'){const next=name==='birthdayGarden',view=birthdayContent(next);app.innerHTML=view.markup+soundButton();document.title=(next?'End':'生日快乐')+' · 12月12日';setRoomSound(false);cleanup=mountBirthday(app,view.spec,next);syncSoundButton();return;}
  if(name==='game'){app.innerHTML=particleGameMarkup+soundButton();syncSoundButton();cleanup=mountParticleGame(app.querySelector('.particle-game'),()=>go('home'));document.title='Game · 12月12日';setRoomSound(false);return;}
- if(name==='chalkboard'){app.innerHTML=wallContent(name)+soundButton();document.title=labels[name]+' · 12月12日';setRoomSound(false);cleanup=mountChalkboard(app);syncSoundButton();return;}
+ if(name==='chalkboard'){app.innerHTML=wallContent(name)+window.BirthdayLoading.markup+soundButton();const board=app.querySelector('.full-chalkboard');board.classList.add('artwork-pending');document.title=labels[name]+' · 12月12日';setRoomSound(false);const dispose=waitForArtwork(board,()=>{board.classList.remove('artwork-pending');app.querySelector('.page-loading')?.remove();});const unmount=mountChalkboard(app);cleanup=()=>{dispose();unmount();};syncSoundButton();return;}
  if(name==='guestbook'){app.innerHTML=guestbookContent()+soundButton();document.title=labels[name]+' · 12月12日';setRoomSound(false);const dispose=mountGuestbook(app);cleanup=dispose;syncSoundButton();return;}
  const spec={...(state.sceneSpecs[name]||state.sceneSpecs.wall),label:labels[name],alignX:name==='home'?1:.5};const sceneMarkup=scene(name,spec,content(name,params));app.innerHTML=(name==='mp3d'?'<div class="solo-scroll" tabindex="0" aria-label="Solo 水晶球，整页向下浏览">'+sceneMarkup+crystalMarkup+'</div>':sceneMarkup)+soundButton();document.title=labels[name]+' · 12月12日';const page=app.querySelector('.scene');const clean=[fitArtwork(page,spec)];setRoomSound(name==='room');syncSoundButton();
  if(name==='camera')clean.push(mountCamera(page));if(name==='chalkboard')clean.push(mountChalkboard(page));if(name==='bookQuestion'||name==='bookReader')clean.push(mountBookWriting(page));
@@ -121,7 +120,7 @@ async function start(){
   const scenes=await readJSON('assets/scenes.json?v=58');if(!scenes?.splash?.src||!scenes?.home?.src)throw Error('Invalid scenes');state.sceneSpecs=scenes;
   const initialSpec=scenes[routeParts(location.hash.slice(1)||'splash').name];if(initialSpec){const image=new Image();image.src=initialSpec.src;}
   await window.BirthdayLoading.ready;initialized=true;render();window.BirthdayLoading.dismiss();
- }catch{window.BirthdayLoading.dismiss(true);app.innerHTML='<div class="startup-error" role="alert"><p>页面素材暂时无法加载，请检查网络后重试。</p><button id="reload-site" onclick="location.reload()">重新加载</button></div>';}
+ }catch{window.BirthdayLoading.dismiss(true);app.innerHTML=window.BirthdayLoading.markup;setTimeout(start,4000);}
 }
 let viewportFrame,lastViewportHeight=0;function syncViewport(){const v=window.visualViewport;if(v&&v.scale!==1)return;const h=Math.round(v?.height||innerHeight);if(Math.abs(h-lastViewportHeight)<2)return;lastViewportHeight=h;document.documentElement.style.setProperty('--app-height',h+'px');}const scheduleViewport=()=>{cancelAnimationFrame(viewportFrame);viewportFrame=requestAnimationFrame(syncViewport);};addEventListener('resize',scheduleViewport);window.visualViewport?.addEventListener('resize',scheduleViewport);syncViewport();
 start();

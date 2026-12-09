@@ -159,3 +159,9 @@ html[data-input-modality="pointer"] .surface-pulse{display:none!important}
 [data-voice-sign]{clip-path:ellipse(50% 50% at 50% 50%)}
 
 .cake-journey{position:fixed;inset:0;background:#e6cfa9}.cake-journey iframe{width:100%;height:100%;border:0}.cake-journey-back{position:fixed;left:16px;bottom:max(12px,env(safe-area-inset-bottom));z-index:20;min-height:44px;display:flex;align-items:center;padding:8px 18px;border:1px solid #7c543c80;border-radius:24px;color:#4b2c23;background:#fff7}.cake-journey-error{position:fixed;left:50%;top:40%;transform:translate(-50%,-50%);padding:20px;background:#fff0d8;color:#4b2c23;z-index:30}.cake-journey-error button{padding:10px 20px;margin-left:12px}
+
+/* Loading never exposes an unfinished artwork or a recovery dialog. */
+.page-loading{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:#000;color:#fff;font:18px/1.5 sans-serif;text-align:center}
+.image-pending .art-stage{visibility:hidden;pointer-events:none}
+.house-arrival-status:not(.sr-only){color:#fff;font:18px/1.5 sans-serif}
+.artwork-pending{visibility:hidden;pointer-events:none}

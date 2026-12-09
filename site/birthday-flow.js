@@ -1,7 +1,7 @@
 import {releaseMedia} from './soundscape.js?v=49';
 import {createHandoffNonce} from './handoff-nonce.js?v=1';
 import {mountFallingSnow} from './snowflakes.js?v=49';
-import {scene,fitArtwork,target,link} from './art.js?v=49';
+import {scene,fitArtwork,target,link} from './art.js?v=load2';
 export const mazeMarkup='<section class="birthday-maze" aria-label="寻找心室的钥匙"><iframe title="寻找心室的钥匙游戏" src="about:blank" allow="autoplay"></iframe><a class="maze-back" href="#room">回到房间</a><div class="maze-error" role="status" hidden>游戏暂时未能打开。<button type="button" data-retry>重试</button></div></section>';
 export function mountBirthdayMaze(root,returnRoom){const iframe=root.querySelector('iframe'),error=root.querySelector('.maze-error'),nonce=createHandoffNonce();let consumed=false,timer;
  function load(){error.hidden=true;clearTimeout(timer);iframe.src='assets/heart-garden/index.html?handoff='+encodeURIComponent(nonce);timer=setTimeout(()=>error.hidden=false,25000);}
