@@ -1,5 +1,5 @@
 import {cakeJourneyMarkup,mountCakeJourney} from './cake-journey.js?v=secure2';
-import {mountNotebookVoices} from './notebook-voices.js?v=60';
+import {mountNotebookVoices} from './notebook-voices.js?v=audio1';
 import {appearancesMarkup,mountAppearances} from './appearances-globe.js?v=58';
 import {weiboMarkup,mountWeibo} from './weibo-gallery.js?v=domain1';
 import {installPointerFeedback} from './pointer-feedback.js?v=49';

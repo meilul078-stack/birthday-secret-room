@@ -1,8 +1,9 @@
+import {createReliableAudio} from './reliable-audio.js?v=audio1';
 let ctx,wind,flutter,roomGain,roomOn=false;
 const context=()=>{const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;ctx||=new C();ctx.resume().catch(()=>{});return ctx;};
 function noise(seconds=.2){const a=context();if(!a)return;const b=a.createBuffer(1,Math.ceil(a.sampleRate*seconds),a.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;return b;}
 // One piano performance survives every SPA route; videos temporarily take the foreground.
-let piano,enabled=true,starting=false,soundUnlocked=false;
+let piano,pianoSession,enabled=true,soundUnlocked=false;
 try{enabled=localStorage.getItem('birthday-piano-enabled')!=='false';}catch{/* Storage is optional. */}
 const foreground=new Set(),audioFocus=new Set();
 export function releaseMedia(media){foreground.delete(media);updatePianoVolume();}
@@ -10,25 +11,25 @@ export function setAudioFocus(owner,on){on?audioFocus.add(owner):audioFocus.dele
 function updatePianoVolume(){for(const media of foreground)if(!media.isConnected||media.paused||media.ended||media.muted)foreground.delete(media);if(piano)piano.volume=(foreground.size||audioFocus.size)?.045:.24;}
 function getPiano(){
  if(piano)return piano;
- piano=document.createElement('audio');piano.id='background-piano';piano.src='assets/sound/piano-background.mp3?v=49';piano.loop=true;piano.preload='none';piano.hidden=true;piano.setAttribute('aria-hidden','true');document.body.append(piano);updatePianoVolume();
+ piano=document.createElement('audio');piano.id='background-piano';piano.loop=true;piano.preload='none';piano.hidden=true;piano.setAttribute('aria-hidden','true');document.body.append(piano);updatePianoVolume();
+ pianoSession=createReliableAudio(piano,'assets/sound/piano-background.mp3?v=49',syncSoundButton);
  for(const event of ['playing','pause','error','ended'])piano.addEventListener(event,syncSoundButton);
  return piano;
 }
 function startPiano(){
- if(!enabled||!soundUnlocked||document.querySelector('#initial-loading')||document.hidden||starting)return;
- const track=getPiano();if(!track.paused)return;if(track.error)track.load();starting=true;
- track.play().catch(()=>{/* Autoplay restrictions are resolved by the next actual gesture. */}).finally(()=>{starting=false;syncSoundButton();});
+ if(!enabled||!soundUnlocked||document.querySelector('#initial-loading')||document.hidden)return;
+ getPiano();pianoSession.play();
 }
 export function unlockSound(){if(document.querySelector('#initial-loading'))return;soundUnlocked=true;context();startPiano();}
 export function musicToggle(){
- const track=getPiano();enabled=track.paused||!enabled;
+ const track=getPiano();enabled=['error','blocked'].includes(pianoSession.state)||track.paused||!enabled;
  try{localStorage.setItem('birthday-piano-enabled',String(enabled));}catch{/* Storage is optional. */}
- if(enabled)unlockSound();else track.pause();syncSoundButton();
+ if(enabled)unlockSound();else pianoSession.pause();syncSoundButton();
 }
 export function soundButton(){return '<button type="button" class="sound-toggle" data-action="toggle-music" onclick="this.dispatchEvent(new Event(\'art-action\',{bubbles:true}))" aria-label="播放背景钢琴乐" aria-pressed="false"><span aria-hidden="true">♪</span></button>';}
 export function syncSoundButton(){
- const playing=!!piano&&!piano.paused&&!piano.error;
- document.querySelectorAll('.sound-toggle').forEach(button=>{const label=piano?.error?'钢琴乐暂时无法载入，点击重试':playing?'暂停背景钢琴乐':'播放背景钢琴乐';button.setAttribute('aria-label',label);button.setAttribute('aria-pressed',String(playing));button.title=label;button.classList.toggle('is-playing',playing);button.innerHTML='<span aria-hidden="true">'+(playing?'♫':'♪')+'</span>';});
+ const phase=pianoSession?.state,playing=phase==='playing'&&!piano.paused,waiting=['loading','buffering','switching'].includes(phase),retry=['error','blocked'].includes(phase);
+ document.querySelectorAll('.sound-toggle').forEach(button=>{const label=phase==='blocked'?'轻点播放背景钢琴乐':retry?'钢琴乐暂时无法载入，点击重试':phase==='switching'?'正在切换背景音乐线路，点击暂停':waiting?'背景音乐加载中，点击暂停':playing?'暂停背景钢琴乐':'播放背景钢琴乐';button.setAttribute('aria-label',label);button.setAttribute('aria-pressed',String(playing));button.title=label;button.dataset.audioState=phase||'idle';button.classList.toggle('is-playing',playing);button.innerHTML='<span aria-hidden="true">'+(waiting?'…':retry?'↻':playing?'♫':'♪')+'</span>';});
 }
 function watchMedia(event){
  const media=event.target;if(!(media instanceof HTMLMediaElement)||media===piano)return;
@@ -63,4 +64,4 @@ export function pageSound(){
 export const typeSound=()=>{if(document.hidden)return; rush(.022,.016,1800);};
 export const candleSound=()=>{rush(.17,.06,2000);tone(350,.09,.015);};
 export function flameSound(){const a=context();if(!a)return()=>{};const s=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain();s.buffer=noise(3);s.loop=true;f.type='lowpass';f.frequency.value=450;g.gain.value=.008;s.connect(f).connect(g).connect(a.destination);s.start();return()=>{g.gain.setTargetAtTime(.0001,a.currentTime,.2);setTimeout(()=>s.stop(),500);};}
-document.addEventListener('visibilitychange',()=>{if(document.hidden){piano?.pause();ctx?.suspend().catch(()=>{});if(roomGain)roomGain.gain.setTargetAtTime(0,ctx.currentTime,.1);}else{startPiano();ctx?.resume().catch(()=>{});if(roomGain)roomGain.gain.setTargetAtTime(roomOn?.022:0,ctx.currentTime,.4);}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){pianoSession?.pause();ctx?.suspend().catch(()=>{});if(roomGain)roomGain.gain.setTargetAtTime(0,ctx.currentTime,.1);}else{startPiano();ctx?.resume().catch(()=>{});if(roomGain)roomGain.gain.setTargetAtTime(roomOn?.022:0,ctx.currentTime,.4);}});

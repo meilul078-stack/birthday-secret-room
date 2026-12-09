@@ -42,3 +42,14 @@
 - ECS 建站与备案：https://help.aliyun.com/zh/ecs/user-guide/build-a-website/
 - Cloudflare Worker 自定义域名：https://developers.cloudflare.com/workers/configuration/routing/custom-domains/
 - Nginx 配置检查：https://nginx.org/en/docs/switches.html
+
+
+## December9 audio and www recovery
+
+The installed open-fix release remains the domestic base. `scripts/package-audio-update.py SOURCE_COMMIT OUTPUT_ARCHIVE` creates a five-file overlay (including one new shared audio helper), raises the verified manifest from 749 to 750 files, and preserves the actual ICP footer and existing guestbook metadata. It verifies the full release, backs up changed files, rolls back including the newly added file on failure, and supports repeat execution. No audio bytes, artwork, QQ Music links, guestbook contents or capacity change.
+
+The helper keeps one original recording and one audio element per activation. After 12 seconds of stalled loading, or a network failure, it tries the same asset on the other existing frontend once. Both origins can still be unavailable; terminal failure and browser gesture restrictions require explicit retry. The notebook has an ephemeral loading/retry notice, the piano toggle indicates waiting/retry, and pending media is released on exit. No eager audio download is restored.
+
+For the domestic server, upload `audio-fix.tgz` to `/root`, change directory to `/srv/birthday-cn/current`, extract the archive, and run `python3 audio-fix/apply.py`. Optionally run `python3 audio-fix/enable-www.py` before changing DNS. This separate helper checks the installed certificate covers www, retains the apex configuration, checks nginx syntax and conflicting vhost names, reloads only on success, and removes its new config if validation/reload fails. It does not change DNS. The existing certificate was verified directly against ECS IP 47.103.92.128 using SNI www.cfmcomjq.com without bypassing TLS verification.
+
+Only after the server redirect succeeds, change the existing Cloudflare `www` record from the old GitHub Pages target to `CNAME cfmcomjq.com`, proxy status DNS only. Keep apex, global and api records unchanged. Verify HTTP and HTTPS www both redirect to https://cfmcomjq.com; the apex origin keeps the visitor's existing local ownership identity. DNS and nginx installation are not completed merely by preparing this package.
