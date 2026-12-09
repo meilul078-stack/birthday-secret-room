@@ -20,4 +20,10 @@ After D1 queries become available:
 
 Publishing the source or deploying the first phase does not restore an exhausted daily allowance or enable the second phase. No automatic future deployment is scheduled.
 
+## Temporary public reading during the outage
+
+A fresh D1 export succeeded even though query reads were quota-blocked. `scripts/prepare-readonly-notes.py` strips every owner field and deleted row and writes a private Wrangler build configuration outside this repository. The deployed Worker can use its compiled public-only snapshot after an actual quota error. Cursor batches remain 24 notes; all ownership flags are false and writes remain blocked. A warm isolate avoids further D1 queries during this outage. The snapshot becomes unavailable at the next UTC midnight; it cannot be used as a permanent archive or served past that reset. A normal deployment without the private define also removes it. Neither the export nor generated configuration belongs in Git or the public frontend package.
+
+The user's requested frontend keeps the existing water, boats and both controls. Only the composer displays the quota explanation at its lower left. It never acknowledges an unsaved draft, and it refreshes live state at the reset. The snapshot is a reading fallback, not a database restore or a billing-plan change.
+
 Future capacity migrations must also extend the `guestbook_pages` range and rows and preserve counter triggers; the older table-replacement capacity migrations alone are insufficient after counters are enabled.

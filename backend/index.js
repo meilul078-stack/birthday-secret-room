@@ -1,4 +1,8 @@
 import {api} from './core.js';
+import {readOnlyNotes} from './readonly-notes.js';
+const publicSnapshot=typeof __PUBLIC_READONLY_SNAPSHOT__==='undefined'?null:__PUBLIC_READONLY_SNAPSHOT__;
+let quotaUntil=0;
+function quotaResponse(){const reset=new Date();reset.setUTCHours(24,0,0,0);return Response.json({error:`留言服务今日的免费访问额度已用完，请保留文字，于北京时间${reset.getUTCMonth()+1}月${reset.getUTCDate()}日早上8点后重试。`,code:'DATABASE_DAILY_LIMIT',retryAt:reset.toISOString()},{status:503,headers:{'Cache-Control':'no-store','Retry-After':String(Math.max(1,Math.ceil((reset-Date.now())/1000)))}});}
 const methods=['GET','POST','PATCH','DELETE'];
 const reply=(error,status)=>Response.json({error},{status,headers:{'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}});
 function origins(env){try{const values=JSON.parse(env.ALLOWED_ORIGINS||'[]');return Array.isArray(values)?values.filter(v=>typeof v==='string'&&v!=='*'&&new URL(v).origin===v):[];}catch{return [];}}
@@ -32,6 +36,7 @@ export default {async fetch(request,env){
  if(!methods.includes(request.method))return cors(reply('请求方式不受支持。',405),origin);
  if(!/^Bearer [a-f0-9]{64}$/.test(request.headers.get('Authorization')||''))return cors(reply('浏览器访问身份无效，请刷新后重试。',401),origin);
  if(!env.DB)return cors(reply('留言板暂时未连接，请稍后再来。',503),origin);
+ if(Date.now()<quotaUntil)return cors(readOnlyNotes(request,publicSnapshot)||quotaResponse(),origin);
  let normalized=request;
  if(request.method!=='GET'){
   const body=await checkedBody(request,url.pathname.startsWith('/api/cakes')?180000:5000);
@@ -41,8 +46,8 @@ export default {async fetch(request,env){
  try{return cors(await api(normalized,env),origin);}catch(error){
   const detail=String(error)+' '+String(error?.cause||'');
   if(/exceeded D1's free tier daily row (read|write) limit/i.test(detail)){
-   const reset=new Date();reset.setUTCHours(24,0,0,0);
-   return cors(Response.json({error:`留言服务今日的免费访问额度已用完，请保留文字，于北京时间${reset.getUTCMonth()+1}月${reset.getUTCDate()}早上8点后重试。`,code:'DATABASE_DAILY_LIMIT',retryAt:reset.toISOString()},{status:503,headers:{'Cache-Control':'no-store','Retry-After':String(Math.max(1,Math.ceil((reset-Date.now())/1000)))}}),origin);
+   const fallback=readOnlyNotes(request,publicSnapshot);if(fallback){quotaUntil=Date.parse(publicSnapshot.expiresAt);return cors(fallback,origin);}
+   return cors(quotaResponse(),origin);
   }
   return cors(reply('页面暂时无法读取，请稍后重试。',503),origin);
  }

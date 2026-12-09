@@ -9,6 +9,7 @@
     "test:bridge": "node --test tests/bridge.test.mjs",
     "test:api": "node --test tests/backend.test.mjs",
     "test:errors": "node --test tests/errors.test.mjs",
+    "test:readonly": "node --test tests/readonly.test.mjs",
     "db:migrate": "wrangler d1 migrations apply birthday-room-shared-data --remote",
     "deploy": "node check-config.mjs && wrangler deploy"
   },

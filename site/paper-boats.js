@@ -10,13 +10,16 @@ export function mountGuestbook(page){
  const controller=new AbortController(),reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
  let alive=true,loading=false,notes=[],mine=null,ready=false,modal=null,pendingId=null,composerBusy=false,launchNode,launchAnimation;
  let totalCount=0,nextCursor=null,hasMore=false,moreRequest=null,moreError=false,epoch=0,scrollFrame=0;
+ let quotaReadOnly=false,quotaResetAt=0,resetTimer=0;
+ const quotaMessage='今日额度已用完，明天早上八点更新后再留言。';
+ function quotaMode(value,retryAt){quotaReadOnly=!!value;clearTimeout(resetTimer);quotaResetAt=Date.parse(retryAt)||0;if(quotaReadOnly&&quotaResetAt>Date.now())resetTimer=setTimeout(()=>{if(alive)load();},quotaResetAt-Date.now()+1000);modal?.querySelectorAll('.letter-quota-note').forEach(p=>{p.hidden=!quotaReadOnly;p.textContent=quotaMessage;});if(modal?.querySelector('.letter-send'))modal.querySelector('.letter-send').disabled=quotaReadOnly;}
  let stopWater=()=>{};
  import('./paper-sea.js?v=49').then(({mountPaperSea})=>{if(alive&&root.isConnected)stopWater=mountPaperSea(root,reduced);}).catch(()=>{if(alive)stopWater=mountSunlight(root,reduced);});
  function showState(message,retry=false){state.innerHTML=`<p>${esc(message)}</p>${retry?'<button type="button" data-retry>重新打开水面</button>':''}`;state.hidden=!message;}
  async function api(path,method='GET',body){
   const response=await fetch(path,{method,credentials:'same-origin',headers:body?{'Content-Type':'application/json'}:{},body:body?JSON.stringify(body):undefined,signal:controller.signal});
   let result;try{result=await response.json();}catch{throw Error('水面暂时没有回应，请稍后重试。');}
-  if(!response.ok){const error=Error((result.error||'暂时无法保存，请重试。').replaceAll('便利贴','信').replaceAll('留言板','水面'));error.status=response.status;throw error;}
+  if(!response.ok){const error=Error((result.error||'暂时无法保存，请重试。').replaceAll('便利贴','信').replaceAll('留言板','水面'));error.status=response.status;error.code=result.code;error.retryAt=result.retryAt;throw error;}
   return result;
  }
  function boatMarkup(n,section){
@@ -48,7 +51,7 @@ export function mountGuestbook(page){
     const result=await api('api/notes?feed=1&cursor='+encodeURIComponent(cursor));
     if(!alive||started!==epoch)return false;
     if(typeof result.hasMore!=='boolean'||result.hasMore&&(!result.nextCursor||result.nextCursor===cursor))throw Error('水面暂时没有回应，请稍后重试。');
-    const ids=new Set(notes.map(n=>n.id));notes.push(...result.notes.filter(n=>!ids.has(n.id)));totalCount=result.total;nextCursor=result.nextCursor;hasMore=result.hasMore;paint();batchMessage();return true;
+    quotaMode(result.readOnly&&result.readOnlyReason==='quota',result.retryAt);const ids=new Set(notes.map(n=>n.id));notes.push(...result.notes.filter(n=>!ids.has(n.id)));totalCount=result.total;nextCursor=result.nextCursor;hasMore=result.hasMore;paint();batchMessage();return true;
    }catch(error){if(alive&&started===epoch&&error.name!=='AbortError'){moreError=true;batchMessage('更早的纸船暂时没有送到。',true);}return false;}
    finally{if(started===epoch)moreRequest=null;}
   })();moreRequest=request;return request;
@@ -58,8 +61,8 @@ export function mountGuestbook(page){
   try{
    const first=await api('api/notes?feed=1');if(!alive||started!==epoch)return;
    if(typeof first.hasMore!=='boolean')throw Error('留言服务正在更新，请稍后再打开水面。');
-   notes=first.notes;mine=first.mine;totalCount=first.total;nextCursor=first.nextCursor;hasMore=first.hasMore;ready=true;viewport.scrollLeft=0;paint();
-  }catch(error){if(alive&&error.name!=='AbortError')showState(error.message,true);}
+   quotaMode(first.readOnly&&first.readOnlyReason==='quota',first.retryAt);notes=first.notes;mine=first.readOnly?mine:first.mine;totalCount=first.total;nextCursor=first.nextCursor;hasMore=first.hasMore;ready=true;viewport.scrollLeft=0;paint();
+  }catch(error){if(alive&&error.name!=='AbortError'){if(error.code==='DATABASE_DAILY_LIMIT'&&notes.length){quotaMode(true,error.retryAt);ready=true;paint();}else showState(error.message,true);}}
   finally{loading=false;if(alive){write.disabled=!ready;archive.disabled=!ready;}}
  }
  function makeDialog(title,content,opener=write,extra=''){
@@ -69,6 +72,7 @@ export function mountGuestbook(page){
   const d=makeDialog(note.name+'的信',`<article class="river-letter"><p class="letter-body">${esc(note.body)}</p><footer>— ${esc(note.name)}</footer></article>${note.owned?'<div class="letter-actions"><button type="button" data-edit>修改我的信</button><button type="button" data-delete>收回纸船</button></div>':''}`,opener);
   d.querySelector('[data-edit]')?.addEventListener('click',()=>compose(note,opener));
   d.querySelector('[data-delete]')?.addEventListener('click',()=>{
+   if(quotaReadOnly)return;
    const actions=d.querySelector('.letter-actions');actions.innerHTML='<p>确定收回这只纸船并删除自己的留言？</p><button type="button" data-confirm-delete>确认收回</button><button type="button" data-cancel-delete>保留纸船</button><p class="letter-error" role="status"></p>';
    actions.querySelector('[data-cancel-delete]').addEventListener('click',()=>read(note,opener));
    actions.querySelector('[data-confirm-delete]').addEventListener('click',async e=>{
@@ -83,12 +87,14 @@ export function mountGuestbook(page){
   const d=makeDialog(note?'修改我的信':'写一封信',`<form class="letter-form" novalidate><div class="river-letter"><h2>${note?'修改留言':'写一封信'}</h2>${typewriterMarkup}<div class="letter-signature"><label for="letter-name">落款</label><input id="letter-name" name="name" maxlength="24" autocomplete="nickname" placeholder="你的名字（可不填）" value="${esc(note?.name||'')}"></div><small class="letter-count">0 / 500</small></div><p class="letter-error" role="status"></p><button class="letter-send" type="submit">${note?'保存这封信':'折成纸船，放入水面'} <span aria-hidden="true">↗</span></button><p class="letter-rule">每个浏览器保留一封信，可以修改或收回自己的纸船。</p></form>`,opener,'platen-dialog');
   d.querySelector('#letter-body').value=note?.body||'';const disposeTypewriter=mountTypewriter(d.querySelector('.platen-machine'),d.querySelector('#letter-body'));d.addEventListener('close',disposeTypewriter,{once:true});
   const form=d.querySelector('form'),submit=form.querySelector('[type=submit]'),errorText=form.querySelector('[role=status]');let composing=false,saving=false;
+  const quotaNote=document.createElement('p');quotaNote.className='letter-quota-note';quotaNote.setAttribute('role','status');quotaNote.textContent=quotaMessage;quotaNote.hidden=!quotaReadOnly;form.insertBefore(quotaNote,errorText);submit.disabled=quotaReadOnly;
   const count=()=>form.querySelector('.letter-count').textContent=`${form.elements.body.value.length} / 500`;
   form.elements.body.addEventListener('input',count);count();
   form.addEventListener('compositionstart',()=>{composing=true;});form.addEventListener('compositionend',()=>{composing=false;});
   d.addEventListener('cancel',e=>{if(saving)e.preventDefault();});
   form.addEventListener('submit',async e=>{
    e.preventDefault();if(composing||saving||!alive)return;
+   if(quotaReadOnly){quotaNote.hidden=false;submit.disabled=true;return;}
    const body={name:form.elements.name.value.trim()||'访客',body:form.elements.body.value.trim(),color:'cream',version:note?.version};
    if(!body.body){errorText.textContent='先写下一句话，再把信放入水面。';form.elements.body.focus();return;}
    saving=true;composerBusy=true;submit.disabled=true;form.elements.body.readOnly=true;form.elements.name.readOnly=true;d.querySelector('.dialog-x').disabled=true;errorText.textContent='正在保存你的信…';
@@ -108,7 +114,7 @@ export function mountGuestbook(page){
     if(!alive)return;d.close();await launch(result.note.id);if(!alive)return;pendingId=null;paint();
     const target=world.querySelector(`[data-note="${CSS.escape(result.note.id)}"]`);target?.classList.add('just-landed');target?.focus({preventScroll:true});
    }catch(error){
-    if(alive&&d.isConnected){errorText.textContent=error.message;form.elements.body.readOnly=false;form.elements.name.readOnly=false;submit.disabled=false;d.querySelector('.dialog-x').disabled=false;d.style.pointerEvents='';}
+    if(alive&&d.isConnected){if(error.code==='DATABASE_DAILY_LIMIT'){quotaMode(true,error.retryAt);errorText.textContent='';}else errorText.textContent=error.message;form.elements.body.readOnly=false;form.elements.name.readOnly=false;submit.disabled=quotaReadOnly;d.querySelector('.dialog-x').disabled=false;d.style.pointerEvents='';}
     if(error.status===409)load();
    }finally{saving=false;composerBusy=false;}
   });
@@ -147,7 +153,7 @@ export function mountGuestbook(page){
  const endDrag=()=>{drag=null;viewport.style.scrollBehavior='';};viewport.addEventListener('pointerup',endDrag);viewport.addEventListener('pointercancel',endDrag);
  let mobile=innerWidth<700;const onResize=()=>{const next=innerWidth<700;if(next!==mobile){mobile=next;paint();}else renderWindow();};window.addEventListener('resize',onResize);
  load();
- return()=>{alive=false;controller.abort();cancelAnimationFrame(scrollFrame);modal?.close();launchAnimation?.cancel();launchNode?.remove();stopWater();window.removeEventListener('resize',onResize);};
+ return()=>{alive=false;clearTimeout(resetTimer);controller.abort();cancelAnimationFrame(scrollFrame);modal?.close();launchAnimation?.cancel();launchNode?.remove();stopWater();window.removeEventListener('resize',onResize);};
 }
 
 function mountSunlight(root,reduced){

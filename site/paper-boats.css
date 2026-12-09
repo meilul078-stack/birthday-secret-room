@@ -71,3 +71,4 @@
 .river-batch-state{position:absolute;left:50%;bottom:max(35px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:3;max-width:65vw;text-align:center;color:#164f5d;font:13px/1.7 var(--font-body);text-shadow:0 1px 6px #fff}
 .river-batch-state button,.archive-more{padding:8px 14px;border:1px solid #497e7c70;border-radius:2px;color:#205e68;background:#f6fffae0;font:13px/1.6 var(--font-body);cursor:pointer}
 .river-batch-state button{margin-left:10px}.archive-more{display:block;margin:24px auto 0}.archive-more:disabled{opacity:.6;cursor:wait}
+.letter-quota-note{margin:8px 30px;text-align:left;color:#934b38;font:13px/1.6 var(--font-body)}

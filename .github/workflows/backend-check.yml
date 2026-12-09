@@ -22,7 +22,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
       - name: Verify browser transport
-        run: node --test backend/tests/bridge.test.mjs backend/tests/errors.test.mjs
+        run: node --test backend/tests/bridge.test.mjs backend/tests/errors.test.mjs backend/tests/readonly.test.mjs
       - name: Verify deployed Worker and D1
         run: node scripts/verify-backend.mjs
       - name: Install pinned browser verification tool
