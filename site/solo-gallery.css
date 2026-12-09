@@ -1,5 +1,5 @@
 .crystal-story{--collection-ink:#edf3f5;--collection-muted:#c8d5e7;position:relative;color:var(--collection-ink);isolation:isolate;background:transparent}
-.crystal-fixed-background{position:sticky;top:0;height:100svh;margin-bottom:-100svh;z-index:-1;background:#163684 url('assets/celebration/solo-background.webp') center/cover no-repeat;pointer-events:none}
+.crystal-fixed-background{position:sticky;top:0;height:100svh;margin-bottom:-100svh;z-index:-1;background:#163684;pointer-events:none}
 .crystal-records{min-height:100svh;background:transparent}.crystal-loading{text-align:center;padding:15vh 20px;font:26px var(--font-music-hand)}.crystal-loading button{display:block;margin:20px auto;padding:10px 28px;color:inherit;border:1px solid #d9e8ef;background:#132a51}
 .crystal-story a{color:inherit;text-decoration:none}.crystal-story a:hover{text-decoration:underline;text-underline-offset:6px}
 .crystal-story .snow-globe{position:relative;width:100%;aspect-ratio:1182/1330;isolation:isolate}.crystal-story .globe-art{display:block;position:static;width:100%;height:auto;object-fit:contain;user-select:none;pointer-events:none}.crystal-story .globe-snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
@@ -51,3 +51,9 @@
 .gacha-chances{text-align:center;color:#eff4ed;font:22px/1.5 var(--font-music-hand);margin:14px 0 5px}.gacha-chances:empty{display:none}[data-gacha-storage-retry]{display:block;margin:10px auto;padding:9px 17px;min-height:44px;border:1px solid #d3e6f4;background:#20446f;color:#fff;font:20px var(--font-music-hand)}
 /* Reference carousel cabinet, with independently orbiting porcelain horses. */
 .gacha-machine{width:min(91vw,74svh,660px);aspect-ratio:1200/1312}.gacha-cabinet{z-index:1}.gacha-window{left:27%;top:43%;width:46%;height:15%;opacity:0;pointer-events:none}.carousel-horse{position:absolute;width:19%;height:25%;object-fit:contain;pointer-events:none;transform-origin:50% 100%}.gacha-lever{left:44%;top:63%;width:12%;height:11%;border-radius:50%;z-index:6;filter:none}.carousel-knob{display:block;position:absolute;left:39%;top:12%;width:22%;height:76%;border-radius:28%;background:linear-gradient(100deg,#d8d4d1,#fffdfb 45%,#eeeae6);box-shadow:1px 2px 4px #6b625c55;transform-origin:50% 50%}[data-phase=mixing] .carousel-knob{animation:gacha-turn .65s ease-in-out 2.5}.gacha-lever:disabled{opacity:1}.gacha-prize{left:44%;top:79%;width:12%;z-index:7}.capsule-top{background:radial-gradient(circle at 30% 22%,#fffefa,#e3ded5 62%,#aaa298)}.capsule-bottom{background:radial-gradient(circle at 32% 29%,#fffef9,#e6e1d8 58%,#aaa398)}@media(max-width:700px){.gacha-machine{width:min(94vw,72svh)}}@media(prefers-reduced-motion:reduce){.carousel-knob{animation:none!important}}
+
+.crystal-fixed-background>img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.crystal-page-loading{position:sticky;top:0;height:100svh;margin-bottom:-100svh;z-index:2;display:grid;place-items:center;color:#fff;font:18px/1.5 sans-serif;background:#000}
+.crystal-page-loading[hidden]{display:none}
+.crystal-story.crystal-pending{background:#000}
+.crystal-pending .crystal-fixed-background,.crystal-pending .crystal-records{visibility:hidden;pointer-events:none}

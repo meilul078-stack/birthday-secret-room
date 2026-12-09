@@ -1,3 +1,5 @@
+import {readStaticJSON} from './static-assets.js?v=recovery1';
+import {createReliableMedia} from './reliable-media.js?v=recovery1';
 import {cakeJourneyMarkup,mountCakeJourney} from './cake-journey.js?v=secure2';
 import {mountNotebookVoices} from './notebook-voices.js?v=audio1';
 import {appearancesMarkup,mountAppearances} from './appearances-globe.js?v=58';
@@ -7,7 +9,7 @@ installPointerFeedback();
 import {televisionMarkup,mountTelevisions} from './television-wall.js?v=domain1';
 import {cakeStudioMarkup,mountCakeStudio} from './cake-studio.js?v=domain1';
 import {mazeMarkup,mountBirthdayMaze,birthdayContent,mountBirthday} from './birthday-flow.js?v=load2';
-import {crystalMarkup,mountCrystals} from './crystal-gallery.js?v=secure3';
+import {crystalMarkup,mountCrystals} from './crystal-gallery.js?v=crystal1';
 import {particleGameMarkup,mountParticleGame} from './particle-game.js?v=49';
 import {gateContent,mountGate} from './gate.js?v=49';
 import {unlockSound,musicToggle,soundButton,syncSoundButton,setRoomSound,pageSound} from './soundscape.js?v=49';
@@ -49,7 +51,11 @@ function mountRadio(page){const radio=page.querySelector('#sea-radio');const sta
  const insert=id=>{const t=state.tapes.find(t=>t.id===id);if(!t?.src||pending)return;pending=true;state.door=true;radio.classList.add('is-open');radio.setAttribute('aria-expanded','true');status.textContent='磁带正在放入';const from=page.querySelector(`[data-tape="${id}"]`);const ghost=from.cloneNode(true);ghost.removeAttribute('data-tape');ghost.disabled=true;ghost.classList.add('inserting-cassette');ghost.setAttribute('aria-hidden','true');page.querySelector('.art-stage').append(ghost);timer=setTimeout(()=>{state.loaded=id;state.door=false;go('screening?tape='+id);},reduced.matches?0:680);};
  page.querySelectorAll('[data-tape]').forEach(b=>{b.addEventListener('cassette-select',()=>insert(Number(b.dataset.tape)));b.addEventListener('dragstart',e=>{e.dataTransfer.setData('text/plain',b.dataset.tape);e.dataTransfer.effectAllowed='copy';});});radio.addEventListener('dragover',e=>{e.preventDefault();radio.classList.add('drop-ready');});radio.addEventListener('dragleave',()=>radio.classList.remove('drop-ready'));radio.addEventListener('drop',e=>{e.preventDefault();radio.classList.remove('drop-ready');sparkle();insert(Number(e.dataTransfer.getData('text/plain')));});illuminateOriginal(page.querySelector('.original-lights'),page.querySelector('.scene-art'));return()=>clearTimeout(timer);
 }
-function mountFilm(page){const video=page.querySelector('video'),message=page.querySelector('#film-state-text'),retry=page.querySelector('#retry-film');message.textContent='正在载入视频…';video.addEventListener('playing',()=>{message.textContent='';retry.hidden=true;});video.addEventListener('waiting',()=>message.textContent='视频缓冲中…');video.addEventListener('canplay',()=>message.textContent='');video.addEventListener('error',()=>{message.textContent='视频暂时无法加载，请重试。';retry.hidden=false;});retry.addEventListener('film-retry',()=>{video.load();video.play().catch(()=>message.textContent='请按视频播放键继续。');});video.play().catch(()=>message.textContent='轻按视频播放键，开始这段时间。');const escape=e=>{if(e.key==='Escape')go('radio',false);};document.addEventListener('keydown',escape);return()=>{document.removeEventListener('keydown',escape);video.pause();video.removeAttribute('src');video.load();};}
+function mountFilm(page){
+ const video=page.querySelector('video'),message=page.querySelector('#film-state-text'),retry=page.querySelector('#retry-film'),source=video.getAttribute('src');
+ const player=createReliableMedia(video,source,state=>{message.textContent=['loading','buffering','switching'].includes(state)?'正在加载':state==='blocked'?'轻按视频播放键继续。':state==='error'?'视频暂时无法加载，请重试。':'';retry.hidden=state!=='error';});
+ retry.addEventListener('film-retry',()=>player.play());player.play();const escape=e=>{if(e.key==='Escape')go('radio',false);};document.addEventListener('keydown',escape);return()=>{document.removeEventListener('keydown',escape);player.dispose();};
+}
 function mountReader(page){
  const reader=page.querySelector('.echo-reader'),up=page.querySelector('button[data-reader-step="-1"]'),down=page.querySelector('button[data-reader-step="1"]');
  const update=()=>{if(up)up.disabled=!reader._bookWriter?.canStep(-1)&&reader.scrollTop<2;if(down)down.disabled=!reader._bookWriter?.canStep(1)&&reader.scrollTop+reader.clientHeight>=reader.scrollHeight-2;};
@@ -74,11 +80,16 @@ function render(){
   navTimer=setTimeout(()=>{if(visit===renderVisit)render();},4000);
  });
 }
+function withBackground(root,unmount){
+ const loading=document.createElement('div');loading.className='page-loading';loading.setAttribute('role','status');loading.textContent='正在加载';app.append(loading);root.classList.add('artwork-pending');
+ const dispose=waitForArtwork(root,()=>{Promise.resolve(unmount?.ready).then(()=>{if(!root.isConnected)return;root.classList.remove('artwork-pending');loading.remove();});},'img[data-page-art]');
+ return()=>{dispose();loading.remove();unmount?.();};
+}
 function renderPage(){
  cleanup();cleanup=()=>{};clearTimeout(navTimer);let path=location.hash.slice(1)||'splash';let {name,params}=routeParts(path);if(!state.sceneSpecs[name]&&!['chalkboard','guestbook','game','cakeStudio','cakeGame','birthdayMaze','birthday','birthdayGarden','televisions','houseArrival','weibo','appearances'].includes(name)){name='splash';params=new URLSearchParams();path='splash';}current=path;
  if(name==='houseArrival'){go('room',false);return;}
- if(name==='appearances'){app.innerHTML=appearancesMarkup+soundButton();document.title='外务地球相册 · 12月12日';setRoomSound(false);cleanup=mountAppearances(app.querySelector('.appearances-page'));syncSoundButton();return;}
- if(name==='weibo'){app.innerHTML=weiboMarkup+soundButton();document.title='微博回忆 · 12月12日';setRoomSound(false);cleanup=mountWeibo(app.querySelector('.weibo-gallery'));syncSoundButton();return;}
+ if(name==='appearances'){app.innerHTML=appearancesMarkup+soundButton();document.title='外务地球相册 · 12月12日';setRoomSound(false);cleanup=withBackground(app.querySelector('.appearances-page'),mountAppearances(app.querySelector('.appearances-page')));syncSoundButton();return;}
+ if(name==='weibo'){app.innerHTML=weiboMarkup+soundButton();document.title='微博回忆 · 12月12日';setRoomSound(false);cleanup=withBackground(app.querySelector('.weibo-gallery'),mountWeibo(app.querySelector('.weibo-gallery')));syncSoundButton();return;}
  if(name==='televisions'){app.innerHTML=televisionMarkup+soundButton();document.title='旧电视放映室 · 12月12日';setRoomSound(false);cleanup=mountTelevisions(app.querySelector('.television-room'));syncSoundButton();return;}
  if(name==='cakeGame'){app.innerHTML=cakeJourneyMarkup+soundButton();document.title='制作生日蛋糕 · 12月12日';setRoomSound(false);cleanup=mountCakeJourney(app,()=>go('birthday'));syncSoundButton();return;}
  if(name==='cakeStudio'){app.innerHTML=cakeStudioMarkup+soundButton();document.title='粉笔蛋糕 · 12月12日';setRoomSound(false);cleanup=mountCakeStudio(app);syncSoundButton();return;}
@@ -86,7 +97,7 @@ function renderPage(){
  if(name==='birthday'||name==='birthdayGarden'){const next=name==='birthdayGarden',view=birthdayContent(next);app.innerHTML=view.markup+soundButton();document.title=(next?'End':'生日快乐')+' · 12月12日';setRoomSound(false);cleanup=mountBirthday(app,view.spec,next);syncSoundButton();return;}
  if(name==='game'){app.innerHTML=particleGameMarkup+soundButton();syncSoundButton();cleanup=mountParticleGame(app.querySelector('.particle-game'),()=>go('home'));document.title='Game · 12月12日';setRoomSound(false);return;}
  if(name==='chalkboard'){app.innerHTML=wallContent(name)+window.BirthdayLoading.markup+soundButton();const board=app.querySelector('.full-chalkboard');board.classList.add('artwork-pending');document.title=labels[name]+' · 12月12日';setRoomSound(false);const dispose=waitForArtwork(board,()=>{board.classList.remove('artwork-pending');app.querySelector('.page-loading')?.remove();});const unmount=mountChalkboard(app);cleanup=()=>{dispose();unmount();};syncSoundButton();return;}
- if(name==='guestbook'){app.innerHTML=guestbookContent()+soundButton();document.title=labels[name]+' · 12月12日';setRoomSound(false);const dispose=mountGuestbook(app);cleanup=dispose;syncSoundButton();return;}
+ if(name==='guestbook'){app.innerHTML=guestbookContent()+soundButton();document.title=labels[name]+' · 12月12日';setRoomSound(false);const dispose=mountGuestbook(app);cleanup=withBackground(app.querySelector('.boat-river'),dispose);syncSoundButton();return;}
  const spec={...(state.sceneSpecs[name]||state.sceneSpecs.wall),label:labels[name],alignX:name==='home'?1:.5};const sceneMarkup=scene(name,spec,content(name,params));app.innerHTML=(name==='mp3d'?'<div class="solo-scroll" tabindex="0" aria-label="Solo 水晶球，整页向下浏览">'+sceneMarkup+crystalMarkup+'</div>':sceneMarkup)+soundButton();document.title=labels[name]+' · 12月12日';const page=app.querySelector('.scene');const clean=[fitArtwork(page,spec)];setRoomSound(name==='room');syncSoundButton();
  if(name==='camera')clean.push(mountCamera(page));if(name==='chalkboard')clean.push(mountChalkboard(page));if(name==='bookQuestion'||name==='bookReader')clean.push(mountBookWriting(page));
  if(name==='splash'){clean.push(mountWater(page.querySelector('canvas')));const enter=event=>{if(!event.target.closest('.scene-loading'))enterHome();};page.addEventListener('click',enter);clean.push(()=>page.removeEventListener('click',enter));}
@@ -114,10 +125,10 @@ app.addEventListener('art-action',event=>{
  const action=control.dataset.action;if(action==='toggle-music'){musicToggle();return;}if(action==='enter-home'){enterHome();return;}if(action==='back'){back();return;}if(action==='open-book'){pageSound();const p=app.querySelector('.scene');p.classList.add('book-opening');navTimer=setTimeout(()=>go('bookIndex'),reduced.matches?0:850);return;}if(state.sceneSpecs[action]||['chalkboard','guestbook','cakeStudio','cakeGame','birthdayMaze','televisions','weibo'].includes(action))navTimer=setTimeout(()=>go(action),reduced.matches?0:240);
 });
 let initialized=false;addEventListener('hashchange',()=>{if(initialized)render();});
-async function readJSON(path){const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),15000);try{const r=await fetch(path,{signal:controller.signal});if(!r.ok)throw Error(path);return await r.json();}finally{clearTimeout(timer);}}
+async function readJSON(path){return readStaticJSON(path);}
 async function start(){
  try{
-  const scenes=await readJSON('assets/scenes.json?v=58');if(!scenes?.splash?.src||!scenes?.home?.src)throw Error('Invalid scenes');state.sceneSpecs=scenes;
+  const scenes=await readJSON('assets/scenes.json?v=58');if(!scenes?.splash?.src||!scenes?.home?.src)throw Error('Invalid scenes');state.sceneSpecs=scenes;await window.BirthdayStylesReady;
   const initialSpec=scenes[routeParts(location.hash.slice(1)||'splash').name];if(initialSpec){const image=new Image();image.src=initialSpec.src;}
   await window.BirthdayLoading.ready;initialized=true;render();window.BirthdayLoading.dismiss();
  }catch{window.BirthdayLoading.dismiss(true);app.innerHTML=window.BirthdayLoading.markup;setTimeout(start,4000);}

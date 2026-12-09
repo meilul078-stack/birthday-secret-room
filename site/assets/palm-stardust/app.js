@@ -1,7 +1,7 @@
 import * as THREE from '../three.module.js';
 import {cake,characters,photographer,fireworks,names,descriptions} from './shapes.js';
 import {GestureController} from './gesture.js';
-import {loadHandTracker} from './camera-runtime.js?v=25';
+import {bounded,loadHandTracker} from './camera-runtime.js?v=recovery1';
 const $=s=>document.querySelector(s),reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const count=innerWidth<760?8500:12000;
 let disposed=false,animationFrame=0;
@@ -37,12 +37,13 @@ async function startCamera(){
  $('#camera-status').textContent='正在准备手势识别…';
  try{
   if(!isSecureContext||!navigator.mediaDevices?.getUserMedia)throw new Error('insecure');
+  phase='camera';$('#camera-status').textContent='请在浏览器提示中允许摄像头访问。';$('#camera-toggle span').textContent='取消开启';
+  const acquired=await bounded(navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:640},height:{ideal:480}},audio:false}),30000,signal,late=>late.getTracks().forEach(track=>track.stop()));
+  if(generation!==cameraGeneration||disposed){acquired.getTracks().forEach(t=>t.stop());return;}
+  stream=acquired;video.srcObject=stream;phase='play';await bounded(video.play(),10000,signal);if(generation!==cameraGeneration)return;
+  $('#camera-empty').style.display='none';phase='model';
   if(!landmarker){const prepared=await loadHandTracker({signal,onProgress:text=>{if(generation===cameraGeneration)$('#camera-status').textContent=text;}});if(disposed||generation!==cameraGeneration){prepared.close();return;}landmarker=prepared;}
   if(disposed||generation!==cameraGeneration)return;
-  phase='camera';$('#camera-status').textContent='请在浏览器提示中允许摄像头访问。';$('#camera-toggle span').textContent='取消开启';
-  const acquired=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:640},height:{ideal:480}},audio:false});
-  if(generation!==cameraGeneration||disposed){acquired.getTracks().forEach(t=>t.stop());return;}
-  stream=acquired;video.srcObject=stream;phase='play';await video.play();if(generation!==cameraGeneration)return;
   cameraState='on';gesture.reset();$('#camera-empty').style.display='none';$('#camera-indicator').classList.add('on');$('#camera-toggle').disabled=false;$('#camera-toggle span').textContent='关闭手势互动';$('#camera-status').textContent='请先张开双手，再握拳切换造型。';
   for(const track of stream.getVideoTracks())track.addEventListener('ended',()=>{if(cameraState==='on')stopCamera('摄像头连接中断，请重新开启。');});
   notice('手势互动已开启，请张开手掌');

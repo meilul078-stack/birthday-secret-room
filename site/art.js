@@ -1,3 +1,4 @@
+import {alternateAsset} from './static-assets.js?v=recovery1';
 export const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export const pct=r=>`left:${r[0]}%;top:${r[1]}%;width:${r[2]}%;height:${r[3]}%`;
 export function target(label,action,rect,extra=''){return `<button class="art-target" data-action="${action}" onclick="this.dispatchEvent(new Event('art-action',{bubbles:true}))" aria-label="${esc(label)}" style="${pct(rect)}" ${extra}></button>`;}
@@ -5,12 +6,21 @@ export function link(label,route,rect,extra=''){return `<a class="art-target" hr
 export function scene(key,spec,content='',extra=''){return `<section class="scene scene-${key} image-pending" data-scene="${key}" aria-busy="true" aria-label="${esc(spec.label||key)}" ${extra}><div class="art-stage" tabindex="-1"><img class="scene-art" src="${spec.src}" width="${spec.width}" height="${spec.height}" alt="${esc(spec.label||key)}" draggable="false" fetchpriority="high" decoding="async">${content}</div><div class="scene-loading">${window.BirthdayLoading.forPage(key)}</div></section>`;}
 // Keep the original composition hidden until its background AND every overlay
 // image are decoded. A backup races a slow request without cancelling progress.
-export function waitForArtwork(root,ready){
- let alive=true;const images=[...root.querySelectorAll('img')].filter(img=>!!img.getAttribute('src')),remaining=new Set(images),disposers=[];
- const finish=()=>{if(alive&&!remaining.size)ready();};
+export function waitForArtwork(root,ready,selector='img'){
+ let alive=true,finishing=false;const images=[...root.querySelectorAll(selector)].filter(img=>!!img.getAttribute('src')),probes=new Map(),disposers=[];
+ // CSS backgrounds are part of the artwork too, including pseudo-elements.
+ for(const element of [root,...root.querySelectorAll('*')])for(const pseudo of [null,'::before','::after']){
+  const style=getComputedStyle(element,pseudo),background=style.backgroundImage;if(style.display==='none'||pseudo&&style.content==='none')continue;
+  for(const match of background.matchAll(/url\(["']?([^"')]+)["']?\)/g)){
+   const url=match[1];if(!/^https?:/.test(url))continue;
+   const image=new Image();image.src=url;images.push(image);probes.set(image,{element,pseudo,url});
+  }
+ }
+ const remaining=new Set(images);
+ const finish=()=>{if(alive&&!remaining.size&&!finishing){finishing=true;Promise.allSettled([...(document.fonts||[])].filter(face=>face.status==='loading').map(face=>face.loaded)).then(()=>{if(alive)ready();});}};
  for(const img of images){
   const primary=new URL(img.getAttribute('src'),document.baseURI).href;
-  const local=new URL(primary),backup=local.origin===location.origin&&local.pathname.startsWith('/assets/')&&location.hostname!=='global.cfmcomjq.com'?new URL(local.pathname,'https://global.cfmcomjq.com/').href:null;
+  const backup=alternateAsset(primary);
   let done=false,checking=false,alternate=null,slow=0,retry=0,deadline=0,attempt=0;
   const clear=()=>{clearTimeout(slow);clearTimeout(retry);clearTimeout(deadline);};
   const discard=()=>{if(alternate){alternate.onload=alternate.onerror=null;alternate.removeAttribute('src');alternate=null;}};
@@ -18,7 +28,12 @@ export function waitForArtwork(root,ready){
    if(!alive||done||checking||!img.complete||!img.naturalWidth)return;
    checking=true;try{await img.decode();}catch{/* Some engines reject decode after a cache hit; load + dimensions remain valid. */}checking=false;
    if(!alive||done||!img.complete||!img.naturalWidth)return;
-   done=true;clear();discard();remaining.delete(img);finish();
+   done=true;clear();discard();
+   const probe=probes.get(img);if(probe&&img.src!==primary){
+    if(probe.pseudo){const id='asset-'+Math.random().toString(36).slice(2);probe.element.setAttribute('data-asset-probe',id);const rule=document.createElement('style');rule.textContent='[data-asset-probe="'+id+'"]'+probe.pseudo+'{background-image:'+getComputedStyle(probe.element,probe.pseudo).backgroundImage.replaceAll(probe.url,img.src)+'!important}';probe.element.append(rule);disposers.push(()=>rule.remove());}
+    else probe.element.style.backgroundImage=getComputedStyle(probe.element).backgroundImage.replaceAll(probe.url,img.src);
+   }
+   remaining.delete(img);finish();
   }
   function again(){
    if(!alive||done||retry)return;
@@ -38,7 +53,7 @@ export function waitForArtwork(root,ready){
   if(img.complete&&img.naturalWidth)loaded();else if(img.complete)failed();else arm();
   disposers.push(()=>{clear();discard();img.removeEventListener('load',loaded);img.removeEventListener('error',failed);});
  }
- finish();return()=>{alive=false;disposers.forEach(dispose=>dispose());};
+ finish();return()=>{alive=false;disposers.forEach(dispose=>dispose());probes.forEach((_,image)=>image.removeAttribute('src'));};
 }
 export function fitArtwork(page,spec){
  const stage=page.querySelector('.art-stage');let frame,previousOverflow=0,lastW=0,lastH=0;

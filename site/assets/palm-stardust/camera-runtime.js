@@ -1,3 +1,4 @@
+import {readStaticBytes} from '../../static-assets.js?v=recovery1';
 // WebKit can expose OffscreenCanvas while its WebGL context is unavailable.
 // Always give MediaPipe an ordinary HTML canvas; use CPU inference on WebKit.
 let preferCPU=false;
@@ -14,15 +15,21 @@ export function bounded(promise,ms,signal,onLate=()=>{}){
 }
 
 export async function loadHandTracker({signal,onProgress=()=>{}}={}){
- let tracker=null,success=false,initializing=false,canvasReleased=false;const canvas=document.createElement('canvas');canvas.width=640;canvas.height=480;
- const releaseCanvas=()=>{if(canvasReleased)return;canvasReleased=true;const gl=initializing?(canvas.getContext('webgl2')||canvas.getContext('webgl')):null;gl?.getExtension('WEBGL_lose_context')?.loseContext();canvas.width=canvas.height=0;};
+ let tracker=null,success=false,initializing=false,canvasReleased=false,wasmURL=null;const canvas=document.createElement('canvas');canvas.width=640;canvas.height=480;
+ const releaseCanvas=()=>{if(canvasReleased)return;canvasReleased=true;const gl=initializing?(canvas.getContext('webgl2')||canvas.getContext('webgl')):null;gl?.getExtension('WEBGL_lose_context')?.loseContext();canvas.width=canvas.height=0;if(wasmURL){URL.revokeObjectURL(wasmURL);wasmURL=null;}};
  const closeLate=value=>{value?.close();releaseCanvas();};
  try{
   onProgress('正在加载手势识别程序…');
   const {FilesetResolver,HandLandmarker}=await bounded(import('./assets/vision_bundle.mjs'),15000,signal);
-  const vision=await bounded(FilesetResolver.forVisionTasks('./assets/wasm'),5000,signal);
+  const vision=await bounded(FilesetResolver.forVisionTasks('./assets/wasm'),10000,signal);
   onProgress('正在加载手势模型…');
-  const model=await bounded((async()=>{const response=await fetch('./assets/hand_landmarker.task',{signal});if(!response.ok)throw Error('手势模型下载失败，请重试。');const bytes=new Uint8Array(await response.arrayBuffer());if(bytes.length<1000000||!((bytes[0]===80&&bytes[1]===75)||(bytes[2]===80&&bytes[3]===75)))throw Error('手势模型未能正确加载，请重试。');return bytes;})(),45000,signal);
+  const [model,wasm]=await Promise.all([
+   readStaticBytes('./assets/hand_landmarker.task',{signal,timeout:60000}),
+   readStaticBytes(vision.wasmBinaryPath,{signal,timeout:60000})
+  ]);
+  if(model.length<1000000||!((model[0]===80&&model[1]===75)||(model[2]===80&&model[3]===75)))throw Error('手势模型未能正确加载，请重试。');
+  if(wasm.length<1000000||wasm[0]!==0||wasm[1]!==97||wasm[2]!==115||wasm[3]!==109)throw Error('手势程序未能正确加载，请重试。');
+  wasmURL=URL.createObjectURL(new Blob([wasm],{type:'application/wasm'}));vision.wasmBinaryPath=wasmURL;
   if(signal?.aborted)throw abortError();
   onProgress('正在初始化手势识别…');
   const webkit=/AppleWebKit/.test(navigator.userAgent)&&!/Chrome|Chromium|Edg\//.test(navigator.userAgent);
