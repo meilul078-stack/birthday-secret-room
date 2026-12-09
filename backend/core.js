@@ -3,11 +3,12 @@ const hex=bytes=>[...new Uint8Array(bytes)].map(x=>x.toString(16).padStart(2,'0'
 async function visitor(req){const key=req.headers.get('Authorization')?.match(/^Bearer ([a-f0-9]{64})$/)?.[1];if(!key)throw Error('Missing visitor');return {owner:hex(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(key))),cookie:null};}
 const visible=(r,owner)=>r&&({id:r.id,name:r.name,body:r.body,color:r.color,page:r.page,slot:r.slot,version:r.version,owned:r.owner===owner,createdAt:r.created_at});
 const NOTE_CAPACITY=2000,PAGE_SIZE=24,MAX_PAGES=Math.ceil(NOTE_CAPACITY/PAGE_SIZE);
-const allocation=`WITH RECURSIVE pages(n) AS (SELECT 1 UNION ALL SELECT n+1 FROM pages WHERE n<${MAX_PAGES}),slots(s) AS (SELECT 0 UNION ALL SELECT s+1 FROM slots WHERE s<${PAGE_SIZE-1}) SELECT n AS page,(SELECT s FROM slots WHERE (n-1)*${PAGE_SIZE}+s<${NOTE_CAPACITY} AND NOT EXISTS(SELECT 1 FROM notes WHERE page=n AND slot=s AND deleted_at IS NULL) ORDER BY s LIMIT 1) AS slot FROM pages WHERE (SELECT COUNT(*) FROM notes WHERE deleted_at IS NULL)<${NOTE_CAPACITY} AND (SELECT COUNT(*) FROM notes WHERE page=n AND deleted_at IS NULL)<MIN(${PAGE_SIZE},${NOTE_CAPACITY}-(n-1)*${PAGE_SIZE}) ORDER BY n LIMIT 1`;
+const legacyAllocation=`WITH RECURSIVE pages(n) AS (SELECT 1 UNION ALL SELECT n+1 FROM pages WHERE n<${MAX_PAGES}),slots(s) AS (SELECT 0 UNION ALL SELECT s+1 FROM slots WHERE s<${PAGE_SIZE-1}) SELECT n AS page,(SELECT s FROM slots WHERE (n-1)*${PAGE_SIZE}+s<${NOTE_CAPACITY} AND NOT EXISTS(SELECT 1 FROM notes WHERE page=n AND slot=s AND deleted_at IS NULL) ORDER BY s LIMIT 1) AS slot FROM pages WHERE (SELECT COUNT(*) FROM notes WHERE page=n AND deleted_at IS NULL)<MIN(${PAGE_SIZE},${NOTE_CAPACITY}-(n-1)*${PAGE_SIZE}) ORDER BY n LIMIT 1`;
+const indexedAllocation=`WITH RECURSIVE slots(s) AS (SELECT 0 UNION ALL SELECT s+1 FROM slots WHERE s<${PAGE_SIZE-1}) SELECT page,(SELECT s FROM slots WHERE (page-1)*${PAGE_SIZE}+s<${NOTE_CAPACITY} AND NOT EXISTS(SELECT 1 FROM notes WHERE notes.page=guestbook_pages.page AND notes.slot=s AND deleted_at IS NULL) ORDER BY s LIMIT 1) AS slot FROM guestbook_pages WHERE count<${PAGE_SIZE} AND count<MIN(${PAGE_SIZE},${NOTE_CAPACITY}-(page-1)*${PAGE_SIZE}) AND page<=${MAX_PAGES} ORDER BY page LIMIT 1`;
 const noteCursor=r=>btoa(JSON.stringify([r.created_at,r.id])).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'');
 export async function api(req,env){
  if(!env.DB)return json({error:'留言板暂时未连接，请稍后再来。'},503);
- const url=new URL(req.url),method=req.method;
+ const url=new URL(req.url),method=req.method,counters=env.NOTES_COUNTERS_ENABLED==='true',allocation=counters?indexedAllocation:legacyAllocation;
  if(!['GET','HEAD'].includes(method)){
   if(!JSON.parse(env.ALLOWED_ORIGINS||'[]').includes(req.headers.get('Origin')))return json({error:'请从本站页面提交留言。'},403);
   if(!req.headers.get('Content-Type')?.startsWith('application/json'))return json({error:'留言格式有误。'},415);
@@ -22,14 +23,14 @@ export async function api(req,env){
    if(url.searchParams.has('cursor')){
     try{const c=url.searchParams.get('cursor');if(!/^[A-Za-z0-9_-]{1,256}$/.test(c))throw Error();before=JSON.parse(atob(c.replaceAll('-','+').replaceAll('_','/')));if(!Array.isArray(before)||before.length!==2||typeof before[0]!=='string'||!/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}Z$/.test(before[0])||!Number.isFinite(Date.parse(before[0]))||typeof before[1]!=='string'||!/^[A-Za-z0-9-]{1,50}$/.test(before[1]))throw Error();}catch{return respond({error:'浏览位置已失效，请重新打开水面。'},400);}
    }
-   const sql='SELECT * FROM notes WHERE deleted_at IS NULL'+(before?' AND (created_at<? OR (created_at=? AND id<?))':'')+' ORDER BY created_at DESC,id DESC LIMIT '+(PAGE_SIZE+1);
-   const query=before?env.DB.prepare(sql).bind(before[0],before[0],before[1]):env.DB.prepare(sql);
-   const [list,mine,count]=await env.DB.batch([query,env.DB.prepare('SELECT * FROM notes WHERE owner=? AND deleted_at IS NULL').bind(owner),env.DB.prepare('SELECT COUNT(*) AS total FROM notes WHERE deleted_at IS NULL')]);
+   const sql='SELECT * FROM notes WHERE deleted_at IS NULL'+(before?' AND (created_at,id)<(?,?)':'')+' ORDER BY created_at DESC,id DESC LIMIT '+(PAGE_SIZE+1);
+   const query=before?env.DB.prepare(sql).bind(before[0],before[1]):env.DB.prepare(sql);
+   const [list,mine,count]=await env.DB.batch([query,env.DB.prepare('SELECT * FROM notes WHERE owner=? AND deleted_at IS NULL').bind(owner),env.DB.prepare(counters?'SELECT total FROM guestbook_totals WHERE id=1':'SELECT COUNT(*) AS total FROM notes WHERE deleted_at IS NULL')]);
    const hasMore=list.results.length>PAGE_SIZE,rows=list.results.slice(0,PAGE_SIZE);
    return respond({notes:rows.map(r=>visible(r,owner)),mine:visible(mine.results[0],owner)||null,total:count.results[0].total,totalCapacity:NOTE_CAPACITY,pageSize:PAGE_SIZE,hasMore,nextCursor:hasMore?noteCursor(rows[rows.length-1]):null});
   }
   const page=Math.max(1,Math.min(MAX_PAGES,Math.trunc(Number(url.searchParams.get('page')))||1));
-  const [list,mine,counts]=await env.DB.batch([env.DB.prepare('SELECT * FROM notes WHERE page=? AND deleted_at IS NULL ORDER BY created_at,id').bind(page),env.DB.prepare('SELECT * FROM notes WHERE owner=? AND deleted_at IS NULL').bind(owner),env.DB.prepare('SELECT page,COUNT(*) AS count FROM notes WHERE deleted_at IS NULL GROUP BY page')]);
+  const [list,mine,counts]=await env.DB.batch([env.DB.prepare('SELECT * FROM notes WHERE page=? AND deleted_at IS NULL ORDER BY created_at,id').bind(page),env.DB.prepare('SELECT * FROM notes WHERE owner=? AND deleted_at IS NULL').bind(owner),env.DB.prepare(counters?'SELECT page,count FROM guestbook_pages WHERE count>0 ORDER BY page':'SELECT page,COUNT(*) AS count FROM notes WHERE deleted_at IS NULL GROUP BY page')]);
   return respond({page,notes:list.results.map(r=>visible(r,owner)),mine:visible(mine.results[0],owner)||null,counts:counts.results,maxPages:MAX_PAGES,capacity:PAGE_SIZE,totalCapacity:NOTE_CAPACITY});
  }
  if(method==='POST'&&url.pathname==='/api/notes'){

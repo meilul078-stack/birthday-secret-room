@@ -6,6 +6,7 @@
   "workers_dev": true,
   "preview_urls": false,
   "vars": {
+    "NOTES_COUNTERS_ENABLED": "false",
     "ALLOWED_ORIGINS": "[\"https://meilul078-stack.github.io\",\"https://cfmcomjq.com\",\"https://global.cfmcomjq.com\",\"https://cn.cfmcomjq.com\"]"
   },
   "d1_databases": [

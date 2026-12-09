@@ -38,5 +38,12 @@ export default {async fetch(request,env){
   if(body.error)return cors(reply(body.error===413?'提交内容过长。':'提交格式有误。',body.error),origin);
   const headers=new Headers(request.headers);headers.delete('Content-Length');normalized=new Request(request.url,{method:request.method,headers,body:body.text});
  }
- try{return cors(await api(normalized,env),origin);}catch{return cors(reply('页面暂时无法读取，请稍后重试。',503),origin);}
+ try{return cors(await api(normalized,env),origin);}catch(error){
+  const detail=String(error)+' '+String(error?.cause||'');
+  if(/exceeded D1's free tier daily row (read|write) limit/i.test(detail)){
+   const reset=new Date();reset.setUTCHours(24,0,0,0);
+   return cors(Response.json({error:`留言服务今日的免费访问额度已用完，请保留文字，于北京时间${reset.getUTCMonth()+1}月${reset.getUTCDate()}早上8点后重试。`,code:'DATABASE_DAILY_LIMIT',retryAt:reset.toISOString()},{status:503,headers:{'Cache-Control':'no-store','Retry-After':String(Math.max(1,Math.ceil((reset-Date.now())/1000)))}}),origin);
+  }
+  return cors(reply('页面暂时无法读取，请稍后重试。',503),origin);
+ }
 }};
