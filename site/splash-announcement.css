@@ -1,0 +1,8 @@
+.splash-announcement{position:fixed;inset:0;z-index:85;display:grid;place-items:center;padding:24px;cursor:pointer;outline:none}
+.splash-announcement-card{width:min(880px,100%);max-height:calc(100dvh - 48px);overflow:auto;padding:34px 48px 25px;border:1px solid #f4fcffb8;border-radius:18px;background:#edf7ff99;box-shadow:0 18px 70px #234c8033,inset 0 1px 0 #ffffffb3;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);color:#214d78;text-shadow:0 1px 1px #ffffff70;font:24px/1.7 var(--font-hand);text-align:left}
+.splash-announcement-card h1{margin:0 0 22px;font:32px/1.25 var(--font-hand);font-weight:400;text-align:center;letter-spacing:.22em;text-indent:.22em;color:#183f6b}
+.splash-announcement-copy p{margin:0 0 17px;overflow-wrap:anywhere}
+.splash-announcement-copy p:last-child{margin-bottom:0}
+.splash-announcement-hint{margin:23px 0 0;text-align:center;font:12px/1.5 var(--font-body);letter-spacing:.1em;color:#426d94}
+@media(max-width:700px){.splash-announcement{padding:18px}.splash-announcement-card{max-height:calc(100dvh - 36px);padding:25px 24px 21px;border-radius:14px;font-size:20px;line-height:1.65}.splash-announcement-card h1{font-size:28px;margin-bottom:18px}.splash-announcement-copy p{margin-bottom:14px}.splash-announcement-hint{font-size:10px;letter-spacing:.05em;margin-top:20px}}
+@media(max-height:540px){.splash-announcement{padding:14px}.splash-announcement-card{max-height:calc(100dvh - 28px);padding:20px 30px;font-size:19px;line-height:1.5}.splash-announcement-card h1{font-size:27px;margin-bottom:14px}.splash-announcement-copy p{margin-bottom:12px}.splash-announcement-hint{margin-top:14px}}

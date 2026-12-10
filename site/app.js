@@ -1,5 +1,6 @@
 import {readStaticJSON} from './static-assets.js?v=recovery1';
 import {createReliableMedia} from './reliable-media.js?v=recovery1';
+import {mountSplashAnnouncement} from './splash-announcement.js';
 import {cakeJourneyMarkup,mountCakeJourney} from './cake-journey.js?v=secure2';
 import {mountNotebookVoices} from './notebook-voices.js?v=audio1';
 import {appearancesMarkup,mountAppearances} from './appearances-globe.js?v=58';
@@ -100,7 +101,7 @@ function renderPage(){
  if(name==='guestbook'){app.innerHTML=guestbookContent()+soundButton();document.title=labels[name]+' · 12月12日';setRoomSound(false);const dispose=mountGuestbook(app);cleanup=withBackground(app.querySelector('.boat-river'),dispose);syncSoundButton();return;}
  const spec={...(state.sceneSpecs[name]||state.sceneSpecs.wall),label:labels[name],alignX:name==='home'?1:.5};const sceneMarkup=scene(name,spec,content(name,params));app.innerHTML=(name==='mp3d'?'<div class="solo-scroll" tabindex="0" aria-label="Solo 水晶球，整页向下浏览">'+sceneMarkup+crystalMarkup+'</div>':sceneMarkup)+soundButton();document.title=labels[name]+' · 12月12日';const page=app.querySelector('.scene');const clean=[fitArtwork(page,spec)];setRoomSound(name==='room');syncSoundButton();
  if(name==='camera')clean.push(mountCamera(page));if(name==='chalkboard')clean.push(mountChalkboard(page));if(name==='bookQuestion'||name==='bookReader')clean.push(mountBookWriting(page));
- if(name==='splash'){clean.push(mountWater(page.querySelector('canvas')));const enter=event=>{if(!event.target.closest('.scene-loading'))enterHome();};page.addEventListener('click',enter);clean.push(()=>page.removeEventListener('click',enter));}
+ if(name==='splash'){clean.push(mountWater(page.querySelector('canvas')));const enter=event=>{if(!event.target.closest('.scene-loading'))enterHome();};page.addEventListener('click',enter);clean.push(()=>page.removeEventListener('click',enter),mountSplashAnnouncement(page));}
  if(name==='bookIndex')clean.push(mountNotebookVoices(page));
  if(name==='home')clean.push(mountHome(page));
  if(name==='radio')clean.push(mountRadio(page));

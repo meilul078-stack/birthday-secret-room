@@ -4,7 +4,7 @@ const backendRequire=createRequire(new URL('../backend/package.json',import.meta
 const root=path.resolve(fileURLToPath(new URL('../',import.meta.url))),site=path.join(root,'site'),out=path.join(site,'runtime');
 await fs.mkdir(out,{recursive:true});
 // Explicit stylesheet order matches the established page, including overrides.
-const css=['styles.css','particle-game.css','paper-boats.css','letter-typewriter.css','november21.css','solo-gallery.css','birthday-flow.css','television-wall.css','november23.css','camera-booth.css','house-arrival.css','weibo-gallery.css','appearances-globe.css'];
+const css=['styles.css','particle-game.css','paper-boats.css','letter-typewriter.css','november21.css','solo-gallery.css','birthday-flow.css','television-wall.css','november23.css','camera-booth.css','house-arrival.css','weibo-gallery.css','appearances-globe.css','splash-announcement.css'];
 const cssSource=css.map(name=>'@import "./'+name+'";').join('\n');
 const common={bundle:true,minify:true,target:['safari15','chrome100'],metafile:true,entryNames:'[name]-[hash]',logLevel:'warning'};
 const js=await esbuild.build({...common,entryPoints:{boot:path.join(site,'boot.js')},outdir:out,splitting:true,format:'esm',chunkNames:'chunk-[hash]',banner:{js:'if (!globalThis.__birthdayRuntimeStarted) { globalThis.__birthdayRuntimeStarted = true;'},footer:{js:'}'}});
