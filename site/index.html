@@ -3,19 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#000000">
-<meta name="description" content="走过水面的涟漪，走进十二月十二日的生日房间，收藏有时间、有回声与音乐。">
-<title>12月12日 · 生日的秘密房间</title>
+<meta name="theme-color" content="#a9dde6">
+<meta name="description" content="网站已关闭，只展示留言部分。纸船水面保留大家留下的每一封信。">
+<title>纸船留言</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ctext y='32' font-size='32'%3E✧%3C/text%3E%3C/svg%3E">
-
+<link rel="stylesheet" href="runtime/stdin-ZGTLUZCC.css">
+<link rel="stylesheet" href="guestbook-only.css?v=20261218">
+<style>html,body{margin:0;background:#b8e3ea}.closed-cover{position:fixed;inset:0;background:linear-gradient(#8fcee4,#c2e6ed 41%,#5ac9d4 42%,#b5e9e7)}.closed-announcement{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:24px;cursor:pointer;color:#214d78}.closed-announcement-card{box-sizing:border-box;width:min(660px,100%);padding:36px 28px;border:1px solid #f4fcffb8;border-radius:18px;background:#edf7ff99;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);text-align:center;font:24px/1.7 var(--font-hand,sans-serif)}.closed-announcement h1{font-size:32px;font-weight:400;margin:0 0 22px}.closed-announcement p{margin:0}.closed-hint{font-size:13px;margin-top:24px!important}.closed-loading{position:fixed;inset:0;display:grid;place-items:center;color:white;font:18px/1.5 sans-serif}</style>
 <script src="backend-config.js?v=cf4"></script>
 <script src="pages-api.js?v=cf4"></script>
-<script>
-window.birthdayStartupFailure=()=>{const app=document.querySelector('#app');if(!app||app.childElementCount)return;window.BirthdayLoading?.dismiss(true);document.querySelector('#initial-loading')?.remove();app.innerHTML='<div class="page-loading" role="status">正在加载</div>';};
-setTimeout(window.birthdayStartupFailure,45000);
-</script>
-<style>html,body{background:#000}.birthday-loader{position:fixed;inset:0;z-index:100;background:#000}.birthday-loader .house-arrival{z-index:100}.page-loading{position:fixed;inset:0;display:grid;place-items:center;background:#000;color:#fff;font:18px/1.5 sans-serif}</style>
-<script data-runtime-recovery>globalThis.BirthdayRuntimeFiles={"boot":"runtime/boot-4KOZJH3U.js","css":"runtime/stdin-ZGTLUZCC.css"};
+<script data-runtime-recovery>globalThis.BirthdayRuntimeFiles={"boot":"closed/guestbook-2SYLQOAB.js","css":"runtime/stdin-ZGTLUZCC.css"};
 // The generated boot module contains no static imports. Its global guard allows
 // a slow entry request and its identical mirror to race without running twice.
 (()=>{
@@ -31,12 +28,14 @@ setTimeout(window.birthdayStartupFailure,45000);
  setTimeout(backupBoot,10000);setTimeout(backupCSS,8000);
 })();
 </script>
-<script type="module" src="runtime/boot-4KOZJH3U.js" onerror="window.birthdayStartupFailure()"></script>
+<script type="module" src="closed/guestbook-2SYLQOAB.js" onerror="globalThis.birthdayStartupFailure?.()"></script>
 </head>
 <body>
-<main id="app" aria-label="生日的秘密房间"></main>
-<div id="initial-loading" class="birthday-loader" aria-label="生日房间加载中"><p role="status" style="color:#fff;text-align:center;margin-top:45vh;font:18px/1.5 sans-serif">正在加载</p></div>
-<noscript>请开启 JavaScript，进入生日的秘密房间。</noscript>
-
+<main id="app" aria-label="纸船留言"><div class="closed-cover" aria-hidden="true"></div></main>
+<aside id="closed-announcement" class="closed-announcement" role="dialog" aria-modal="true" aria-labelledby="closed-title" tabindex="-1"><div class="closed-announcement-card"><h1 id="closed-title">公告</h1><p>网站已关闭，只展示留言部分。</p><p class="closed-hint">点击页面任意位置进入纸船留言</p></div></aside>
+<script>
+(()=>{const notice=document.getElementById('closed-announcement');notice.focus();function enter(event){if(event.type==='keydown'&&!['Enter',' ','Escape'].includes(event.key)){if(event.key==='Tab'){event.preventDefault();notice.focus();}return;}event.preventDefault();event.stopImmediatePropagation();window.removeEventListener('click',enter,true);window.removeEventListener('keydown',enter,true);notice.remove();globalThis.BirthdayGuestbookEntered=true;document.getElementById('app').innerHTML='<div class="closed-cover" aria-hidden="true"></div><p class="closed-loading" role="status">正在加载</p>';window.dispatchEvent(new Event('guestbook-enter'));}window.addEventListener('click',enter,true);window.addEventListener('keydown',enter,true);})();
+</script>
+<noscript>请开启 JavaScript 查看纸船留言。</noscript>
 </body>
 </html>
